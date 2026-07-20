@@ -1,0 +1,1 @@
+g++ -std=c++11 -I ../../include ./istSample.cpp -o ist_demo -L../../libs -lSparkChain -ldl

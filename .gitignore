@@ -1,0 +1,46 @@
+# Local credentials and machine-specific settings
+**/.env
+src/ollama_ros_chat/ollama_ros_chat/config/ollama_params.yaml
+src/tts_api_ros2/config/tts_params.yaml
+src/tts_api_ros2/scripts/tts_gui_config.json
+src/tts_make_ros2/scripts/tts_gui_config.json
+src/wheeltec_mic_aiui/AIUI/cfg/aiui.cfg
+**/.claude/settings.local.json
+
+# Editors
+**/.vscode/
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+
+# ROS 2 / colcon generated output
+**/build/
+**/install/
+**/log/
+
+# Generated audio and runtime output
+src/tts_api_ros2/audio/
+src/tts_make_ros2/audio/
+*.log
+
+# Runtime caches
+src/wheeltec_mic_aiui/AIUI/msc/
+src/tts_make_ros2/SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/files/
+
+# Oversized generated test recording (GitHub's per-file limit is 100 MiB)
+src/tts_make_ros2/SparkChain_Linux_SDK_2.1.0_rc4/test_file/222.pcm
+
+# Large vendor/runtime assets kept locally (see RUNTIME_ASSETS.md)
+*.jet
+*.so
+*.bin
+*.pcm
+*.wav
+*.mp3
+*.mp4
+*.amr
+*.speex
+*.mmap2
+src/tts_make_ros2/SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/onlineTTS_demo
+src/tts_make_ros2/SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/online_tts_cli

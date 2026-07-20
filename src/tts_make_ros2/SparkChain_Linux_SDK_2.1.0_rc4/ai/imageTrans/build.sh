@@ -1,0 +1,1 @@
+g++ -std=c++11 -I ../../include ./image_trans.cpp -o image_trans_demo -L../../libs -lSparkChain -ldl

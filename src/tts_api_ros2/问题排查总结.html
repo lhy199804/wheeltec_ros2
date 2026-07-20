@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTS 合成播放问题排查总结</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.8; }
+  h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+  h2 { color: #2980b9; margin-top: 30px; border-left: 4px solid #3498db; padding-left: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+  th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+  th { background: #3498db; color: white; }
+  tr:nth-child(even) { background: #f2f9ff; }
+  .code { background: #2d3436; color: #dfe6e9; padding: 12px 16px; border-radius: 4px; font-family: "Consolas", "Courier New", monospace; font-size: 13px; overflow-x: auto; }
+  .fix { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 16px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  .cause { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  .error { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  strong { color: #2c3e50; }
+  .summary-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; margin-top: 30px; }
+  .summary-box ul { margin: 10px 0; }
+  .summary-box li { margin: 5px 0; }
+  .timeline { margin: 15px 0; }
+  .timeline .step { display: flex; margin: 8px 0; }
+  .timeline .num { background: #3498db; color: white; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; flex-shrink: 0; margin-right: 10px; font-weight: bold; font-size: 14px; }
+  .timeline .content { padding-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1>TTS 合成播放功能 — 问题排查总结</h1>
+<p style="text-align:center;color:#888;">排查日期：2026-05-28 &nbsp;|&nbsp; 项目：fishbot tts_make_ros2</p>
+
+<h2>初始问题</h2>
+<div class="error">
+  点击"合成并播放"按钮后显示：<strong>状态：错误：未找到生成的音频文件</strong>
+</div>
+
+<h2>排查过程与错误链</h2>
+
+<div class="timeline">
+  <div class="step">
+    <div class="num">1</div>
+    <div class="content"><strong>错误码 10407 — MSP_ERROR_DB_INVALID_APPID（appid 无效）</strong><br>错误码返回为 0（成功）的假象，实际 appid 为空</div>
+  </div>
+  <div class="step">
+    <div class="num">2</div>
+    <div class="content"><strong>错误码 11212 — MSP_ERROR_AUTH_TRIAL_EXPIRED（试用授权过期）</strong><br>appid 已传入但账号过期</div>
+  </div>
+  <div class="step">
+    <div class="num">3</div>
+    <div class="content"><strong>错误码 24001 — SPEECH_ERROR_TTS_INVALID_PARA_VALUE（无效参数值）</strong><br>sample_rate 等参数为默认值 0</div>
+  </div>
+  <div class="step">
+    <div class="num">4</div>
+    <div class="content"><strong>错误码 24110 — SPEECH_ERROR_AISOUND_LBENDIAN（字节序不匹配）</strong><br>jet 资源文件平台与 SDK 不一致</div>
+  </div>
+</div>
+
+<h2>所有发现的问题及修复</h2>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>问题</th>
+    <th>文件</th>
+    <th>具体原因</th>
+    <th>修复方式</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>C++ 错误码被掩盖</td>
+    <td><code>src/tts_make.cpp</code></td>
+    <td><code>init()</code> 中 MSPLogin 失败后 <code>goto exit</code> 仍 <code>return 0</code>；<code>main()</code> 无条件 <code>return 0</code>。无论合成是否成功，进程退出码始终为 0</td>
+    <td>引入 <code>init_ret</code> 变量跟踪真实错误码；<code>main()</code> 传播 <code>init()</code> 的返回值；添加 <code>rclcpp::shutdown()</code></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>resource 资源文件路径错误</td>
+    <td><code>scripts/tts_gui.py</code></td>
+    <td><code>ros2 run</code> 命令未传入 <code>source_path</code>，默认为空字符串，导致 jet 资源路径变成 <code>/config/bin/msc/...</code>（从根目录查找）</td>
+    <td>新增 <code>PROJECT_ROOT</code> 常量，在命令中添加 <code>-p source_path:={PROJECT_ROOT}</code></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>绝对路径拼接错误</td>
+    <td><code>src/tts_make.cpp</code></td>
+    <td><code>output_dir = source_path + "/" + save_dir</code>，当两者都是绝对路径时产生双重拼接</td>
+    <td>判断 <code>save_dir</code> 是否以 <code>/</code> 开头，是则直接使用</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>YAML 参数未加载</td>
+    <td><code>scripts/tts_gui.py</code></td>
+    <td><code>ros2 run</code> 不支持自动加载 YAML 参数文件，导致 <code>appid</code>、<code>sample_rate</code>、<code>rdn</code>、<code>pitch</code> 均为默认值</td>
+    <td>使用 <code>--params-file</code> 加载 <code>tts_params.yaml</code>；动态参数通过 <code>-p</code> 覆盖</td>
+  </tr>
+</table>
+
+<h2>最终代码修改清单</h2>
+
+<h3>src/tts_make.cpp</h3>
+
+<h4>修改 1：修复输出路径构造</h4>
+<div class="code">// 修改前：始终拼接 source_path + save_dir
+std::string output_dir = source_path;
+if (!output_dir.empty() && output_dir.back() != '/') {
+    output_dir += "/";
+}
+output_dir += save_dir;
+
+// 修改后：save_dir 为绝对路径时直接使用
+std::string output_dir;
+if (!save_dir.empty() && save_dir[0] == '/') {
+    output_dir = save_dir;
+} else {
+    output_dir = source_path;
+    if (!output_dir.empty() && output_dir.back() != '/') {
+        output_dir += "/";
+    }
+    output_dir += save_dir;
+}
+if (output_dir.back() != '/') {
+    output_dir += "/";
+}</div>
+
+<h4>修改 2：修复错误处理</h4>
+<div class="code">// 修改前：MSPLogin 失败 → goto exit → return 0
+ret = MSPLogin(NULL, NULL, login_params);
+if (MSP_SUCCESS != ret){
+    goto exit;
+}
+...
+exit:
+    MSPLogout();
+    return 0;  // 始终返回成功
+
+// 修改后：返回真实错误码
+int init_ret = MSP_SUCCESS;
+ret = MSPLogin(NULL, NULL, login_params);
+if (MSP_SUCCESS != ret){
+    init_ret = ret;
+    goto exit;
+}
+...
+exit:
+    MSPLogout();
+    return init_ret;  // 返回真实错误码</div>
+
+<h4>修改 3：main() 传播退出码</h4>
+<div class="code">// 修改前
+return 0;
+
+// 修改后
+int ret = tts_make.init();
+rclcpp::shutdown();
+return ret;</div>
+
+<h3>scripts/tts_gui.py</h3>
+
+<h4>修改 4：添加常量</h4>
+<div class="code">SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+TTS_PARAMS_FILE = os.path.join(PROJECT_ROOT, "config", "tts_params.yaml")</div>
+
+<h4>修改 5：ROS2 命令增加参数文件 + source_path</h4>
+<div class="code">cmd = [
+    "ros2", "run", "tts", "tts_node",
+    "--ros-args",
+    "--params-file", TTS_PARAMS_FILE,       # 加载 YAML（appid, sample_rate 等）
+    "-p", f"tts_text:={text}",
+    "-p", f"voice_name:={voice}",
+    "-p", f"speed:={speed}",
+    "-p", f"volume:={volume}",
+    "-p", f"save_dir:={audio_dir_arg}",
+    "-p", f"source_path:={PROJECT_ROOT}",   # 资源文件路径
+]</div>
+
+<h2>非代码问题及解决</h2>
+
+<table>
+  <tr>
+    <th>错误码</th>
+    <th>常量名</th>
+    <th>含义</th>
+    <th>解决方法</th>
+  </tr>
+  <tr>
+    <td>11212</td>
+    <td><code>MSP_ERROR_AUTH_TRIAL_EXPIRED</code></td>
+    <td>试用授权已过期</td>
+    <td>在讯飞开放平台注册新账号，获取新 appid</td>
+  </tr>
+  <tr>
+    <td>24110</td>
+    <td><code>SPEECH_ERROR_AISOUND_LBENDIAN</code></td>
+    <td>jet 资源文件字节序与 SDK 不匹配</td>
+    <td>下载与系统架构（x86_64）匹配的资源包，替换 <code>config/bin/msc/res/tts/</code></td>
+  </tr>
+</table>
+
+<h2>错误码速查（讯飞 MSC SDK）</h2>
+<table>
+  <tr><th>范围</th><th>分类</th></tr>
+  <tr><td>10100 ~ 10142</td><td>通用错误（General）</td></tr>
+  <tr><td>10200 ~ 10228</td><td>网络错误（Network）</td></tr>
+  <tr><td>10300 ~ 10325</td><td>消息错误（MSSP Message）</td></tr>
+  <tr><td>10400 ~ 10408</td><td>数据库错误（Database）</td></tr>
+  <tr><td>10500 ~ 10511</td><td>资源错误（Resource）</td></tr>
+  <tr><td>10600 ~ 10603</td><td>TTS 引擎错误</td></tr>
+  <tr><td>11200 ~ 11213</td><td>授权错误（Auth）</td></tr>
+  <tr><td>24000 ~ 24009</td><td>TTS 操作错误（AiSound Operation）</td></tr>
+  <tr><td>24100 ~ 24114</td><td>TTS 引擎内部错误（AiSound Engine）</td></tr>
+</table>
+
+<div class="summary-box">
+  <h3 style="margin-top:0">核心教训</h3>
+  <ul>
+    <li><strong>错误码必须传播</strong>：C/C++ 程序中不能"吃掉"错误码返回 0，否则上层无法感知失败</li>
+    <li><strong>ros2 run 不自动加载 YAML</strong>：与 launch 文件不同，<code>ros2 run</code> 需要显式 <code>--params-file</code> 或逐参数 <code>-p</code> 传入</li>
+    <li><strong>路径拼接要判断绝对路径</strong>：拼接 base + sub 前需检查 sub 是否为绝对路径</li>
+    <li><strong>讯飞 SDK 对平台和授权敏感</strong>：jet 文件必须与 libmsc.so 同架构，appid 必须在有效期内</li>
+  </ul>
+</div>
+
+</body>
+</html>

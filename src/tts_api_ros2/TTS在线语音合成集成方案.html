@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTS 导览语音控制台 — 在线语音合成集成方案</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-secondary: #5a6c7d;
+    --border: #e0e4e8;
+    --accent: #4CAF50;
+    --accent-hover: #45a049;
+    --code-bg: #f1f3f5;
+    --tag-offline: #6c757d;
+    --tag-online: #0d6efd;
+    --warning-bg: #fff3cd;
+    --warning-border: #ffc107;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  h1 .subtitle {
+    display: block;
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  h2 {
+    font-size: 20px;
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+  }
+  h3 { font-size: 16px; margin: 20px 0 10px; color: #34495e; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .arch-diagram {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    font-family: "Fira Code", "Cascadia Code", "Source Code Pro", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 24px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .arch-diagram .box  { color: #89b4fa; }
+  .arch-diagram .arrow { color: #a6e3a1; }
+  .arch-diagram .file { color: #f9e2af; }
+  .arch-diagram .tag  { color: #f38ba8; }
+  .arch-diagram .dim  { color: #6c7086; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td { font-size: 14px; }
+
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Fira Code", "Cascadia Code", monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Fira Code", "Cascadia Code", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .tag-offline { background: var(--tag-offline); }
+  .tag-online  { background: var(--tag-online); }
+
+  .badge-rec {
+    display: inline-block;
+    background: #dc3545;
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; font-size: 14px; }
+
+  .note {
+    background: var(--warning-bg);
+    border-left: 4px solid var(--warning-border);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #856404;
+  }
+
+  .footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 20px 12px; }
+    .card { padding: 16px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>
+  TTS 导览语音控制台
+  <span class="subtitle">离线 + 在线双引擎语音合成集成方案</span>
+</h1>
+
+<!-- ============================================================ -->
+<h2>1. 背景与目标</h2>
+
+<div class="card">
+  <p>原有 GUI 仅支持基于 iFlytek MSC 的<strong>离线语音合成</strong>，声音生硬、不够自然。项目引入了 <strong>SparkChain Linux SDK 2.1.0</strong>，提供云端在线语音合成能力，发音更拟人、断句更自然。</p>
+
+  <h3>目标</h3>
+  <ul>
+    <li>用户可在 GUI 中一键切换<strong>离线合成</strong>和<strong>在线合成</strong></li>
+    <li>在线合成支持 7 种发音人，默认推荐 <code>x4_yezi</code>（讯飞小露，声音最拟人）</li>
+    <li>API 凭证通过 GUI 对话框配置并持久化</li>
+    <li>输出文件名区分合成来源，用户一眼可辨别</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2>2. 系统架构</h2>
+
+<div class="arch-diagram">
+<span class="dim">┌─────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>                   <span class="box">tts_gui.py</span>  (PyQt5)                     <span class="dim">│</span>
+<span class="dim">│</span>                      主控制台界面                          <span class="dim">│</span>
+<span class="dim">├──────────────────────┬──────────────────────────────────┤</span>
+<span class="dim">│</span>     <span class="tag">离线引擎</span>          <span class="dim">│</span>      <span class="tag">在线引擎</span>                       <span class="dim">│</span>
+<span class="dim">│</span>                      <span class="dim">│</span>                                  <span class="dim">│</span>
+<span class="dim">│</span>  <span class="arrow">subprocess</span>           <span class="dim">│</span>  <span class="arrow">subprocess</span>                       <span class="dim">│</span>
+<span class="dim">│</span>  ros2 run tts tts_node  <span class="dim">│</span>  online_tts_cli                    <span class="dim">│</span>
+<span class="dim">│</span>       <span class="arrow">│</span>                <span class="dim">│</span>       <span class="arrow">│</span>                            <span class="dim">│</span>
+<span class="dim">│</span>       <span class="arrow">▼</span>                <span class="dim">│</span>       <span class="arrow">▼</span>                            <span class="dim">│</span>
+<span class="dim">│</span>  <span class="box">libmsc.so</span>             <span class="dim">│</span>  <span class="box">libSparkChain.so</span>                <span class="dim">│</span>
+<span class="dim">│</span>  (iFlytek MSC 本地)     <span class="dim">│</span>  (SparkChain 云端)                 <span class="dim">│</span>
+<span class="dim">├──────────────────────┴──────────────────────────────────┤</span>
+<span class="dim">│</span>                        <span class="arrow">▼</span>                               <span class="dim">│</span>
+<span class="dim">│</span>               <span class="file">audio/</span>                                    <span class="dim">│</span>
+<span class="dim">│</span>  <span class="file">offline_2026-05-28_21:30:00.wav</span>   <span class="dim">← 离线合成</span>          <span class="dim">│</span>
+<span class="dim">│</span>  <span class="file">online_2026-05-28_21:30:15.wav</span>    <span class="dim">← 在线合成</span>          <span class="dim">│</span>
+<span class="dim">└─────────────────────────────────────────────────────────┘</span>
+</div>
+
+<!-- ============================================================ -->
+<h2>3. 文件清单</h2>
+
+<table>
+  <tr>
+    <th>操作</th>
+    <th>文件</th>
+    <th>说明</th>
+  </tr>
+  <tr>
+    <td><span class="tag tag-online">新建</span></td>
+    <td><code>SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/online_tts_cli.cpp</code></td>
+    <td>C++ 命令行封装工具</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-online">新建</span></td>
+    <td><code>SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/build_cli.sh</code></td>
+    <td>编译脚本</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-online">新建</span></td>
+    <td><code>SparkChain_Linux_SDK_2.1.0_rc4/ai/tts/online_tts_cli</code></td>
+    <td>编译产物（可执行文件）</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-offline">修改</span></td>
+    <td><code>scripts/tts_gui.py</code></td>
+    <td>GUI 集成在线合成能力</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-offline">修改</span></td>
+    <td><code>scripts/tts_gui_config.json</code></td>
+    <td>运行时自动更新，新增凭证和引擎字段</td>
+  </tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>4. 核心组件详解</h2>
+
+<h3>4.1 C++ 命令行封装 — <code>online_tts_cli</code></h3>
+
+<div class="card">
+  <p>基于 SDK demo <code>onlineTTS.cpp</code> 改造，将交互式菜单程序变为标准 CLI 工具。</p>
+
+  <h4>命令行接口</h4>
+  <pre>online_tts_cli \
+  --text      "你好世界"     \
+  --voice     x4_yezi        \
+  --speed     50             \
+  --volume    50             \
+  --output    /path/to/out.wav \
+  --appid     你的APPID       \
+  --apikey    你的APIKey      \
+  --apisecret 你的APISecret</pre>
+
+  <h4>实现细节</h4>
+  <ul>
+    <li>参数解析：简单的 <code>argv</code> 遍历，必填参数为空时打印用法并返回非零</li>
+    <li>SDK 初始化：<code>SparkChainConfig::builder()</code> 链式配置，<code>logLevel=4</code>（WARN，安静模式）</li>
+    <li>合成：创建 <code>OnlineTTS</code> 对象，注册回调，设置 <code>rdn/speed/volume</code> 参数，调用 <code>arun()</code></li>
+    <li>WAV 输出：回调中先写空 WAV 头 → 流式写 PCM 数据 → 完成时回填文件头 data size 字段</li>
+    <li>超时机制：主线程 <code>sleep(1)</code> 轮询，最多等待 60 次（60s）</li>
+    <li>返回码：0=成功，1=参数错误，2=SDK初始化失败，3=合成请求失败，4=超时，5=输出无效</li>
+    <li>错误信息全部输出到 stderr，stdout 留给正常日志</li>
+  </ul>
+
+  <h4>编译</h4>
+  <pre>g++ -std=c++11 -I ../../include ./online_tts_cli.cpp \
+    -o online_tts_cli -L../../libs -lSparkChain -ldl -lpthread</pre>
+</div>
+
+<h3>4.2 GUI 改造 — <code>tts_gui.py</code></h3>
+
+<div class="card">
+
+  <h4>4.2.1 引擎选择</h4>
+  <p>在"合成参数设置"面板最左侧新增 <strong>RadioButton 组</strong>：</p>
+  <ul>
+    <li><code>◉ 离线合成</code>（默认选中）</li>
+    <li><code>○ 在线合成</code></li>
+  </ul>
+  <p>切换时自动更新发音人下拉框内容，并检查在线凭证是否已配置。</p>
+
+  <h4>4.2.2 发音人列表</h4>
+  <table>
+    <tr><th>引擎</th><th>发音人列表</th></tr>
+    <tr>
+      <td><span class="tag tag-offline">离线</span></td>
+      <td>xiaoyan（讯飞小燕）、xiaofeng（讯飞小峰）</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-online">在线</span></td>
+      <td>
+        <strong>x4_yezi</strong>（讯飞小露）<span class="badge-rec">推荐</span>、
+        x4_xiaoyan（讯飞小燕 增强）、
+        xiaoyan（讯飞小燕）、
+        aisjiuxu（讯飞许久）、
+        aisxping（讯飞小萍）、
+        aisjinger（讯飞小婧）、
+        aisbabyxu（讯飞许小宝）
+      </td>
+    </tr>
+  </table>
+
+  <h4>4.2.3 凭证管理</h4>
+  <p>配置文件 <code>tts_gui_config.json</code> 新增字段：</p>
+  <pre>{
+  "engine": "offline",
+  "sparkchain_appid": "",
+  "sparkchain_api_key": "",
+  "sparkchain_api_secret": ""
+}</pre>
+  <ul>
+    <li>首次切换到在线引擎时，如凭证为空，自动弹出 <code>QDialog</code> 收集 APPID / APIKey / APISecret</li>
+    <li>APISecret 输入框使用 <code>Password</code> 回显模式</li>
+    <li>设置面板有"凭证设置"按钮可随时修改</li>
+    <li>合成时凭证通过命令行参数传给 <code>online_tts_cli</code>，不写入日志</li>
+  </ul>
+
+  <h4>4.2.4 合成分支逻辑</h4>
+  <pre>_run_synthesis(text)
+  ├── if online  → _run_online_synthesis()
+  │     ├── 构建 online_tts_cli 命令
+  │     ├── 设置 LD_LIBRARY_PATH 指向 SDK libs/
+  │     ├── cwd 设为 CLI 工具所在目录（workDir 需要可写）
+  │     └── subprocess.run(timeout=60)
+  │
+  └── if offline → _run_offline_synthesis()
+        ├── ros2 run tts tts_node ...（原有逻辑）
+        └── 合成完自动重命名为 offline_*.wav</pre>
+
+  <h4>4.2.5 文件命名规则</h4>
+  <table>
+    <tr><th>引擎</th><th>文件名格式</th><th>示例</th></tr>
+    <tr>
+      <td><span class="tag tag-offline">离线</span></td>
+      <td><code>offline_YYYY-MM-DD_HH:MM:SS.wav</code></td>
+      <td>offline_2026-05-28_21:30:00.wav</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-online">在线</span></td>
+      <td><code>online_YYYY-MM-DD_HH:MM:SS.wav</code></td>
+      <td>online_2026-05-28_21:30:15.wav</td>
+    </tr>
+  </table>
+  <p>离线文件在 <code>tts_node</code> 生成原始时间戳文件名后，由 GUI 自动加 <code>offline_</code> 前缀重命名；在线文件由 CLI 工具直接以 <code>online_</code> 前缀命名。</p>
+
+  <h4>4.2.6 状态提示</h4>
+  <ul>
+    <li>在线模式合成中：<code>"正在连接云端语音服务，请稍候..."</code></li>
+    <li>离线模式合成中：<code>"正在本地合成语音，请稍候..."</code></li>
+    <li>在线合成失败时显示 stderr 中的错误详情</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2>5. 在线发音人参考</h2>
+
+<table>
+  <tr><th>参数值</th><th>显示名称</th><th>说明</th></tr>
+  <tr>
+    <td><code>x4_yezi</code></td>
+    <td>讯飞小露 <span class="badge-rec">推荐</span></td>
+    <td>声音最拟人，默认推荐</td>
+  </tr>
+  <tr><td><code>x4_xiaoyan</code></td><td>讯飞小燕（增强）</td><td>比基础小燕效果好，无奇怪断句</td></tr>
+  <tr><td><code>xiaoyan</code></td><td>讯飞小燕</td><td>基础版本</td></tr>
+  <tr><td><code>aisjiuxu</code></td><td>讯飞许久</td><td></td></tr>
+  <tr><td><code>aisxping</code></td><td>讯飞小萍</td><td></td></tr>
+  <tr><td><code>aisjinger</code></td><td>讯飞小婧</td><td></td></tr>
+  <tr><td><code>aisbabyxu</code></td><td>讯飞许小宝</td><td></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>6. 使用指南</h2>
+
+<div class="card">
+  <ol>
+    <li><strong>编译 CLI 工具</strong>（首次使用）：
+      <pre>cd SparkChain_Linux_SDK_2.1.0_rc4/ai/tts
+bash build_cli.sh</pre>
+    </li>
+    <li><strong>启动 GUI</strong>（需要 ROS2 环境）：
+      <pre>source /opt/ros/humble/setup.bash
+source install/setup.bash
+python3 scripts/tts_gui.py</pre>
+    </li>
+    <li><strong>在线合成配置</strong>：
+      <ul>
+        <li>在界面底部点击"在线合成"单选按钮</li>
+        <li>首次使用会弹出凭证对话框，填入讯飞开放平台控制台的 APPID / APIKey / APISecret</li>
+        <li>发音人默认选中推荐的"讯飞小露（x4_yezi）"</li>
+      </ul>
+    </li>
+    <li><strong>合成语音</strong>：输入文本 → 点击"合成并播放"</li>
+    <li><strong>区分文件</strong>：左侧列表按时间倒序显示，文件名前缀 <code>online_</code> / <code>offline_</code> 一目了然</li>
+  </ol>
+
+  <div class="note">
+    <strong>注意</strong>：在线合成需要网络连接。如遇到 <code>SDK初始化失败</code> 错误，请检查凭证是否正确以及 <code>libSparkChain.so</code> 是否与当前系统 glibc 版本兼容。
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>7. 环境依赖</h2>
+
+<table>
+  <tr><th>组件</th><th>依赖</th></tr>
+  <tr><td>离线 TTS</td><td><code>libmsc.so</code>（iFlytek MSC），ROS2 Humble，<code>tts_node</code> 可执行文件</td></tr>
+  <tr><td>在线 TTS</td><td><code>libSparkChain.so</code>（SparkChain 2.1.0），网络连接，讯飞开放平台凭证</td></tr>
+  <tr><td>GUI</td><td>Python 3.x，PyQt5，pygame</td></tr>
+  <tr><td>编译</td><td>g++ (C++11)，libdl，libpthread</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<div class="footer">
+  <p>TTS 导览语音控制台 · 离线 + 在线双引擎方案 · 2026-05-28</p>
+</div>
+
+</div>
+</body>
+</html>

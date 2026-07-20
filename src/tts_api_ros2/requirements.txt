@@ -1,0 +1,12 @@
+# 讯飞在线语音合成 API 依赖
+xfyunsdkspeech>=0.0.4
+
+# ROS2 Python 客户端库
+rclpy
+
+# GUI 与音频播放
+PyQt5
+pygame
+
+# 开发工具（可选）
+python-dotenv

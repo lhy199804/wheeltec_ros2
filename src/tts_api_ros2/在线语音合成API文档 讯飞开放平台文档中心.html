@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <title>在线语音合成API文档 | 讯飞开放平台文档中心</title>
+    <meta name="description" content="">
+    
+    <meta name="description" content="如果您对讯飞AI能力接入感到无从下手，现在您可以通过阅读这些文档获得帮助">
+    <link rel="preload" href="/doc/assets/css/0.styles.411dad73.css" as="style"><link rel="preload" href="/doc/assets/js/app.5fe3f8b3.js" as="script"><link rel="preload" href="/doc/assets/js/4.38677032.js" as="script"><link rel="preload" href="/doc/assets/js/3.a2382f8b.js" as="script"><link rel="preload" href="/doc/assets/js/399.7f6e7cd4.js" as="script"><link rel="preload" href="/doc/assets/js/2.ee4aa162.js" as="script"><link rel="prefetch" href="/doc/assets/js/1.d2f0c2f7.js"><link rel="prefetch" href="/doc/assets/js/10.f42cde0a.js"><link rel="prefetch" href="/doc/assets/js/100.0e09b131.js"><link rel="prefetch" href="/doc/assets/js/101.6c8a51ab.js"><link rel="prefetch" href="/doc/assets/js/102.a7f10347.js"><link rel="prefetch" href="/doc/assets/js/103.f2896a73.js"><link rel="prefetch" href="/doc/assets/js/104.f9c32479.js"><link rel="prefetch" href="/doc/assets/js/105.4a4fe1cd.js"><link rel="prefetch" href="/doc/assets/js/106.0fef4746.js"><link rel="prefetch" href="/doc/assets/js/107.b8f71b51.js"><link rel="prefetch" href="/doc/assets/js/108.51b6ef9f.js"><link rel="prefetch" href="/doc/assets/js/109.020c9b39.js"><link rel="prefetch" href="/doc/assets/js/11.15a11654.js"><link rel="prefetch" href="/doc/assets/js/110.f6f9a90e.js"><link rel="prefetch" href="/doc/assets/js/111.e62f04e8.js"><link rel="prefetch" href="/doc/assets/js/112.ae3e7cdd.js"><link rel="prefetch" href="/doc/assets/js/113.0b71c94d.js"><link rel="prefetch" href="/doc/assets/js/114.ce8182a2.js"><link rel="prefetch" href="/doc/assets/js/115.11f21b5b.js"><link rel="prefetch" href="/doc/assets/js/116.99058590.js"><link rel="prefetch" href="/doc/assets/js/117.9a023f9f.js"><link rel="prefetch" href="/doc/assets/js/118.4e22c205.js"><link rel="prefetch" href="/doc/assets/js/119.abf6786f.js"><link rel="prefetch" href="/doc/assets/js/12.c59127b9.js"><link rel="prefetch" href="/doc/assets/js/120.7ba3fd3a.js"><link rel="prefetch" href="/doc/assets/js/121.d39e9a40.js"><link rel="prefetch" href="/doc/assets/js/122.714d8ec5.js"><link rel="prefetch" href="/doc/assets/js/123.50c63f67.js"><link rel="prefetch" href="/doc/assets/js/124.488f681c.js"><link rel="prefetch" href="/doc/assets/js/125.ade9d326.js"><link rel="prefetch" href="/doc/assets/js/126.a9940eea.js"><link rel="prefetch" href="/doc/assets/js/127.1923031b.js"><link rel="prefetch" href="/doc/assets/js/128.14f8d536.js"><link rel="prefetch" href="/doc/assets/js/129.17431356.js"><link rel="prefetch" href="/doc/assets/js/13.273c224b.js"><link rel="prefetch" href="/doc/assets/js/130.f8393be6.js"><link rel="prefetch" href="/doc/assets/js/131.48efbf43.js"><link rel="prefetch" href="/doc/assets/js/132.133c72b9.js"><link rel="prefetch" href="/doc/assets/js/133.1529ca27.js"><link rel="prefetch" href="/doc/assets/js/134.e8c7a9ae.js"><link rel="prefetch" href="/doc/assets/js/135.d09116e2.js"><link rel="prefetch" href="/doc/assets/js/136.941a85be.js"><link rel="prefetch" href="/doc/assets/js/137.868c0800.js"><link rel="prefetch" href="/doc/assets/js/138.4d72b708.js"><link rel="prefetch" href="/doc/assets/js/139.cd6b8f78.js"><link rel="prefetch" href="/doc/assets/js/14.004cba17.js"><link rel="prefetch" href="/doc/assets/js/140.c9d26cd1.js"><link rel="prefetch" href="/doc/assets/js/141.6405c883.js"><link rel="prefetch" href="/doc/assets/js/142.1e1d85ae.js"><link rel="prefetch" href="/doc/assets/js/143.2a73368f.js"><link rel="prefetch" href="/doc/assets/js/144.2071beb6.js"><link rel="prefetch" href="/doc/assets/js/145.27925ea1.js"><link rel="prefetch" href="/doc/assets/js/146.60767671.js"><link rel="prefetch" href="/doc/assets/js/147.2f6633cb.js"><link rel="prefetch" href="/doc/assets/js/148.ebcfd5c5.js"><link rel="prefetch" href="/doc/assets/js/149.14307097.js"><link rel="prefetch" href="/doc/assets/js/15.b3ae6818.js"><link rel="prefetch" href="/doc/assets/js/150.d6b6ba60.js"><link rel="prefetch" href="/doc/assets/js/151.3fbf5066.js"><link rel="prefetch" href="/doc/assets/js/152.47faac50.js"><link rel="prefetch" href="/doc/assets/js/153.21005776.js"><link rel="prefetch" href="/doc/assets/js/154.bd8824fc.js"><link rel="prefetch" href="/doc/assets/js/155.0638bf30.js"><link rel="prefetch" href="/doc/assets/js/156.45ea6848.js"><link rel="prefetch" href="/doc/assets/js/157.5fbfd509.js"><link rel="prefetch" href="/doc/assets/js/158.03c5ef20.js"><link rel="prefetch" href="/doc/assets/js/159.7a2042fd.js"><link rel="prefetch" href="/doc/assets/js/16.c9ae8d90.js"><link rel="prefetch" href="/doc/assets/js/160.3f19b8da.js"><link rel="prefetch" href="/doc/assets/js/161.cf282ee0.js"><link rel="prefetch" href="/doc/assets/js/162.0b215edc.js"><link rel="prefetch" href="/doc/assets/js/163.39c09e03.js"><link rel="prefetch" href="/doc/assets/js/164.c1511f86.js"><link rel="prefetch" href="/doc/assets/js/165.f50b9f3c.js"><link rel="prefetch" href="/doc/assets/js/166.2fa60d5b.js"><link rel="prefetch" href="/doc/assets/js/167.88ab94be.js"><link rel="prefetch" href="/doc/assets/js/168.2a083d0f.js"><link rel="prefetch" href="/doc/assets/js/169.d1daaac0.js"><link rel="prefetch" href="/doc/assets/js/17.4aadeb52.js"><link rel="prefetch" href="/doc/assets/js/170.4c25d7dc.js"><link rel="prefetch" href="/doc/assets/js/171.66a398b7.js"><link rel="prefetch" href="/doc/assets/js/172.1b41b114.js"><link rel="prefetch" href="/doc/assets/js/173.fdf5fc7b.js"><link rel="prefetch" href="/doc/assets/js/174.f0809179.js"><link rel="prefetch" href="/doc/assets/js/175.8550bf9a.js"><link rel="prefetch" href="/doc/assets/js/176.ce3c5315.js"><link rel="prefetch" href="/doc/assets/js/177.8903cb61.js"><link rel="prefetch" href="/doc/assets/js/178.2cff176d.js"><link rel="prefetch" href="/doc/assets/js/179.0dd3a829.js"><link rel="prefetch" href="/doc/assets/js/18.019c5823.js"><link rel="prefetch" href="/doc/assets/js/180.bdc0234a.js"><link rel="prefetch" href="/doc/assets/js/181.7adf825a.js"><link rel="prefetch" href="/doc/assets/js/182.0339f66f.js"><link rel="prefetch" href="/doc/assets/js/183.da1ccedd.js"><link rel="prefetch" href="/doc/assets/js/184.6211a71c.js"><link rel="prefetch" href="/doc/assets/js/185.f8cf936c.js"><link rel="prefetch" href="/doc/assets/js/186.b1a8d92a.js"><link rel="prefetch" href="/doc/assets/js/187.843107ea.js"><link rel="prefetch" href="/doc/assets/js/188.41f7ca67.js"><link rel="prefetch" href="/doc/assets/js/189.e1b7c399.js"><link rel="prefetch" href="/doc/assets/js/19.16767cdc.js"><link rel="prefetch" href="/doc/assets/js/190.47506e8a.js"><link rel="prefetch" href="/doc/assets/js/191.48ecba29.js"><link rel="prefetch" href="/doc/assets/js/192.b2923232.js"><link rel="prefetch" href="/doc/assets/js/193.040574a4.js"><link rel="prefetch" href="/doc/assets/js/194.981d244f.js"><link rel="prefetch" href="/doc/assets/js/195.183d6b45.js"><link rel="prefetch" href="/doc/assets/js/196.cfef2ef8.js"><link rel="prefetch" href="/doc/assets/js/197.6abe6a52.js"><link rel="prefetch" href="/doc/assets/js/198.50c724d6.js"><link rel="prefetch" href="/doc/assets/js/199.47685584.js"><link rel="prefetch" href="/doc/assets/js/20.5535c3cd.js"><link rel="prefetch" href="/doc/assets/js/200.ac5efd25.js"><link rel="prefetch" href="/doc/assets/js/201.382ccb52.js"><link rel="prefetch" href="/doc/assets/js/202.25e1ee66.js"><link rel="prefetch" href="/doc/assets/js/203.c8e44c9b.js"><link rel="prefetch" href="/doc/assets/js/204.5cf19445.js"><link rel="prefetch" href="/doc/assets/js/205.544cae70.js"><link rel="prefetch" href="/doc/assets/js/206.bb300766.js"><link rel="prefetch" href="/doc/assets/js/207.eef5fb0c.js"><link rel="prefetch" href="/doc/assets/js/208.c9e69703.js"><link rel="prefetch" href="/doc/assets/js/209.d010c22a.js"><link rel="prefetch" href="/doc/assets/js/21.a90f9332.js"><link rel="prefetch" href="/doc/assets/js/210.7d844f06.js"><link rel="prefetch" href="/doc/assets/js/211.547320bc.js"><link rel="prefetch" href="/doc/assets/js/212.285211e5.js"><link rel="prefetch" href="/doc/assets/js/213.5ef9e426.js"><link rel="prefetch" href="/doc/assets/js/214.c09d4ffd.js"><link rel="prefetch" href="/doc/assets/js/215.b086eb5b.js"><link rel="prefetch" href="/doc/assets/js/216.0461c10a.js"><link rel="prefetch" href="/doc/assets/js/217.cab6d753.js"><link rel="prefetch" href="/doc/assets/js/218.72d0ffd8.js"><link rel="prefetch" href="/doc/assets/js/219.326d3564.js"><link rel="prefetch" href="/doc/assets/js/22.60944f73.js"><link rel="prefetch" href="/doc/assets/js/220.2c8c4b39.js"><link rel="prefetch" href="/doc/assets/js/221.5e1b4961.js"><link rel="prefetch" href="/doc/assets/js/222.5e9e519e.js"><link rel="prefetch" href="/doc/assets/js/223.6d242c1a.js"><link rel="prefetch" href="/doc/assets/js/224.fc0eac2d.js"><link rel="prefetch" href="/doc/assets/js/225.69e70696.js"><link rel="prefetch" href="/doc/assets/js/226.6cfbb158.js"><link rel="prefetch" href="/doc/assets/js/227.f193abbd.js"><link rel="prefetch" href="/doc/assets/js/228.53ccab45.js"><link rel="prefetch" href="/doc/assets/js/229.52b50e08.js"><link rel="prefetch" href="/doc/assets/js/23.771246be.js"><link rel="prefetch" href="/doc/assets/js/230.4b94200e.js"><link rel="prefetch" href="/doc/assets/js/231.23337012.js"><link rel="prefetch" href="/doc/assets/js/232.8832d73b.js"><link rel="prefetch" href="/doc/assets/js/233.e876a37e.js"><link rel="prefetch" href="/doc/assets/js/234.4d64bdbf.js"><link rel="prefetch" href="/doc/assets/js/235.60de0bec.js"><link rel="prefetch" href="/doc/assets/js/236.a9acaaf0.js"><link rel="prefetch" href="/doc/assets/js/237.3c4e2506.js"><link rel="prefetch" href="/doc/assets/js/238.a8e1b1f0.js"><link rel="prefetch" href="/doc/assets/js/239.ab4e968c.js"><link rel="prefetch" href="/doc/assets/js/24.dfcde4af.js"><link rel="prefetch" href="/doc/assets/js/240.b52b55c1.js"><link rel="prefetch" href="/doc/assets/js/241.f76ee862.js"><link rel="prefetch" href="/doc/assets/js/242.4c826f4e.js"><link rel="prefetch" href="/doc/assets/js/243.4c06060d.js"><link rel="prefetch" href="/doc/assets/js/244.e3af530c.js"><link rel="prefetch" href="/doc/assets/js/245.07fce768.js"><link rel="prefetch" href="/doc/assets/js/246.c2ffed1d.js"><link rel="prefetch" href="/doc/assets/js/247.06f93771.js"><link rel="prefetch" href="/doc/assets/js/248.b9af37e1.js"><link rel="prefetch" href="/doc/assets/js/249.b0abef4c.js"><link rel="prefetch" href="/doc/assets/js/25.390eae1c.js"><link rel="prefetch" href="/doc/assets/js/250.cd863453.js"><link rel="prefetch" href="/doc/assets/js/251.10ae911b.js"><link rel="prefetch" href="/doc/assets/js/252.ef13ec40.js"><link rel="prefetch" href="/doc/assets/js/253.40fb8210.js"><link rel="prefetch" href="/doc/assets/js/254.a495b5ef.js"><link rel="prefetch" href="/doc/assets/js/255.0583ac56.js"><link rel="prefetch" href="/doc/assets/js/256.ca6353fa.js"><link rel="prefetch" href="/doc/assets/js/257.6747551d.js"><link rel="prefetch" href="/doc/assets/js/258.8ef283fa.js"><link rel="prefetch" href="/doc/assets/js/259.ad8974d7.js"><link rel="prefetch" href="/doc/assets/js/26.d912c20e.js"><link rel="prefetch" href="/doc/assets/js/260.acd2249a.js"><link rel="prefetch" href="/doc/assets/js/261.926a688d.js"><link rel="prefetch" href="/doc/assets/js/262.5dfb996f.js"><link rel="prefetch" href="/doc/assets/js/263.02dda037.js"><link rel="prefetch" href="/doc/assets/js/264.07e4925a.js"><link rel="prefetch" href="/doc/assets/js/265.36df3b48.js"><link rel="prefetch" href="/doc/assets/js/266.9a1703ae.js"><link rel="prefetch" href="/doc/assets/js/267.63ecf7ab.js"><link rel="prefetch" href="/doc/assets/js/268.1316de12.js"><link rel="prefetch" href="/doc/assets/js/269.1f920fae.js"><link rel="prefetch" href="/doc/assets/js/27.21e2e665.js"><link rel="prefetch" href="/doc/assets/js/270.35e4e833.js"><link rel="prefetch" href="/doc/assets/js/271.c8ba21c6.js"><link rel="prefetch" href="/doc/assets/js/272.14043aae.js"><link rel="prefetch" href="/doc/assets/js/273.833200a1.js"><link rel="prefetch" href="/doc/assets/js/274.6fafd805.js"><link rel="prefetch" href="/doc/assets/js/275.c6aaf76f.js"><link rel="prefetch" href="/doc/assets/js/276.07b50765.js"><link rel="prefetch" href="/doc/assets/js/277.a8787426.js"><link rel="prefetch" href="/doc/assets/js/278.d3599240.js"><link rel="prefetch" href="/doc/assets/js/279.efb2de17.js"><link rel="prefetch" href="/doc/assets/js/28.3aed7a42.js"><link rel="prefetch" href="/doc/assets/js/280.73d777c3.js"><link rel="prefetch" href="/doc/assets/js/281.2a7463e4.js"><link rel="prefetch" href="/doc/assets/js/282.1bce8650.js"><link rel="prefetch" href="/doc/assets/js/283.a1c69814.js"><link rel="prefetch" href="/doc/assets/js/284.c64475c0.js"><link rel="prefetch" href="/doc/assets/js/285.f92aa87a.js"><link rel="prefetch" href="/doc/assets/js/286.4bf59d94.js"><link rel="prefetch" href="/doc/assets/js/287.5e57e2f2.js"><link rel="prefetch" href="/doc/assets/js/288.9298fb1a.js"><link rel="prefetch" href="/doc/assets/js/289.821e161e.js"><link rel="prefetch" href="/doc/assets/js/29.345a5b04.js"><link rel="prefetch" href="/doc/assets/js/290.da325061.js"><link rel="prefetch" href="/doc/assets/js/291.11b8bad1.js"><link rel="prefetch" href="/doc/assets/js/292.55156137.js"><link rel="prefetch" href="/doc/assets/js/293.f593b773.js"><link rel="prefetch" href="/doc/assets/js/294.789108da.js"><link rel="prefetch" href="/doc/assets/js/295.a220aabe.js"><link rel="prefetch" href="/doc/assets/js/296.80630477.js"><link rel="prefetch" href="/doc/assets/js/297.ae0362fe.js"><link rel="prefetch" href="/doc/assets/js/298.0ebfcf16.js"><link rel="prefetch" href="/doc/assets/js/299.3ab2db27.js"><link rel="prefetch" href="/doc/assets/js/30.639b6181.js"><link rel="prefetch" href="/doc/assets/js/300.611e2316.js"><link rel="prefetch" href="/doc/assets/js/301.8a62fdd6.js"><link rel="prefetch" href="/doc/assets/js/302.e7c78d8f.js"><link rel="prefetch" href="/doc/assets/js/303.32313b73.js"><link rel="prefetch" href="/doc/assets/js/304.d6a11177.js"><link rel="prefetch" href="/doc/assets/js/305.4e5ccb73.js"><link rel="prefetch" href="/doc/assets/js/306.5bba22e0.js"><link rel="prefetch" href="/doc/assets/js/307.f6582b2e.js"><link rel="prefetch" href="/doc/assets/js/308.a0616f7f.js"><link rel="prefetch" href="/doc/assets/js/309.df849cf6.js"><link rel="prefetch" href="/doc/assets/js/31.86ba52cc.js"><link rel="prefetch" href="/doc/assets/js/310.022b10d0.js"><link rel="prefetch" href="/doc/assets/js/311.4ddada04.js"><link rel="prefetch" href="/doc/assets/js/312.18d6cdd0.js"><link rel="prefetch" href="/doc/assets/js/313.51fa657a.js"><link rel="prefetch" href="/doc/assets/js/314.71e86581.js"><link rel="prefetch" href="/doc/assets/js/315.3227a573.js"><link rel="prefetch" href="/doc/assets/js/316.84381bcd.js"><link rel="prefetch" href="/doc/assets/js/317.29beb4f6.js"><link rel="prefetch" href="/doc/assets/js/318.4a7e5351.js"><link rel="prefetch" href="/doc/assets/js/319.d954e0f1.js"><link rel="prefetch" href="/doc/assets/js/32.422177f2.js"><link rel="prefetch" href="/doc/assets/js/320.a6443669.js"><link rel="prefetch" href="/doc/assets/js/321.39211228.js"><link rel="prefetch" href="/doc/assets/js/322.1606f396.js"><link rel="prefetch" href="/doc/assets/js/323.08a6c84a.js"><link rel="prefetch" href="/doc/assets/js/324.f5220f1c.js"><link rel="prefetch" href="/doc/assets/js/325.d6b8041f.js"><link rel="prefetch" href="/doc/assets/js/326.0ac8e4c8.js"><link rel="prefetch" href="/doc/assets/js/327.a6553cd9.js"><link rel="prefetch" href="/doc/assets/js/328.84a37dd6.js"><link rel="prefetch" href="/doc/assets/js/329.b99f5a99.js"><link rel="prefetch" href="/doc/assets/js/33.5f2b7909.js"><link rel="prefetch" href="/doc/assets/js/330.84e5ade6.js"><link rel="prefetch" href="/doc/assets/js/331.570022b0.js"><link rel="prefetch" href="/doc/assets/js/332.85fc7271.js"><link rel="prefetch" href="/doc/assets/js/333.e0daae34.js"><link rel="prefetch" href="/doc/assets/js/334.efa4a75a.js"><link rel="prefetch" href="/doc/assets/js/335.d1a42c79.js"><link rel="prefetch" href="/doc/assets/js/336.ca05eb06.js"><link rel="prefetch" href="/doc/assets/js/337.1d12b9c2.js"><link rel="prefetch" href="/doc/assets/js/338.4e7dc194.js"><link rel="prefetch" href="/doc/assets/js/339.1105a13c.js"><link rel="prefetch" href="/doc/assets/js/34.842e9efe.js"><link rel="prefetch" href="/doc/assets/js/340.2edeaf7b.js"><link rel="prefetch" href="/doc/assets/js/341.094c0f23.js"><link rel="prefetch" href="/doc/assets/js/342.8275ba9b.js"><link rel="prefetch" href="/doc/assets/js/343.f3cca0ca.js"><link rel="prefetch" href="/doc/assets/js/344.f9d75d8a.js"><link rel="prefetch" href="/doc/assets/js/345.e2bcb584.js"><link rel="prefetch" href="/doc/assets/js/346.c179582b.js"><link rel="prefetch" href="/doc/assets/js/347.e787f0b0.js"><link rel="prefetch" href="/doc/assets/js/348.da907c88.js"><link rel="prefetch" href="/doc/assets/js/349.d2e3cc68.js"><link rel="prefetch" href="/doc/assets/js/35.ea25a6d0.js"><link rel="prefetch" href="/doc/assets/js/350.53bfe193.js"><link rel="prefetch" href="/doc/assets/js/351.08c1017e.js"><link rel="prefetch" href="/doc/assets/js/352.00c71b5f.js"><link rel="prefetch" href="/doc/assets/js/353.032c5ca0.js"><link rel="prefetch" href="/doc/assets/js/354.a0f2873f.js"><link rel="prefetch" href="/doc/assets/js/355.22eec8ac.js"><link rel="prefetch" href="/doc/assets/js/356.cc0bbab0.js"><link rel="prefetch" href="/doc/assets/js/357.8020ce39.js"><link rel="prefetch" href="/doc/assets/js/358.3dc17c89.js"><link rel="prefetch" href="/doc/assets/js/359.8b1a8ccd.js"><link rel="prefetch" href="/doc/assets/js/36.61b18c16.js"><link rel="prefetch" href="/doc/assets/js/360.80f9025a.js"><link rel="prefetch" href="/doc/assets/js/361.4bc48b65.js"><link rel="prefetch" href="/doc/assets/js/362.01ed49bc.js"><link rel="prefetch" href="/doc/assets/js/363.e0a5781f.js"><link rel="prefetch" href="/doc/assets/js/364.83271ce7.js"><link rel="prefetch" href="/doc/assets/js/365.73354d14.js"><link rel="prefetch" href="/doc/assets/js/366.ed0bbdd1.js"><link rel="prefetch" href="/doc/assets/js/367.57ed86cb.js"><link rel="prefetch" href="/doc/assets/js/368.d15d6de5.js"><link rel="prefetch" href="/doc/assets/js/369.da29d73f.js"><link rel="prefetch" href="/doc/assets/js/37.e9fbbc45.js"><link rel="prefetch" href="/doc/assets/js/370.4a92dcce.js"><link rel="prefetch" href="/doc/assets/js/371.52ee6d52.js"><link rel="prefetch" href="/doc/assets/js/372.c0792150.js"><link rel="prefetch" href="/doc/assets/js/373.272afacb.js"><link rel="prefetch" href="/doc/assets/js/374.1469bdc0.js"><link rel="prefetch" href="/doc/assets/js/375.405d3897.js"><link rel="prefetch" href="/doc/assets/js/376.3659b059.js"><link rel="prefetch" href="/doc/assets/js/377.8dcadde5.js"><link rel="prefetch" href="/doc/assets/js/378.49a7b1d4.js"><link rel="prefetch" href="/doc/assets/js/379.87ab7c25.js"><link rel="prefetch" href="/doc/assets/js/38.95de6c8e.js"><link rel="prefetch" href="/doc/assets/js/380.483e2dd4.js"><link rel="prefetch" href="/doc/assets/js/381.b2ab09fb.js"><link rel="prefetch" href="/doc/assets/js/382.714027e9.js"><link rel="prefetch" href="/doc/assets/js/383.b1dc64ab.js"><link rel="prefetch" href="/doc/assets/js/384.459094cf.js"><link rel="prefetch" href="/doc/assets/js/385.bcc65780.js"><link rel="prefetch" href="/doc/assets/js/386.9b8516fc.js"><link rel="prefetch" href="/doc/assets/js/387.f9ea50d8.js"><link rel="prefetch" href="/doc/assets/js/388.c09e7850.js"><link rel="prefetch" href="/doc/assets/js/389.233a57ee.js"><link rel="prefetch" href="/doc/assets/js/39.e335ffc4.js"><link rel="prefetch" href="/doc/assets/js/390.4f0291e9.js"><link rel="prefetch" href="/doc/assets/js/391.2f59435b.js"><link rel="prefetch" href="/doc/assets/js/392.f40043be.js"><link rel="prefetch" href="/doc/assets/js/393.261de2ac.js"><link rel="prefetch" href="/doc/assets/js/394.b900120d.js"><link rel="prefetch" href="/doc/assets/js/395.d013531f.js"><link rel="prefetch" href="/doc/assets/js/396.fdbb1741.js"><link rel="prefetch" href="/doc/assets/js/397.22f5be9f.js"><link rel="prefetch" href="/doc/assets/js/398.74a0453b.js"><link rel="prefetch" href="/doc/assets/js/40.85a54a9e.js"><link rel="prefetch" href="/doc/assets/js/400.270a2ac3.js"><link rel="prefetch" href="/doc/assets/js/401.d80b7ecc.js"><link rel="prefetch" href="/doc/assets/js/402.6ba8520a.js"><link rel="prefetch" href="/doc/assets/js/403.7e50b006.js"><link rel="prefetch" href="/doc/assets/js/404.cc584c19.js"><link rel="prefetch" href="/doc/assets/js/405.a9d6a3f1.js"><link rel="prefetch" href="/doc/assets/js/406.ddd4f312.js"><link rel="prefetch" href="/doc/assets/js/407.54692234.js"><link rel="prefetch" href="/doc/assets/js/408.d1702079.js"><link rel="prefetch" href="/doc/assets/js/409.1549d62a.js"><link rel="prefetch" href="/doc/assets/js/41.8e08f51d.js"><link rel="prefetch" href="/doc/assets/js/410.89461d44.js"><link rel="prefetch" href="/doc/assets/js/411.0ab3f482.js"><link rel="prefetch" href="/doc/assets/js/412.11ac7f73.js"><link rel="prefetch" href="/doc/assets/js/413.920123ba.js"><link rel="prefetch" href="/doc/assets/js/414.5af1ac8c.js"><link rel="prefetch" href="/doc/assets/js/415.8b9e35ac.js"><link rel="prefetch" href="/doc/assets/js/416.71dabc02.js"><link rel="prefetch" href="/doc/assets/js/417.917da3f8.js"><link rel="prefetch" href="/doc/assets/js/418.3daccf5f.js"><link rel="prefetch" href="/doc/assets/js/419.7f92311c.js"><link rel="prefetch" href="/doc/assets/js/42.bd2d5f0e.js"><link rel="prefetch" href="/doc/assets/js/420.7e41c749.js"><link rel="prefetch" href="/doc/assets/js/421.7eb9a540.js"><link rel="prefetch" href="/doc/assets/js/422.c67790eb.js"><link rel="prefetch" href="/doc/assets/js/423.879b782b.js"><link rel="prefetch" href="/doc/assets/js/424.ead63ef9.js"><link rel="prefetch" href="/doc/assets/js/425.d2fa1f6e.js"><link rel="prefetch" href="/doc/assets/js/426.cd192162.js"><link rel="prefetch" href="/doc/assets/js/427.6158278d.js"><link rel="prefetch" href="/doc/assets/js/428.5ad96142.js"><link rel="prefetch" href="/doc/assets/js/429.1b05c713.js"><link rel="prefetch" href="/doc/assets/js/43.4a7848cd.js"><link rel="prefetch" href="/doc/assets/js/430.600e3317.js"><link rel="prefetch" href="/doc/assets/js/431.d961fd74.js"><link rel="prefetch" href="/doc/assets/js/432.15920738.js"><link rel="prefetch" href="/doc/assets/js/433.174fa15c.js"><link rel="prefetch" href="/doc/assets/js/434.b673f7a4.js"><link rel="prefetch" href="/doc/assets/js/435.c55682ef.js"><link rel="prefetch" href="/doc/assets/js/436.639842d7.js"><link rel="prefetch" href="/doc/assets/js/437.26d9f1f9.js"><link rel="prefetch" href="/doc/assets/js/438.a0b1c0b9.js"><link rel="prefetch" href="/doc/assets/js/439.117b924c.js"><link rel="prefetch" href="/doc/assets/js/44.09c73c2c.js"><link rel="prefetch" href="/doc/assets/js/440.ba2ac1a9.js"><link rel="prefetch" href="/doc/assets/js/441.2b2c90d1.js"><link rel="prefetch" href="/doc/assets/js/442.c7e65cc3.js"><link rel="prefetch" href="/doc/assets/js/443.ec5617b3.js"><link rel="prefetch" href="/doc/assets/js/444.7e4bd52c.js"><link rel="prefetch" href="/doc/assets/js/445.41d390eb.js"><link rel="prefetch" href="/doc/assets/js/446.20a16974.js"><link rel="prefetch" href="/doc/assets/js/447.5a62c2ba.js"><link rel="prefetch" href="/doc/assets/js/448.01eeb192.js"><link rel="prefetch" href="/doc/assets/js/449.e249db1a.js"><link rel="prefetch" href="/doc/assets/js/45.a8bfcbe2.js"><link rel="prefetch" href="/doc/assets/js/450.b204d4ed.js"><link rel="prefetch" href="/doc/assets/js/451.39e9be00.js"><link rel="prefetch" href="/doc/assets/js/452.b73aa592.js"><link rel="prefetch" href="/doc/assets/js/453.239040a5.js"><link rel="prefetch" href="/doc/assets/js/454.f160b993.js"><link rel="prefetch" href="/doc/assets/js/455.909b335a.js"><link rel="prefetch" href="/doc/assets/js/456.0af96f02.js"><link rel="prefetch" href="/doc/assets/js/457.ed3426e8.js"><link rel="prefetch" href="/doc/assets/js/458.e8fe6d43.js"><link rel="prefetch" href="/doc/assets/js/459.61bc4450.js"><link rel="prefetch" href="/doc/assets/js/46.0f557caa.js"><link rel="prefetch" href="/doc/assets/js/460.bc235d10.js"><link rel="prefetch" href="/doc/assets/js/461.5c171e28.js"><link rel="prefetch" href="/doc/assets/js/462.00ad9dcf.js"><link rel="prefetch" href="/doc/assets/js/463.c37b5048.js"><link rel="prefetch" href="/doc/assets/js/464.5067919b.js"><link rel="prefetch" href="/doc/assets/js/465.138f0018.js"><link rel="prefetch" href="/doc/assets/js/466.374ef212.js"><link rel="prefetch" href="/doc/assets/js/47.a0f7cecf.js"><link rel="prefetch" href="/doc/assets/js/48.944a41dd.js"><link rel="prefetch" href="/doc/assets/js/49.87112c69.js"><link rel="prefetch" href="/doc/assets/js/5.ad85f7dc.js"><link rel="prefetch" href="/doc/assets/js/50.128a6a39.js"><link rel="prefetch" href="/doc/assets/js/51.5f4c8c00.js"><link rel="prefetch" href="/doc/assets/js/52.1c9b223d.js"><link rel="prefetch" href="/doc/assets/js/53.91aee3ca.js"><link rel="prefetch" href="/doc/assets/js/54.3f0b8cd7.js"><link rel="prefetch" href="/doc/assets/js/55.aa143a11.js"><link rel="prefetch" href="/doc/assets/js/56.0e26f4ae.js"><link rel="prefetch" href="/doc/assets/js/57.ba204952.js"><link rel="prefetch" href="/doc/assets/js/58.6322eb02.js"><link rel="prefetch" href="/doc/assets/js/59.ff038dd8.js"><link rel="prefetch" href="/doc/assets/js/6.3cf1b46f.js"><link rel="prefetch" href="/doc/assets/js/60.a89f13f2.js"><link rel="prefetch" href="/doc/assets/js/61.232a5cb5.js"><link rel="prefetch" href="/doc/assets/js/62.0f94096d.js"><link rel="prefetch" href="/doc/assets/js/63.03b08508.js"><link rel="prefetch" href="/doc/assets/js/64.c59a4aad.js"><link rel="prefetch" href="/doc/assets/js/65.1a66ffa7.js"><link rel="prefetch" href="/doc/assets/js/66.23538b2a.js"><link rel="prefetch" href="/doc/assets/js/67.0d4e6ed3.js"><link rel="prefetch" href="/doc/assets/js/68.4e347118.js"><link rel="prefetch" href="/doc/assets/js/69.e04ab351.js"><link rel="prefetch" href="/doc/assets/js/7.292b1adf.js"><link rel="prefetch" href="/doc/assets/js/70.015b45a8.js"><link rel="prefetch" href="/doc/assets/js/71.d3f915ad.js"><link rel="prefetch" href="/doc/assets/js/72.0e27b29f.js"><link rel="prefetch" href="/doc/assets/js/73.a6a07d7f.js"><link rel="prefetch" href="/doc/assets/js/74.2a9344ec.js"><link rel="prefetch" href="/doc/assets/js/75.3970a19f.js"><link rel="prefetch" href="/doc/assets/js/76.2d56ab73.js"><link rel="prefetch" href="/doc/assets/js/77.a289fe07.js"><link rel="prefetch" href="/doc/assets/js/78.9b94e457.js"><link rel="prefetch" href="/doc/assets/js/79.df26629d.js"><link rel="prefetch" href="/doc/assets/js/80.ccda39b1.js"><link rel="prefetch" href="/doc/assets/js/81.bdc7a16f.js"><link rel="prefetch" href="/doc/assets/js/82.06f7b2f8.js"><link rel="prefetch" href="/doc/assets/js/83.c9f633ec.js"><link rel="prefetch" href="/doc/assets/js/84.e0c1c0d3.js"><link rel="prefetch" href="/doc/assets/js/85.a8e642af.js"><link rel="prefetch" href="/doc/assets/js/86.f2729535.js"><link rel="prefetch" href="/doc/assets/js/87.af8682bc.js"><link rel="prefetch" href="/doc/assets/js/88.49867719.js"><link rel="prefetch" href="/doc/assets/js/89.7132ad90.js"><link rel="prefetch" href="/doc/assets/js/9.7277a517.js"><link rel="prefetch" href="/doc/assets/js/90.11e07685.js"><link rel="prefetch" href="/doc/assets/js/91.691f818f.js"><link rel="prefetch" href="/doc/assets/js/92.f9c1c660.js"><link rel="prefetch" href="/doc/assets/js/93.3598d326.js"><link rel="prefetch" href="/doc/assets/js/94.a6513c97.js"><link rel="prefetch" href="/doc/assets/js/95.b9655298.js"><link rel="prefetch" href="/doc/assets/js/96.e8a4d600.js"><link rel="prefetch" href="/doc/assets/js/97.2a3b8c59.js"><link rel="prefetch" href="/doc/assets/js/98.a706e316.js"><link rel="prefetch" href="/doc/assets/js/99.c0cbbe0b.js">
+    <link rel="stylesheet" href="/doc/assets/css/0.styles.411dad73.css">
+    <script language="JavaScript" type="text/JavaScript" src="//sso.xfyun.cn/SSOService/login/getcookies"></script>
+    <link rel="stylesheet" href="https://aixfyun-cn-bj.xfyun.cn/common_cdn/docsearch.min.css" />
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container" data-v-56fac40d><div class="h-header" data-v-07eebb88 data-v-56fac40d><div class="h-menu-wrap" data-v-07eebb88><ul class="menu-container" data-v-07eebb88><a href="/" target="_blank" class="logo" data-v-07eebb88></a>  <div class="header-right" data-v-07eebb88><div class="station" data-v-07eebb88><span class="current-station" data-v-07eebb88><i class="icon-earth" data-v-07eebb88></i>
+            中文站
+            <i class="caret" data-v-07eebb88></i></span> <div class="station-options" data-v-07eebb88><span class="station-option active" data-v-07eebb88>中文站</span> <a href="https://global.xfyun.cn/" target="_blank" class="station-option" data-v-07eebb88>English</a></div></div> <a target="_blank" href="https://console.xfyun.cn/app/myapp" class="console" style="color: #333;" data-v-07eebb88>
+          控制台
+        </a></div></ul></div> <div class="menu-panel" style="height:0px;" data-v-07eebb88><div class="sub-menu" data-v-07eebb88><div class="icon-close" data-v-07eebb88></div> <div class="sm__left" data-v-07eebb88><div class="sm__left-menu" data-v-07eebb88><!----></div></div> <div class="sm__middle" data-v-07eebb88><div class="sm__middle_scroll" data-v-07eebb88><ul class="sub-menu__children" data-v-07eebb88></ul></div></div> <div class="sm__right" data-v-07eebb88><div class="sm__right__content" data-v-07eebb88><!----></div></div></div></div></div> <div class="theme-container-main" data-v-56fac40d><div class="sidebar-mask" data-v-56fac40d></div> <aside class="sidebar" data-v-56fac40d><!----> <div class="sidebar-header" data-v-56fac40d>文档中心</div> <ul class="sidebar-links"><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/ysfu.svg"> <span>平台文档</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/spark_dark.png"> <span>星火认知大模型</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/yysb.svg"> <span>语音识别</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading open"><img width="15" height="15" src="/doc/yyhc.svg"> <span>语音合成</span> <span class="line-arrow up"></span></p> <ul class="sidebar-links sidebar-group-items"><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading"><!----> <span>超拟人语音合成</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading"><!----> <span>一句话复刻</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading open"><!----> <span>在线语音合成</span> <span class="line-arrow up"></span></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/doc/tts/online_tts/API.html" aria-current="page" class="active sidebar-link">WebAPI文档</a></li><li><a href="/doc/tts/online_tts/SparkChain-Android-SDK.html" class="sidebar-link">SparkChain Android SDK文档</a></li><li><a href="/doc/tts/online_tts/SparkChain-Linux-SDK.html" class="sidebar-link">SparkChain Linux SDK文档</a></li><li><a href="/doc/tts/online_tts/Android-SDK.html" class="sidebar-link">MSC Android SDK文档</a></li><li><a href="/doc/tts/online_tts/Linux-SDK.html" class="sidebar-link">MSC Linux SDK文档</a></li><li><a href="/doc/tts/online_tts/iOS-SDK.html" class="sidebar-link">MSC iOS SDK文档</a></li><li><a href="/doc/tts/online_tts/Windows-SDK.html" class="sidebar-link">MSC Windows SDK文档</a></li><li><a href="/doc/tts/online_tts/Java-SDK.html" class="sidebar-link">MSC Java SDK文档</a></li><li><a href="/doc/tts/online_tts/tts_agreement.html" class="sidebar-link">服务协议</a></li><li><a href="/doc/tts/online_tts/tts_description.html" class="sidebar-link">在线语音合成服务说明</a></li><li><a href="/doc/tts/online_tts/HarmonyOS-SDK.html" class="sidebar-link">HarmonyOS SDK 文档</a></li><li><a href="/doc/tts/online_tts/train.html" class="sidebar-link">发音人自训练平台</a></li><li><a href="/doc/total_sdk_privacy/online_tts_privacy.html" class="sidebar-link">在线语音合成SDK隐私政策</a></li></ul></section></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading"><!----> <span>长文本语音合成</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading"><!----> <span>离线语音合成</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><p class="sidebar-heading"><!----> <span>离线语音合成（新版）</span> <span class="line-arrow down"></span></p> <!----></section></li></ul></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/yykz.svg"> <span>语音扩展</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/yyxn.svg"> <span>虚拟数字人</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/yycl.svg"> <span>自然语言处理</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/rlsb.svg"> <span>人脸识别</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/wzsb.svg"> <span>文字识别</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/txsb.svg"> <span>图像识别</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/ico_yfw.svg"> <span>基础服务</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/gywm.svg"> <span>解决方案</span> <span class="line-arrow down"></span></p> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading"><img width="15" height="15" src="/doc/msc.svg"> <span>MSC API文档</span> <span class="line-arrow down"></span></p> <!----></section></li></ul> </aside> <main class="page" data-v-56fac40d><div class="page-top" data-v-56fac40d><ul class="breadcrumb"><li><a href="/doc/" class="router-link-active">文档中心</a></li> <li>语音合成</li><li>在线语音合成</li><li>WebAPI 文档</li></ul> <form id="search-form" role="search" class="algolia-search-wrapper search-box"><input id="algolia-search-input" class="search-query"></form></div> <div class="content__default"><h1 id="在线语音合成api文档"><a href="#在线语音合成api文档" class="header-anchor">#</a> 在线语音合成API文档</h1> <h2 id="接口说明"><a href="#接口说明" class="header-anchor">#</a> 接口说明</h2> <p>语音合成流式接口将文字信息转化为声音信息，同时提供了众多极具特色的发音人（音库）供您选择，可以在 <strong><a href="https://www.xfyun.cn/services/online_tts" target="_blank" rel="noopener noreferrer">这里<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></strong> 在线体验发音人效果。<br>
+该语音能力是通过Websocket API的方式给开发者提供一个通用的接口。Websocket API具备流式传输能力，适用于需要流式数据传输的AI服务场景。相较于SDK，API具有轻量、跨语言的特点；相较于HTTP API，Websocket API协议有原生支持跨域的优势。</p> <p><strong>语音合成流式API JAVA-SDK-DEMO调用视频说明</strong>请点击 <strong><span id="tts_xlliu24_202504161117"><a href="#%E8%B0%83%E7%94%A8%E7%A4%BA%E4%BE%8B">这里</a></span></strong> 观看。<br></p> <p><span style="color:red;">原WebAPI普通版本接口(http[s]: //api.xfyun.cn/v1/service/v1/tts) 不再对外开放，已经使用WebAPI普通版本的用户仍可使用，同时也欢迎体验新版流式接口并尽快完成迁移~</span></p> <p><strong>小语种及少数民族方言</strong>：</p> <ul><li>目前新增：韩语、日语、维吾尔语、藏语、法语、俄语、西班牙语、印地语、德语、越南语、巴西葡萄牙语、意大利语、葡萄牙语、泰语、乌尔都语；</li> <li>使用小语种时上传文本编码推荐使用UTF8的编码方式；</li> <li>需先在控制台开启小语种发音人才可合成小语种，否则报错11200。</li></ul> <p><strong>注意：测试或正式使用前，请去对应产品页面获取免费额度或下单购买正式套餐（语音合成创建应用后默认有每日500次调用）；同时需要去控制台服务页面，获取API有效密钥（AppID、APIKey、APISecret）后再调用。</strong><br> <a href="https://www.xfyun.cn/services/online_tts" target="_blank" rel="noopener noreferrer">语音合成产品页面<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a><br> <a href="https://console.xfyun.cn/services/tts" target="_blank" rel="noopener noreferrer">语音合成服务页<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <h2 id="接口demo"><a href="#接口demo" class="header-anchor">#</a> 接口Demo</h2> <p><strong>示例demo</strong>请点击 <strong><a href="#%E8%B0%83%E7%94%A8%E7%A4%BA%E4%BE%8B">这里</a></strong> 下载。<br>
+目前仅提供部分开发语言的demo，其他语言请参照下方接口文档进行开发。<br>
+也欢迎热心的开发者到 <a href="https://developer.xfyun.cn/" target="_blank" rel="noopener noreferrer">讯飞开放平台社区<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 分享你们的demo。<br></p> <h2 id="接口要求"><a href="#接口要求" class="header-anchor">#</a> 接口要求</h2> <p>集成在线语音合成流式API时，需按照以下要求。</p> <table><thead><tr><th style="text-align:left;">内容</th> <th style="text-align:left;">说明</th></tr></thead> <tbody><tr><td style="text-align:left;">请求协议</td> <td style="text-align:left;">ws[s]（为提高安全性，强烈推荐wss）</td></tr> <tr><td style="text-align:left;">请求地址</td> <td style="text-align:left;">ws[s]: //tts-api.xfyun.cn/v2/tts</td></tr> <tr><td style="text-align:left;">请求行</td> <td style="text-align:left;">GET /v2/tts HTTP/1.1</td></tr> <tr><td style="text-align:left;">接口鉴权</td> <td style="text-align:left;">签名机制，详情请参照下方<a href="#%E6%8E%A5%E5%8F%A3%E9%89%B4%E6%9D%83">接口鉴权</a></td></tr> <tr><td style="text-align:left;">字符编码</td> <td style="text-align:left;">UTF8、GB2312、GBK、BIG5、UNICODE、GB18030</td></tr> <tr><td style="text-align:left;">响应格式</td> <td style="text-align:left;">统一采用JSON格式</td></tr> <tr><td style="text-align:left;">开发语言</td> <td style="text-align:left;">任意，只要可以向讯飞云服务发起Websocket请求的均可</td></tr> <tr><td style="text-align:left;">操作系统</td> <td style="text-align:left;">任意</td></tr> <tr><td style="text-align:left;">音频属性</td> <td style="text-align:left;">采样率16k或8k</td></tr> <tr><td style="text-align:left;">音频格式</td> <td style="text-align:left;">pcm、mp3、speex（8k）、speex-wb（16k）、opus</td></tr> <tr><td style="text-align:left;">文本长度</td> <td style="text-align:left;">单次调用长度需小于8000字节（约2000汉字）</td></tr> <tr><td style="text-align:left;">发音人</td> <td style="text-align:left;">中英粤多语种、川豫多方言、小语种、男女声多风格，可以在 <a href="https://www.xfyun.cn/services/online_tts" target="_blank" rel="noopener noreferrer">这里<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 在线体验发音人效果</td></tr></tbody></table> <h2 id="接口调用流程"><a href="#接口调用流程" class="header-anchor">#</a> 接口调用流程</h2> <ul><li>接口鉴权：通过接口密钥基于hmac-sha256计算签名，向服务器端发送Websocket协议握手请求。详见下方 <a href="#%E6%8E%A5%E5%8F%A3%E9%89%B4%E6%9D%83">接口鉴权</a> 。</li> <li>握手成功后，客户端通过Websocket连接同时上传和接收数据。数据上传完毕，客户端需要上传一次数据结束标识。详见下方 <a href="#%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93%E4%B8%8E%E6%8E%A5%E6%94%B6">接口数据传输与接收</a> 。</li> <li>接收到服务器端的结果全部返回标识后断开Websocket连接。</li></ul> <p><em>注： Websocket使用注意事项如下</em><br></p> <ol><li>服务端支持的websocket-version 为13，请确保客户端使用的框架支持该版本。</li> <li>服务端返回的所有的帧类型均为TextMessage，对应于原生websocket的协议帧中opcode=1，请确保客户端解析到的帧类型一定为该类型，如果不是，请尝试升级客户端框架版本，或者更换技术框架。</li> <li>如果出现分帧问题，即一个json数据包分多帧返回给了客户端，导致客户端解析json失败。出现这种问题大部分情况是客户端的框架对websocket协议解析存在问题，如果出现请先尝试升级框架版本，或者更换技术框架。</li> <li>客户端会话结束后如果需要关闭连接，尽量保证传给服务端的错误码为websocket错误码1000（如果客户端框架没有提供关闭时传错误码的接口。则无需关注本条）。</li></ol> <h3 id="白名单"><a href="#白名单" class="header-anchor">#</a> 白名单</h3> <p>默认关闭IP白名单，即该服务不限制调用IP。<br>
+在调用该业务接口时</p> <ul><li>若关闭IP白名单，接口认为IP不限，不会校验IP。</li> <li>若打开IP白名单，则服务端会检查调用方IP是否在讯飞开放平台配置的IP白名单中，对于没有配置到白名单中的IP发来的请求，服务端会拒绝服务。</li></ul> <p>IP白名单规则</p> <ul><li>在 控制台-相应服务的IP白名单处编辑，保存后五分钟左右生效。</li> <li>不同Appid的不同服务都需要分别设置IP白名单。</li> <li>IP白名单需设置为外网IP，请勿设置局域网IP；</li> <li>如果握手阶段返回{&quot;message&quot;:&quot;Your IP address is not allowed&quot;}，则表示由于IP白名单配置有误或还未生效，服务端拒绝服务。</li></ul> <h3 id="接口鉴权"><a href="#接口鉴权" class="header-anchor">#</a> 接口鉴权</h3> <h3 id="鉴权方式一"><a href="#鉴权方式一" class="header-anchor">#</a> 鉴权方式一</h3> <p>点击<a href="https://console.xfyun.cn/services/tts" target="_blank" rel="noopener noreferrer">在线语音合成-控制台<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 获取鉴权所需的<strong>APIPassword</strong><br>
+在请求头 x-api-key 字段中传入<strong>APIPassword</strong><br>
+请求示例：</p> <div class="language- extra-class"><pre class="language-text"><code>curl -H 'x-api-key:${APIPassword}' https://tts-api.xfyun.cn/v2/tts
+</code></pre></div><h3 id="鉴权方式二"><a href="#鉴权方式二" class="header-anchor">#</a> 鉴权方式二</h3> <p>点击<a href="https://console.xfyun.cn/services/tts" target="_blank" rel="noopener noreferrer">在线语音合成-控制台<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 获取鉴权所需的<strong>APPID、APISecret、APIKey</strong><br>
+在握手阶段，请求方需要对请求进行签名，服务端通过签名来校验请求的合法性。<br></p> <h4 id="鉴权方法"><a href="#鉴权方法" class="header-anchor">#</a> 鉴权方法</h4> <p>通过在请求地址后面加上鉴权相关参数的方式。示例url：</p> <div class="language- extra-class"><pre class="language-text"><code>wss://tts-api.xfyun.cn/v2/tts?authorization=aG1hYyB1c2VybmFtZT0iZGE0ZjMyOWUyZmQwMGQ1NjE4NjVjNjRkZjU3NDNiMjAiLCBhbGdvcml0aG09ImhtYWMtc2hhMjU2IiwgaGVhZGVycz0iaG9zdCBkYXRlIHJlcXVlc3QtbGluZSIsIHNpZ25hdHVyZT0ic1RtbzRobDBMdmRLWTRLRjltcGJKV0htRFFzNC8xZ2ZPdUgwZnBZbVdnbz0i&amp;date=Thu%2C%2001%20Aug%202019%2001%3A53%3A21%20GMT&amp;host=tts-api.xfyun.cn
+</code></pre></div><p>鉴权参数：</p> <table><thead><tr><th style="text-align:left;">参数</th> <th style="text-align:left;">类型</th> <th style="text-align:left;">必须</th> <th style="text-align:left;">说明</th> <th style="text-align:left;">示例</th></tr></thead> <tbody><tr><td style="text-align:left;">host</td> <td style="text-align:left;">string</td> <td style="text-align:left;">是</td> <td style="text-align:left;">请求主机</td> <td style="text-align:left;">tts-api.xfyun.cn</td></tr> <tr><td style="text-align:left;">date</td> <td style="text-align:left;">string</td> <td style="text-align:left;">是</td> <td style="text-align:left;">当前时间戳，RFC1123格式</td> <td style="text-align:left;">Thu, 01 Aug 2019 01:53:21 GMT</td></tr> <tr><td style="text-align:left;">authorization</td> <td style="text-align:left;">string</td> <td style="text-align:left;">是</td> <td style="text-align:left;">使用base64编码的签名相关信息(签名基于hmac-sha256计算)</td> <td style="text-align:left;">参考下方authorization参数生成规则</td></tr></tbody></table> <p><strong>· date参数生成规则</strong></p> <p>date必须是UTC+0或GMT时区，RFC1123格式(Thu, 01 Aug 2019 01:53:21 GMT)。<br>
+服务端会对Date进行时钟偏移检查，最大允许300秒的偏差，超出偏差的请求都将被拒绝。</p> <p><strong>· authorization参数生成规则</strong></p> <p>1）获取接口密钥APIKey 和 APISecret。<br>
+在讯飞开放平台控制台，创建应用进入语音合成（流式版）服务后即可查看，均为32位字符串。<br></p> <p>2）参数authorization base64编码前（authorization_origin）的格式如下。<br></p> <div class="language- extra-class"><pre class="language-text"><code>api_key=&quot;$api_key&quot;,algorithm=&quot;hmac-sha256&quot;,headers=&quot;host date request-line&quot;,signature=&quot;$signature&quot;
+</code></pre></div><p>其中 api_key 是在控制台获取的APIKey，algorithm 是加密算法（仅支持hmac-sha256），headers 是参与签名的参数（见下方注释）。<br>
+signature 是使用加密算法对参与签名的参数签名后并使用base64编码的字符串，详见下方。</p> <p><strong><em>注：</em> headers是参与签名的参数，请注意是固定的参数名（&quot;host date request-line&quot;），而非这些参数的值。</strong></p> <p>3）signature的原始字段(signature_origin)规则如下。<br></p> <p>signature原始字段由 host，date，request-line三个参数按照格式拼接成，<br>
+拼接的格式为(\n为换行符,’:’后面有一个空格)：</p> <div class="language- extra-class"><pre class="language-text"><code>host: $host\ndate: $date\n$request-line
+</code></pre></div><p>假设</p> <div class="language- extra-class"><pre class="language-text"><code>请求url = wss://tts-api.xfyun.cn/v2/tts
+date = Thu, 01 Aug 2019 01:53:21 GMT
+</code></pre></div><p>那么 signature原始字段(signature_origin)则为：</p> <div class="language- extra-class"><pre class="language-text"><code>host: tts-api.xfyun.cn
+date: Thu, 01 Aug 2019 01:53:21 GMT
+GET /v2/tts HTTP/1.1
+</code></pre></div><p>4）使用hmac-sha256算法结合apiSecret对signature_origin签名，获得签名后的摘要signature_sha。<br></p> <div class="language- extra-class"><pre class="language-text"><code>signature_sha=hmac-sha256(signature_origin,$apiSecret)
+</code></pre></div><p>其中 apiSecret 是在控制台获取的APISecret<br></p> <p>5）使用base64编码对signature_sha进行编码获得最终的signature。</p> <div class="language- extra-class"><pre class="language-text"><code>signature=base64(signature_sha)
+</code></pre></div><p>假设</p> <div class="language- extra-class"><pre class="language-text"><code>APISecret = secretxxxxxxxx2df7900c09xxxxxxxx	
+date = Thu, 01 Aug 2019 01:53:21 GMT
+</code></pre></div><p>则signature为</p> <div class="language- extra-class"><pre class="language-text"><code>signature=sTmo4hl0LvdKY4KF9mpbJWHmDQs4/1gfOuH0fpYmWgo=
+</code></pre></div><p>6）根据以上信息拼接authorization base64编码前（authorization_origin）的字符串，示例如下。<br></p> <div class="language- extra-class"><pre class="language-text"><code>api_key=&quot;keyxxxxxxxx8ee279348519exxxxxxxx&quot;, algorithm=&quot;hmac-sha256&quot;, headers=&quot;host date request-line&quot;, signature=&quot;sTmo4hl0LvdKY4KF9mpbJWHmDQs4/1gfOuH0fpYmWgo=&quot;
+</code></pre></div><p><em>注：</em> headers是参与签名的参数，请注意是固定的参数名（&quot;host date request-line&quot;），而非这些参数的值。<br></p> <p>7）最后再对authorization_origin进行base64编码获得最终的authorization参数。</p> <div class="language- extra-class"><pre class="language-text"><code>authorization = base64(authorization_origin)
+示例：
+authorization=aG1hYyB1c2VybmFtZT0iZGE0ZjMyOWUyZmQwMGQ1NjE4NjVjNjRkZjU3NDNiMjAiLCBhbGdvcml0aG09ImhtYWMtc2hhMjU2IiwgaGVhZGVycz0iaG9zdCBkYXRlIHJlcXVlc3QtbGluZSIsIHNpZ25hdHVyZT0ic1RtbzRobDBMdmRLWTRLRjltcGJKV0htRFFzNC8xZ2ZPdUgwZnBZbVdnbz0i
+</code></pre></div><h4 id="鉴权url示例-golang"><a href="#鉴权url示例-golang" class="header-anchor">#</a> 鉴权url示例(golang)</h4> <div class="language-go extra-class"><pre class="language-go"><code>    <span class="token comment">//@hosturl :  like  wss://tts-api.xfyun.cn/v2/tts</span>
+    <span class="token comment">//@apikey : apiKey</span>
+    <span class="token comment">//@apiSecret : apiSecret</span>
+    <span class="token keyword">func</span> <span class="token function">assembleAuthUrl</span><span class="token punctuation">(</span>hosturl <span class="token builtin">string</span><span class="token punctuation">,</span> apiKey<span class="token punctuation">,</span> apiSecret <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span> <span class="token punctuation">{</span>
+        ul<span class="token punctuation">,</span> err <span class="token operator">:=</span> url<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>hosturl<span class="token punctuation">)</span>
+        <span class="token keyword">if</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
+            fmt<span class="token punctuation">.</span><span class="token function">Println</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">//签名时间</span>
+        date <span class="token operator">:=</span> time<span class="token punctuation">.</span><span class="token function">Now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">UTC</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Format</span><span class="token punctuation">(</span>time<span class="token punctuation">.</span>RFC1123<span class="token punctuation">)</span>
+        <span class="token comment">//参与签名的字段 host ,date, request-line</span>
+        signString <span class="token operator">:=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">{</span><span class="token string">&quot;host: &quot;</span> <span class="token operator">+</span> ul<span class="token punctuation">.</span>Host<span class="token punctuation">,</span> <span class="token string">&quot;date: &quot;</span> <span class="token operator">+</span> date<span class="token punctuation">,</span> <span class="token string">&quot;GET &quot;</span> <span class="token operator">+</span> ul<span class="token punctuation">.</span>Path <span class="token operator">+</span> <span class="token string">&quot; HTTP/1.1&quot;</span><span class="token punctuation">}</span>
+        <span class="token comment">//拼接签名字符串</span>
+        sgin <span class="token operator">:=</span> strings<span class="token punctuation">.</span><span class="token function">Join</span><span class="token punctuation">(</span>signString<span class="token punctuation">,</span> <span class="token string">&quot;\n&quot;</span><span class="token punctuation">)</span>
+        <span class="token comment">//签名结果</span>
+        sha <span class="token operator">:=</span> <span class="token function">HmacWithShaTobase64</span><span class="token punctuation">(</span><span class="token string">&quot;hmac-sha256&quot;</span><span class="token punctuation">,</span> sgin<span class="token punctuation">,</span> apiSecret<span class="token punctuation">)</span>
+        <span class="token comment">//构建请求参数 此时不需要urlencoding</span>
+        authUrl <span class="token operator">:=</span> fmt<span class="token punctuation">.</span><span class="token function">Sprintf</span><span class="token punctuation">(</span><span class="token string">&quot;api_key=\&quot;%s\&quot;, algorithm=\&quot;%s\&quot;, headers=\&quot;%s\&quot;, signature=\&quot;%s\&quot;&quot;</span><span class="token punctuation">,</span> apiKey<span class="token punctuation">,</span>
+            <span class="token string">&quot;hmac-sha256&quot;</span><span class="token punctuation">,</span> <span class="token string">&quot;host date request-line&quot;</span><span class="token punctuation">,</span> sha<span class="token punctuation">)</span>
+        <span class="token comment">//将请求参数使用base64编码</span>
+        authorization<span class="token operator">:=</span> base64<span class="token punctuation">.</span>StdEncoding<span class="token punctuation">.</span><span class="token function">EncodeToString</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token function">byte</span><span class="token punctuation">(</span>authUrl<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        v <span class="token operator">:=</span> url<span class="token punctuation">.</span>Values<span class="token punctuation">{</span><span class="token punctuation">}</span>
+        v<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token string">&quot;host&quot;</span><span class="token punctuation">,</span> ul<span class="token punctuation">.</span>Host<span class="token punctuation">)</span>
+        v<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token string">&quot;date&quot;</span><span class="token punctuation">,</span> date<span class="token punctuation">)</span>
+        v<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token string">&quot;authorization&quot;</span><span class="token punctuation">,</span> authorization<span class="token punctuation">)</span>
+        <span class="token comment">//将编码后的字符串url encode后添加到url后面</span>
+        callurl <span class="token operator">:=</span> hosturl <span class="token operator">+</span> <span class="token string">&quot;?&quot;</span> <span class="token operator">+</span> v<span class="token punctuation">.</span><span class="token function">Encode</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> callurl
+    <span class="token punctuation">}</span>
+
+</code></pre></div><h4 id="鉴权结果"><a href="#鉴权结果" class="header-anchor">#</a> 鉴权结果</h4> <p>如果握手成功，会返回HTTP 101状态码，表示协议升级成功；如果握手失败，则根据不同错误类型返回不同HTTP Code状态码，同时携带错误描述信息，详细错误说明如下：</p> <table><thead><tr><th style="text-align:left;">HTTP Code</th> <th style="text-align:left;">说明</th> <th style="text-align:left;">错误描述信息</th> <th style="text-align:left;">解决方法</th></tr></thead> <tbody><tr><td style="text-align:left;">401</td> <td style="text-align:left;">缺少authorization参数</td> <td style="text-align:left;">{“message”:”Unauthorized”}</td> <td style="text-align:left;">检查是否有authorization参数，详情见<a href="#%E9%89%B4%E6%9D%83%E6%96%B9%E6%B3%95">authorization参数详细生成规则</a></td></tr> <tr><td style="text-align:left;">401</td> <td style="text-align:left;">签名参数解析失败</td> <td style="text-align:left;">{“message”:”HMAC signature cannot be verified”}</td> <td style="text-align:left;">检查签名的各个参数是否有缺失是否正确，特别确认下复制的<strong>api_key</strong>是否正确</td></tr> <tr><td style="text-align:left;">401</td> <td style="text-align:left;">签名校验失败</td> <td style="text-align:left;">{“message”:”HMAC signature does not match”}</td> <td style="text-align:left;">签名验证失败，可能原因有很多。<br>1. 检查api_key,api_secret 是否正确。<br>2.检查计算签名的参数host，date，request-line是否按照协议要求拼接。<br>3. 检查signature签名的base64长度是否正常(正常44个字节)。</td></tr> <tr><td style="text-align:left;">403</td> <td style="text-align:left;">时钟偏移校验失败</td> <td style="text-align:left;">{“message”:”HMAC signature cannot be verified, a valid date or x-date header is required for HMAC Authentication”}</td> <td style="text-align:left;">检查服务器时间是否标准，相差5分钟以上会报此错误</td></tr> <tr><td style="text-align:left;">403</td> <td style="text-align:left;">IP白名单校验失败</td> <td style="text-align:left;">{&quot;message&quot;:&quot;Your IP address is not allowed&quot;}</td> <td style="text-align:left;">可在控制台关闭IP白名单，或者检查IP白名单设置的IP地址是否为本机外网IP地址</td></tr></tbody></table> <p>握手失败返回示例：</p> <div class="language- extra-class"><pre class="language-text"><code>    HTTP/1.1 401 Forbidden
+    Date: Thu, 06 Dec 2018 07:55:16 GMT
+    Content-Length: 116
+    Content-Type: text/plain; charset=utf-8
+    {
+        &quot;message&quot;: &quot;HMAC signature does not match&quot;
+    }
+</code></pre></div><h3 id="接口数据传输与接收"><a href="#接口数据传输与接收" class="header-anchor">#</a> 接口数据传输与接收</h3> <p>握手成功后客户端和服务端会建立websocket连接，客户端通过websocket连接可以同时上传和接收数据。</p> <p>客户端每次会话只用发送一次文本数据和参数，引擎有合成结果时会推送给客户端。当引擎的数据合成完毕时，会返回结束标识，具体为：<br></p> <div class="language- extra-class"><pre class="language-text"><code>{
+  &quot;data&quot;:{
+      ....#其他参数
+      &quot;status&quot;:2
+  }  
+}
+</code></pre></div><h4 id="请求参数"><a href="#请求参数" class="header-anchor">#</a> 请求参数</h4> <p>请求数据均为json字符串</p> <table><thead><tr><th style="text-align:left;">参数名</th> <th style="text-align:left;">类型</th> <th style="text-align:left;">必传</th> <th style="text-align:left;">描述</th></tr></thead> <tbody><tr><td style="text-align:left;">common</td> <td style="text-align:left;">object</td> <td style="text-align:left;">是</td> <td style="text-align:left;">公共参数，详见下方</td></tr> <tr><td style="text-align:left;">business</td> <td style="text-align:left;">object</td> <td style="text-align:left;">是</td> <td style="text-align:left;">业务参数，详见下方</td></tr> <tr><td style="text-align:left;">data</td> <td style="text-align:left;">object</td> <td style="text-align:left;">是</td> <td style="text-align:left;">业务数据流参数，详见下方</td></tr></tbody></table> <h4 id="公共参数说明-common"><a href="#公共参数说明-common" class="header-anchor">#</a> 公共参数说明(common)</h4> <table><thead><tr><th style="text-align:left;">参数名</th> <th style="text-align:left;">类型</th> <th style="text-align:left;">必传</th> <th style="text-align:left;">描述</th></tr></thead> <tbody><tr><td style="text-align:left;">app_id</td> <td style="text-align:left;">string</td> <td style="text-align:left;">是</td> <td style="text-align:left;">在平台申请的APPID信息</td></tr></tbody></table> <h4 id="业务参数说明-business"><a href="#业务参数说明-business" class="header-anchor">#</a> 业务参数说明(business)</h4> <table><thead><tr><th>参数名</th> <th>类型</th> <th>必传</th> <th>描述</th> <th>示例</th></tr></thead> <tbody><tr><td>aue</td> <td>string</td> <td>是</td> <td>音频编码，可选值：<br>raw：未压缩的pcm<br>lame：mp3 <strong>(当aue=lame时需传参sfl=1)</strong><br>opus：压缩格式, opus 8k；<br>opus-wb：压缩格式，opus 16k;<br>speex-org-wb;7： 标准开源speex（for speex_wideband，即16k）数字代表指定压缩等级（默认等级为8）<br>speex-org-nb;7： 标准开源speex（for speex_narrowband，即8k）数字代表指定压缩等级（默认等级为8）<br>speex;7：压缩格式，压缩等级1~10，默认为7（8k讯飞定制speex）<br>speex-wb;7：压缩格式，压缩等级1~10，默认为7（16k讯飞定制speex）<br></td> <td>&quot;raw&quot; <br>&quot;speex-org-wb;7&quot; 数字代表指定压缩等级（默认等级为8），数字必传<br>标准开源speex编码以及讯飞定制speex说明请参考<a href="https://www.xfyun.cn/doc/asr/voicedictation/Audio.html#speex%E7%BC%96%E7%A0%81" target="_blank" rel="noopener noreferrer">音频格式说明<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></td></tr> <tr><td>sfl</td> <td>int</td> <td>否</td> <td>需要配合aue=lame使用，开启流式返回<br>mp3格式音频<br>取值：1 开启</td> <td>1</td></tr> <tr><td>auf</td> <td>string</td> <td>否</td> <td>音频采样率，可选值：<br> audio/L16;rate=8000：合成8K 的音频<br> audio/L16;rate=16000：合成16K 的音频<br>auf不传值：合成16K 的音频</td> <td>&quot;audio/L16;rate=16000&quot;</td></tr> <tr><td>vcn</td> <td>string</td> <td>是</td> <td>发音人，可选值：请到控制台添加试用或购买发音人，添加后即显示发音人参数值</td> <td>&quot;x4_xiaoyan&quot;</td></tr> <tr><td>speed</td> <td>int</td> <td>否</td> <td>语速，可选值：[0-100]，默认为50</td> <td>50</td></tr> <tr><td>volume</td> <td>int</td> <td>否</td> <td>音量，可选值：[0-100]，默认为50</td> <td>50</td></tr> <tr><td>pitch</td> <td>int</td> <td>否</td> <td>音高，可选值：[0-100]，默认为50</td> <td>50</td></tr> <tr><td>bgs</td> <td>int</td> <td>否</td> <td>合成音频的背景音<br>0:无背景音（默认值） <br>1:有背景音</td> <td>0</td></tr> <tr><td>tte</td> <td>string</td> <td>否</td> <td>文本编码格式<br>GB2312<br>GBK<br>BIG5<br>UNICODE(小语种)<br>GB18030<br>UTF8（小语种推荐使用UTF8编码）</td> <td>&quot;GBK&quot;</td></tr> <tr><td>reg</td> <td>string</td> <td>否</td> <td>设置英文发音方式：<br>0：自动判断处理，如果不确定将按照英文词语拼写处理（缺省）<br>1：所有英文按字母发音<br>2：自动判断处理，如果不确定将按照字母朗读<br>默认按英文单词发音</td> <td>&quot;2&quot;</td></tr> <tr><td>rdn</td> <td>string</td> <td>否</td> <td>合成音频数字发音方式<br>0：自动判断（默认值）<br>1：完全数值<br>2：完全字符串<br>3：字符串优先</td> <td>&quot;0&quot;</td></tr></tbody></table> <h4 id="业务参数说明-data"><a href="#业务参数说明-data" class="header-anchor">#</a> 业务参数说明(data)</h4> <table><thead><tr><th style="text-align:left;">参数名</th> <th style="text-align:left;">类型</th> <th style="text-align:left;">必传</th> <th style="text-align:left;">描述</th></tr></thead> <tbody><tr><td style="text-align:left;">text</td> <td style="text-align:left;">string</td> <td style="text-align:left;">是</td> <td style="text-align:left;">文本内容，需进行base64编码；<br>base64编码前最大长度需小于8000字节，约2000汉字</td></tr> <tr><td style="text-align:left;">status</td> <td style="text-align:left;">int</td> <td style="text-align:left;">是</td> <td style="text-align:left;">数据状态，固定为2<br><em>注</em>：由于流式合成的文本只能一次性传输，不支持多次分段传输，此处status必须为2。</td></tr></tbody></table> <p>请求参数示例：</p> <div class="language-json extra-class"><pre class="language-json"><code><span class="token punctuation">{</span>
+  <span class="token property">&quot;common&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">&quot;app_id&quot;</span><span class="token operator">:</span> <span class="token string">&quot;12345678&quot;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">&quot;business&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">&quot;aue&quot;</span><span class="token operator">:</span> <span class="token string">&quot;raw&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;vcn&quot;</span><span class="token operator">:</span> <span class="token string">&quot;xiaoyan&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;pitch&quot;</span><span class="token operator">:</span> <span class="token number">50</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;speed&quot;</span><span class="token operator">:</span> <span class="token number">50</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">&quot;data&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">&quot;status&quot;</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;text&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5q2j5Zyo5Li65oKo5p+l6K+i5ZCI6...&quot;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+</code></pre></div><p>数据上传结束标识示例：</p> <div class="language-json extra-class"><pre class="language-json"><code>    <span class="token punctuation">{</span>
+    <span class="token property">&quot;data&quot;</span><span class="token operator">:</span><span class="token punctuation">{</span>
+      <span class="token property">&quot;status&quot;</span><span class="token operator">:</span><span class="token number">2</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+</code></pre></div><p>返回参数说明：</p> <table><thead><tr><th>参数名</th> <th>类型</th> <th>描述</th></tr></thead> <tbody><tr><td>code</td> <td>int</td> <td>返回码，0表示成功，其它表示异常，详情请参考<a href="#%E9%94%99%E8%AF%AF%E7%A0%81">错误码</a>。</td></tr> <tr><td>message</td> <td>string</td> <td>描述信息</td></tr> <tr><td>data</td> <td>object</td> <td>data可能返回为null，参考示例代码时，注意进行非空判断</td></tr> <tr><td>data.audio</td> <td>string</td> <td>合成后的音频片段，采用base64编码</td></tr> <tr><td>data.status</td> <td>int</td> <td>当前音频流状态，1表示合成中，2表示合成结束</td></tr> <tr><td>data.ced</td> <td>string</td> <td>合成进度，指当前合成文本的字节数<br><em>注</em>：请注意合成是以句为单位切割的，若文本只有一句话，则每次返回结果的ced是相同的。</td></tr> <tr><td>sid</td> <td>string</td> <td>本次会话的id，<strong>只在第一帧请求时返回</strong></td></tr></tbody></table> <p>返回参数示例</p> <div class="language-json extra-class"><pre class="language-json"><code>    <span class="token punctuation">{</span>
+        <span class="token property">&quot;code&quot;</span><span class="token operator">:</span><span class="token number">0</span><span class="token punctuation">,</span>
+        <span class="token property">&quot;message&quot;</span><span class="token operator">:</span><span class="token string">&quot;success&quot;</span><span class="token punctuation">,</span>
+        <span class="token property">&quot;sid&quot;</span><span class="token operator">:</span><span class="token string">&quot;ttsxxxxxxxxxxx&quot;</span><span class="token punctuation">,</span>
+        <span class="token property">&quot;data&quot;</span><span class="token operator">:</span><span class="token punctuation">{</span>
+            <span class="token property">&quot;audio&quot;</span><span class="token operator">:</span><span class="token string">&quot;QAfe..........&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;ced&quot;</span><span class="token operator">:</span><span class="token string">&quot;14&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;status&quot;</span><span class="token operator">:</span><span class="token number">2</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+</code></pre></div><h3 id="注意事项"><a href="#注意事项" class="header-anchor">#</a> 注意事项</h3> <p>1.服务端可能返回data为空的帧，并且错误码为0，这种帧客户端可以直接忽略，不解析。<br>
+2.合成返回的帧长度较大，服务端是可能会出现一个消息分为多个websocket 帧返回给客户端。这个时候客户端需要合并这些帧，当然这些大多数框架已经实现的这个逻辑，不排除少部分框架没有做这个逻辑，导致解析失败。<br>
+3.合成的音频是无意义的音频，这种情况大多是客户端用的字符编码格式和参数中传的不一致。请确保tte传的值和文本编码格式保持一致<br>
+4.合成的音频效果不是期望的效果，可以通过更换发音人解决，（部分发音人需要开通权限！）<br>
+5.部分小语种文本可以使用Unicode编码，且tte=Unicode或者UTF8编码。</p> <h2 id="错误码"><a href="#错误码" class="header-anchor">#</a> 错误码</h2> <p>备注：如出现下述列表中没有的错误码，可到 <a href="https://www.xfyun.cn/document/error-code" target="_blank" rel="noopener noreferrer">这里<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 查询。</p> <table><thead><tr><th>错误码</th> <th>错误描述</th> <th>说明</th> <th>处理方式</th></tr></thead> <tbody><tr><td>10005</td> <td>licc fail</td> <td>appid授权失败</td> <td>确认appid是否正确，是否开通了合成服务</td></tr> <tr><td>10006</td> <td>Get audio rate fail</td> <td>请求缺失必要参数</td> <td>检查报错信息中的参数是否正确上传</td></tr> <tr><td>10007</td> <td>get invalid rate</td> <td>请求的参数值无效</td> <td>检查报错信息中的参数值是否在取值范围内</td></tr> <tr><td>10010</td> <td>instance not enough</td> <td>引擎授权不足</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>10019</td> <td>service read buffer timeout, session timeout</td> <td>session超时</td> <td>检查是否数据发送完毕但未关闭连接</td></tr> <tr><td>10101</td> <td>engine inavtive</td> <td>引擎会话已结束</td> <td>检查客户端是否会话已结束(收到status=2的响应)但还在发送数据。</td></tr> <tr><td>10109</td> <td>aiges error invalid data</td> <td>请求文本长度非法</td> <td>检查是否文本长度超出了限制</td></tr> <tr><td>10110</td> <td>service license not enough</td> <td>引擎授权不足</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>10043</td> <td>Syscall AudioCodingDecode error</td> <td>音频解码失败</td> <td>确保所传音频编码格式与请求参数保持一致，</td></tr> <tr><td>10221</td> <td>no useful connecton</td> <td>服务端没有可用连接</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>10313</td> <td>appid cannot be empty</td> <td>appid不能为空</td> <td>检查common参数是否正确上传，或common中的app_id参数是否正确上传或是否为空</td></tr> <tr><td>10317</td> <td>invalid version</td> <td>版本非法</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>11200</td> <td>auth no license</td> <td>功能未授权或授权到期</td> <td>联系运营人员</td></tr> <tr><td>11201</td> <td>auth no enough license</td> <td>业务会话总量超限或日流控超限</td> <td>联系运营人员</td></tr> <tr><td>11202</td> <td>qps overflow</td> <td>秒级流控超限</td> <td>联系运营人员</td></tr> <tr><td>11203</td> <td>concurrency overflow</td> <td>并发流控超限</td> <td>联系运营人员</td></tr> <tr><td>11204</td> <td>group authentication failed</td> <td>组鉴权未通过，即组内所有功能均受限</td> <td>联系运营人员</td></tr> <tr><td>10160</td> <td>parse request json error</td> <td>请求数据格式非法</td> <td>检查请求数据是否是合法的json</td></tr> <tr><td>10161</td> <td>parse base64 string error</td> <td>base64解码失败</td> <td>检查发送的数据是否使用base64编码了</td></tr> <tr><td>10163</td> <td>param validate error:...</td> <td>参数校验失败</td> <td>根据错误信息描述传入正确参数与值</td></tr> <tr><td>10200</td> <td>read data timeout</td> <td>读取数据超时</td> <td>检查是否累计10s未发送数据并且未关闭连接</td></tr> <tr><td>10313</td> <td>invalid appid</td> <td>appid和apikey不匹配或者没有传appid</td> <td>检查appid是否合法</td></tr> <tr><td>11503</td> <td>server error :atmos return an error data</td> <td>服务内部响应数据错误</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>11502</td> <td>server error: too many datas in resp</td> <td>服务配置错误</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>10118</td> <td>server cannot parse response data</td> <td>服务端无法解析后端响应数据</td> <td>请到控制台提交工单联系技术人员</td></tr> <tr><td>12001</td> <td>-</td> <td>用户没有正常发送完数据</td> <td>-</td></tr> <tr><td>99999</td> <td>-</td> <td>用户异常断开连接，或者会话超时断开连接</td> <td>属于调用方客户端会话连接异常问题，请自查客户端</td></tr></tbody></table> <h2 id="调用示例"><a href="#调用示例" class="header-anchor">#</a> 调用示例</h2> <p><em>注: demo只是一个简单的调用示例，不适合直接放在复杂多变的生产环境使用</em></p> <p><a href="https://openres.xfyun.cn/xfyundoc/2025-05-30/cd904333-bb35-44b3-ad51-78a679d786c0/1748569925210/tts-ws-java.zip" target="_blank" rel="noopener noreferrer">语音合成流式API demo java语言<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p><a href="https://openres.xfyun.cn/xfyundoc/2025-05-30/ba48c9ec-fb72-4ae3-9f19-c06a98b74e7c/1748570438025/tts_ws_python3_demo.zip" target="_blank" rel="noopener noreferrer">语音合成流式API demo python3语言<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p><a href="https://xfyun-doc.xfyun.cn/static/16947650524291065/tts-demo.zip" target="_blank" rel="noopener noreferrer">语音合成流式API demo js语言<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p><a href="https://openres.xfyun.cn/xfyundoc/2025-05-30/341e0c3d-2f4e-403f-9fac-7824220e25ca/1748570983636/tts_ws_nodejs_demo.zip" target="_blank" rel="noopener noreferrer">语音合成流式API demo nodejs语言<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p><span><a href="https://github.com/iFLYTEK-OP/websdk-python-demo" target="_blank" rel="noopener noreferrer">语音合成流式API PYTHON-SDK-DEMO<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></span></p> <p><span id="tts_xlliu24_202504161118"><a href="https://github.com/iFLYTEK-OP/websdk-java-demo" target="_blank" rel="noopener noreferrer">语音合成流式API JAVA-SDK-DEMO<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></span></p> <p>语音合成流式API JAVA-SDK-DEMO一分钟调用视频如下：</p> <video width="640" height="360" controls="controls" id="tts_xlliu24_202504161119"><source src="https://openres.xfyun.cn/xfyundoc/2025-02-26/5875d793-d854-4024-a05f-f9bcb006a319/1740533012094/tts_java_demo_run_video.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video> <p>讯飞开放平台AI能力-PYTHONSDK: <a href="https://github.com/iFLYTEK-OP/websdk-python" target="_blank" rel="noopener noreferrer">Github地址<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p>讯飞开放平台AI能力-JAVASDK: <a href="https://github.com/iFLYTEK-OP/websdk-java" target="_blank" rel="noopener noreferrer">Github地址<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p>讯飞开放平台AI能力-PHPSDK: <a href="https://github.com/iFLYTEK-OP/websdk-php" target="_blank" rel="noopener noreferrer">Github地址<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <p><em>注：</em> 其他开发语言请参照 <a href="#%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E6%B5%81%E7%A8%8B">接口调用流程</a> 进行开发，也欢迎热心的开发者到 <a href="https://developer.xfyun.cn/" target="_blank" rel="noopener noreferrer">讯飞开放平台社区<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a> 分享你们的demo。</p> <h2 id="视频教程"><a href="#视频教程" class="header-anchor">#</a> 视频教程</h2> <p><a href="https://www.aidaxue.com/course/courseDetail?id=556&amp;ch=WZsp556" target="_blank" rel="noopener noreferrer">在线语音合成-WebAPI<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p> <h2 id="常见问题"><a href="#常见问题" class="header-anchor">#</a> 常见问题</h2> <h4 id="在线合成背景音乐可以替换吗"><a href="#在线合成背景音乐可以替换吗" class="header-anchor">#</a> 在线合成背景音乐可以替换吗？</h4> <blockquote><p>答：合成的背景音乐是不能替换的，只能通过BGS参数来控制是否播放背景音乐。</p></blockquote> <h4 id="webapi在线合成报11200授权错误"><a href="#webapi在线合成报11200授权错误" class="header-anchor">#</a> WebAPI在线合成报11200授权错误</h4> <blockquote><p>答：这个问题一般是使用了未授权的发音人，请到控制台检查是否所用发音人未添加，或授权已到期；另外，若总合成交互量超过上限也会报错11200。</p></blockquote> <h4 id="webapi在线合成支持保存的音频的格式"><a href="#webapi在线合成支持保存的音频的格式" class="header-anchor">#</a> WebAPI在线合成支持保存的音频的格式</h4> <blockquote><p>答：支持保存pcm、mp3、opus、speex格式的音频。</p></blockquote> <h4 id="错误码及相应解决方案查询网址"><a href="#错误码及相应解决方案查询网址" class="header-anchor">#</a> 错误码及相应解决方案查询网址</h4> <blockquote><p>答：<a href="https://www.xfyun.cn/document/error-code" target="_blank" rel="noopener noreferrer">错误码及相应解决方案查询<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></p></blockquote> <h4 id="在线语音合成的字节有什么限制要求"><a href="#在线语音合成的字节有什么限制要求" class="header-anchor">#</a> 在线语音合成的字节有什么限制要求？</h4> <blockquote><p>答：WebAPI接口一次限制8000字节，超长文本按照自然段切分，分多次合成请求进行。</p></blockquote> <h4 id="在线语音合成如何在指定的文本处标记静音停顿"><a href="#在线语音合成如何在指定的文本处标记静音停顿" class="header-anchor">#</a> 在线语音合成如何在指定的文本处标记静音停顿？</h4> <blockquote><p>答：有如下两种设置方式，详细可以参考<a href="http://bbs.xfyun.cn/forum.php?mod=viewthread&amp;tid=15340&amp;highlight=%E9%9D%99%E9%9F%B3" target="_blank" rel="noopener noreferrer">论坛说明<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a>：<br>
+cssml方法：<br>
+（1）对于发音人xiaoyan、xiaoyu、xiaofeng、xiaoqi、catherine、mary需使用cssml方法进行静音标记,并且不支持unicode文本编码。<br>
+（2）在business中添加参数ttp值为cssml。<br>
+（3）在指定文本位置添加静音标记，如：风&lt;break time=&quot;500ms&quot;/&gt;轻轻摇着树梢。<br>
+简单标记方法：<br>
+（1）“除去”cssml方法列举的发音人以外，均可以使用简单标记法。<br>
+（2）在指定文本位置添加静音标记，如：你好[p500]科大讯飞。<br></p></blockquote></div> <footer class="page-edit"><!----> <!----></footer> <div class="page-anchor"><div class="anchor-title">在这篇文章中：</div> <ul class="anchorbar" data-v-6d927f1c><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#接口说明" class="sidebar-link" data-v-6d927f1c>接口说明</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#接口demo" class="sidebar-link" data-v-6d927f1c>接口Demo</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#接口要求" class="sidebar-link" data-v-6d927f1c>接口要求</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#接口调用流程" class="sidebar-link" data-v-6d927f1c>接口调用流程</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#错误码" class="sidebar-link" data-v-6d927f1c>错误码</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#调用示例" class="sidebar-link" data-v-6d927f1c>调用示例</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#视频教程" class="sidebar-link" data-v-6d927f1c>视频教程</a></li><li data-v-6d927f1c><a href="/doc/tts/online_tts/API.html#常见问题" class="sidebar-link" data-v-6d927f1c>常见问题</a></li></ul></div> </main></div> <div class="affix" data-v-3d6f7632 data-v-56fac40d><div class="affix-content" data-v-3d6f7632><div class="affix-content__bottom" data-v-3d6f7632><div class="affix-suggest" data-v-3d6f7632><img src="https://openres.xfyun.cn/xfyundoc/2025-04-07/9ffb8626-6dc0-47d9-af8c-73f098736416/1744023538619/avatar.png" alt data-v-3d6f7632> <div class="text" data-v-3d6f7632>在线咨询</div></div> <div class="affix-applet" data-v-3d6f7632><img src="https://openres.xfyun.cn/xfyundoc/2025-04-07/b67ddee7-7a9c-4a77-80d2-2d1066f7c2d7/1744024777211/experince.png" alt data-v-3d6f7632> <div class="text" data-v-3d6f7632>体验中心</div></div> <div class="affix-bottom" style="display:none;" data-v-3d6f7632><div class="border" data-v-3d6f7632></div> <div class="top-boder" data-v-3d6f7632><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAkCAYAAACTz/ouAAAAAXNSR0IArs4c6QAAAg1JREFUSEvtljFLHEEUx99/PUn2CokQyXUiWAiCX8A0wTK3plEs9DAYsRLEFHcagowiEVMkpg0mCLlCkTS5swwW+QaCoCCInWJhsNhVvJsXZt07L7p7M8UKCdw0O8XM7zfvzZuZBRGRk3nbwVxqV/24GpA4KnxbPER6ODtAwAYzW3HBFQeAJOYhpDO5Lyx5LE54hQULX5XgKTEXmOlRnBKAfhPgQEGFEIndo8vWOAXd7Q/OhBAlX3Cf7d8ROBMiSa67yqpAkslXhc/CNYncKILB6Q+2d3q8w0yd1yVIB3Zbqmfz42tPJ9EKAriqsr5aGEA/7baUo5PUFUTBq3VuIIkU6OCmklBBOBznRNzi7wHhnIN+sCeR6bojCIODsAeifUn8QgEtyyqy5E4m7tJF8pcgCm4328+8K3eFiYaCi+y7nbAnvStvWyepCurBN9fEcXo4u14rKOaXBwZfipRO4gt0cDUmTODP1UhgAq8n0EnwPJObJ8lz1c0i7Kmcq7TUHqyoCCpjwiIhCwtIj+RWmHkqKL9QuC6CKAmAT3AmxGN2vfd++T1smv2x+u4k7H7RRVCZ0z/+5om8KC/5C07aWe1dVJloKri9uIZA9xxQI0WNFN1k4P8/aM7IzJpkOerHBOS38ssZ7Q7777dh6x+d7ZXlcpEZIFjOVn7pl8lUY4GCqb/w4FsygV8/Affc/gBM/H+xjOVcLwAAAABJRU5ErkJggg==" alt data-v-3d6f7632></div></div></div> <div class="affix-panel-advice" style="display:none;" data-v-3d6f7632><iframe src="https://www.xfyun.cn/botIm?quote=1" width="0" height="0" frameborder="0" data-v-3d6f7632></iframe></div> <!----> <!----></div> <div class="feedback-modal" data-v-62e3299d data-v-3d6f7632><div class="modal-top" data-v-62e3299d><span data-v-62e3299d>×</span></div> <p class="modal-title" data-v-62e3299d>意见/投诉反馈</p> <p class="modal-mention" data-v-62e3299d>
+    本入口仅处理对讯飞开放平台的意见和投诉，如果您是问题咨询请
+    <a href="https://xfyun.sobot.com/chat/pc/v2/index.html?sysnum=1f851a5acb6e4f408a3e3e5487750951&channelid=31" target="_blank" class="im-btn" data-v-62e3299d>点击此处</a>
+    进行IM咨询，点击IM页面转人工服务可以为您转人工处理。
+  </p> <div data-v-62e3299d><div class="modal-content" data-v-62e3299d><div class="modal-ipt-item" data-v-62e3299d><div class="modal-ipt-item-left" data-v-62e3299d><i class="star" data-v-62e3299d>*</i>
+          您的称呼
+        </div> <div class="modal-ipt-item-right" data-v-62e3299d><input type="text" maxlength="40" placeholder="请输入您的称呼" value="" class="ipt" data-v-62e3299d> <!----></div></div> <div class="modal-ipt-item" data-v-62e3299d><div class="modal-ipt-item-left" data-v-62e3299d><i class="star" data-v-62e3299d>*</i>
+          手机号码
+        </div> <div class="modal-ipt-item-right phone" data-v-62e3299d><select class="ipt select" data-v-62e3299d><option selected="selected" value="+86" data-v-62e3299d>
+              (+86)中国
+            </option><option value="+853" data-v-62e3299d>
+              (+853)中国澳门 (中國澳門)
+            </option><option value="+886" data-v-62e3299d>
+              (+886)中国台湾 (中國台灣)
+            </option><option value="+852" data-v-62e3299d>
+              (+852)中国香港
+            </option><option value="+355" data-v-62e3299d>
+              (+355)阿尔巴尼亚 (Shqipëri)
+            </option><option value="+213" data-v-62e3299d>
+              (+213)阿尔及利亚 (Algeria)
+            </option><option value="+93" data-v-62e3299d>
+              (+93)阿富汗 (‫افغانستان‬‎)
+            </option><option value="+54" data-v-62e3299d>
+              (+54)阿根廷 (Argentina)
+            </option><option value="+971" data-v-62e3299d>
+              (+971)阿拉伯联合酋长国 (‫الإمارات العربية المتحدة‬‎)
+            </option><option value="+297" data-v-62e3299d>
+              (+297)阿鲁巴 (Aruba)
+            </option><option value="+968" data-v-62e3299d>
+              (+968)阿曼 (‫عُمان‬‎)
+            </option><option value="+994" data-v-62e3299d>
+              (+994)阿塞拜疆 (Azərbaycan)
+            </option><option value="+247" data-v-62e3299d>
+              (+247)阿森松岛 (Ascension Island)
+            </option><option value="+20" data-v-62e3299d>
+              (+20)埃及 (‫مصر‬‎)
+            </option><option value="+251" data-v-62e3299d>
+              (+251)埃塞俄比亚 (Ethiopia)
+            </option><option value="+353" data-v-62e3299d>
+              (+353)爱尔兰 (Ireland)
+            </option><option value="+372" data-v-62e3299d>
+              (+372)爱沙尼亚 (Eesti)
+            </option><option value="+376" data-v-62e3299d>
+              (+376)安道尔 (Andorra)
+            </option><option value="+244" data-v-62e3299d>
+              (+244)安哥拉 (Angola)
+            </option><option value="+1264" data-v-62e3299d>
+              (+1264)安圭拉 (Anguilla)
+            </option><option value="+1268" data-v-62e3299d>
+              (+1268)安提瓜和巴布达 (Antigua &amp; Barbuda)
+            </option><option value="+43" data-v-62e3299d>
+              (+43)奥地利 (Österreich)
+            </option><option value="+61" data-v-62e3299d>
+              (+61)澳大利亚 (Australia)
+            </option><option value="+1246" data-v-62e3299d>
+              (+1246)巴巴多斯 (Barbados)
+            </option><option value="+675" data-v-62e3299d>
+              (+675)巴布亚新几内亚 (Papua New Guinea)
+            </option><option value="+1242" data-v-62e3299d>
+              (+1242)巴哈马 (Bahamas)
+            </option><option value="+92" data-v-62e3299d>
+              (+92)巴基斯坦 (‫پاکستان‬‎)
+            </option><option value="+595" data-v-62e3299d>
+              (+595)巴拉圭 (Paraguay)
+            </option><option value="+970" data-v-62e3299d>
+              (+970)巴勒斯坦 (‫فلسطين‬‎)
+            </option><option value="+973" data-v-62e3299d>
+              (+973)巴林 (‫البحرين‬‎)
+            </option><option value="+507" data-v-62e3299d>
+              (+507)巴拿马 (Panamá)
+            </option><option value="+55" data-v-62e3299d>
+              (+55)巴西 (Brasil)
+            </option><option value="+375" data-v-62e3299d>
+              (+375)白俄罗斯 (Беларусь)
+            </option><option value="+1441" data-v-62e3299d>
+              (+1441)百慕大 (Bermuda)
+            </option><option value="+359" data-v-62e3299d>
+              (+359)保加利亚 (България)
+            </option><option value="+229" data-v-62e3299d>
+              (+229)贝宁 (Bénin)
+            </option><option value="+32" data-v-62e3299d>
+              (+32)比利时 (Belgium)
+            </option><option value="+354" data-v-62e3299d>
+              (+354)冰岛 (Ísland)
+            </option><option value="+591" data-v-62e3299d>
+              (+591)玻利维亚 (Bolivia)
+            </option><option value="+1787" data-v-62e3299d>
+              (+1787)波多黎各 (Puerto Rico)
+            </option><option value="+48" data-v-62e3299d>
+              (+48)波兰 (Polska)
+            </option><option value="+387" data-v-62e3299d>
+              (+387)波斯尼亚和黑塞哥维那 (Bosna i Hercegovina)
+            </option><option value="+267" data-v-62e3299d>
+              (+267)博茨瓦纳 (Botswana)
+            </option><option value="+501" data-v-62e3299d>
+              (+501)伯利兹 (Belize)
+            </option><option value="+975" data-v-62e3299d>
+              (+975)不丹 (འབྲུག)
+            </option><option value="+226" data-v-62e3299d>
+              (+226)布基纳法索 (Burkina Faso)
+            </option><option value="+257" data-v-62e3299d>
+              (+257)布隆迪 (Uburundi)
+            </option><option value="+850" data-v-62e3299d>
+              (+850)朝鲜 (북한)
+            </option><option value="+240" data-v-62e3299d>
+              (+240)赤道几内亚 (Guinea Ecuatorial)
+            </option><option value="+45" data-v-62e3299d>
+              (+45)丹麦 (Danmark)
+            </option><option value="+49" data-v-62e3299d>
+              (+49)德国 (Deutschland)
+            </option><option value="+670" data-v-62e3299d>
+              (+670)东帝汶 (Timor-Leste)
+            </option><option value="+228" data-v-62e3299d>
+              (+228)多哥 (Togo)
+            </option><option value="+1809" data-v-62e3299d>
+              (+1809)多米尼加共和国 (República Dominicana)
+            </option><option value="+1767" data-v-62e3299d>
+              (+1767)多米尼克 (Dominica)
+            </option><option value="+7" data-v-62e3299d>
+              (+7)俄罗斯 (Россия)
+            </option><option value="+593" data-v-62e3299d>
+              (+593)厄瓜多尔 (Ecuador)
+            </option><option value="+291" data-v-62e3299d>
+              (+291)厄立特里亚 (Eritrea)
+            </option><option value="+33" data-v-62e3299d>
+              (+33)法国 (France)
+            </option><option value="+298" data-v-62e3299d>
+              (+298)法罗群岛 (Føroyar)
+            </option><option value="+689" data-v-62e3299d>
+              (+689)法属波利尼西亚 (Polynésie française)
+            </option><option value="+594" data-v-62e3299d>
+              (+594)法属圭亚那 (Guyane française)
+            </option><option value="+63" data-v-62e3299d>
+              (+63)菲律宾 (Philippines)
+            </option><option value="+358" data-v-62e3299d>
+              (+358)芬兰 (Suomi)
+            </option><option value="+238" data-v-62e3299d>
+              (+238)佛得角 (Kabu Verdi)
+            </option><option value="+500" data-v-62e3299d>
+              (+500)福克兰群岛（马尔维纳斯群岛） (Falkland Islands (Islas Malvinas))
+            </option><option value="+220" data-v-62e3299d>
+              (+220)冈比亚 (Gambia)
+            </option><option value="+242" data-v-62e3299d>
+              (+242)刚果（布） (Congo-Brazzaville)
+            </option><option value="+243" data-v-62e3299d>
+              (+243)刚果（金） (Jamhuri ya Kidemokrasia ya Kongo)
+            </option><option value="+57" data-v-62e3299d>
+              (+57)哥伦比亚 (Colombia)
+            </option><option value="+506" data-v-62e3299d>
+              (+506)哥斯达黎加 (Costa Rica)
+            </option><option value="+1473" data-v-62e3299d>
+              (+1473)格林纳达 (Grenada)
+            </option><option value="+299" data-v-62e3299d>
+              (+299)格陵兰 (Kalaallit Nunaat)
+            </option><option value="+995" data-v-62e3299d>
+              (+995)格鲁吉亚 (საქართველო)
+            </option><option value="+590" data-v-62e3299d>
+              (+590)瓜德罗普 (Guadeloupe)
+            </option><option value="+592" data-v-62e3299d>
+              (+592)圭亚那 (Guyana)
+            </option><option value="+7" data-v-62e3299d>
+              (+7)哈萨克斯坦 (Казахстан)
+            </option><option value="+509" data-v-62e3299d>
+              (+509)海地 (Haiti)
+            </option><option value="+82" data-v-62e3299d>
+              (+82)韩国 (대한민국)
+            </option><option value="+31" data-v-62e3299d>
+              (+31)荷兰 (Nederland)
+            </option><option value="+599" data-v-62e3299d>
+              (+599)荷属加勒比区 (Caribbean Netherlands)
+            </option><option value="+1721" data-v-62e3299d>
+              (+1721)荷属圣马丁 (Sint Maarten)
+            </option><option value="+382" data-v-62e3299d>
+              (+382)黑山 (Crna Gora)
+            </option><option value="+504" data-v-62e3299d>
+              (+504)洪都拉斯 (Honduras)
+            </option><option value="+686" data-v-62e3299d>
+              (+686)基里巴斯 (Kiribati)
+            </option><option value="+253" data-v-62e3299d>
+              (+253)吉布提 (Djibouti)
+            </option><option value="+996" data-v-62e3299d>
+              (+996)吉尔吉斯斯坦 (Кыргызстан)
+            </option><option value="+224" data-v-62e3299d>
+              (+224)几内亚 (Guinée)
+            </option><option value="+245" data-v-62e3299d>
+              (+245)几内亚比绍 (Guiné-Bissau)
+            </option><option value="+001" data-v-62e3299d>
+              (+001)加拿大 (Canada)
+            </option><option value="+233" data-v-62e3299d>
+              (+233)加纳 (Gaana)
+            </option><option value="+241" data-v-62e3299d>
+              (+241)加蓬 (Gabon)
+            </option><option value="+855" data-v-62e3299d>
+              (+855)柬埔寨 (កម្ពុជា)
+            </option><option value="+420" data-v-62e3299d>
+              (+420)捷克 (Česko)
+            </option><option value="+263" data-v-62e3299d>
+              (+263)津巴布韦 (Zimbabwe)
+            </option><option value="+237" data-v-62e3299d>
+              (+237)喀麦隆 (Cameroun)
+            </option><option value="+974" data-v-62e3299d>
+              (+974)卡塔尔 (‫قطر‬‎)
+            </option><option value="+1345" data-v-62e3299d>
+              (+1345)开曼群岛 (Cayman Islands)
+            </option><option value="+269" data-v-62e3299d>
+              (+269)科摩罗 (‫جزر القمر‬‎)
+            </option><option value="+225" data-v-62e3299d>
+              (+225)科特迪瓦 (Côte d’Ivoire)
+            </option><option value="+965" data-v-62e3299d>
+              (+965)科威特 (‫الكويت‬‎)
+            </option><option value="+385" data-v-62e3299d>
+              (+385)克罗地亚 (Hrvatska)
+            </option><option value="+254" data-v-62e3299d>
+              (+254)肯尼亚 (Kenya)
+            </option><option value="+682" data-v-62e3299d>
+              (+682)库克群岛 (Cook Islands)
+            </option><option value="+599" data-v-62e3299d>
+              (+599)库拉索 (Curaçao)
+            </option><option value="+371" data-v-62e3299d>
+              (+371)拉脱维亚 (Latvija)
+            </option><option value="+266" data-v-62e3299d>
+              (+266)莱索托 (Lesotho)
+            </option><option value="+856" data-v-62e3299d>
+              (+856)老挝 (ລາວ)
+            </option><option value="+961" data-v-62e3299d>
+              (+961)黎巴嫩 (‫لبنان‬‎)
+            </option><option value="+231" data-v-62e3299d>
+              (+231)利比里亚 (Liberia)
+            </option><option value="+218" data-v-62e3299d>
+              (+218)利比亚 (‫ليبيا‬‎)
+            </option><option value="+370" data-v-62e3299d>
+              (+370)立陶宛 (Lietuva)
+            </option><option value="+423" data-v-62e3299d>
+              (+423)列支敦士登 (Liechtenstein)
+            </option><option value="+262" data-v-62e3299d>
+              (+262)留尼汪 (La Réunion)
+            </option><option value="+250" data-v-62e3299d>
+              (+250)卢旺达 (Rwanda)
+            </option><option value="+40" data-v-62e3299d>
+              (+40)罗马尼亚 (România)
+            </option><option value="+261" data-v-62e3299d>
+              (+261)马达加斯加 (Madagasikara)
+            </option><option value="+356" data-v-62e3299d>
+              (+356)马耳他 (Malta)
+            </option><option value="+960" data-v-62e3299d>
+              (+960)马尔代夫 (Maldives)
+            </option><option value="+265" data-v-62e3299d>
+              (+265)马拉维 (Malawi)
+            </option><option value="+60" data-v-62e3299d>
+              (+60)马来西亚 (Malaysia)
+            </option><option value="+223" data-v-62e3299d>
+              (+223)马里 (Mali)
+            </option><option value="+389" data-v-62e3299d>
+              (+389)马其顿（前南斯拉夫马其顿共和国） (Република Македонија)
+            </option><option value="+692" data-v-62e3299d>
+              (+692)马绍尔群岛 (Marshall Islands)
+            </option><option value="+596" data-v-62e3299d>
+              (+596)马提尼克 (Martinique)
+            </option><option value="+222" data-v-62e3299d>
+              (+222)毛里塔尼亚 (‫موريتانيا‬‎)
+            </option><option value="+1" data-v-62e3299d>
+              (+1)美国 (United States)
+            </option><option value="+1684" data-v-62e3299d>
+              (+1684)美属萨摩亚 (American Samoa)
+            </option><option value="+1340" data-v-62e3299d>
+              (+1340)美属维尔京群岛 (U.S. Virgin Islands)
+            </option><option value="+976" data-v-62e3299d>
+              (+976)蒙古 (Монгол)
+            </option><option value="+1664" data-v-62e3299d>
+              (+1664)蒙特塞拉特 (Montserrat)
+            </option><option value="+880" data-v-62e3299d>
+              (+880)孟加拉国 (বাংলাদেশ)
+            </option><option value="+51" data-v-62e3299d>
+              (+51)秘鲁 (Perú)
+            </option><option value="+691" data-v-62e3299d>
+              (+691)密克罗尼西亚 (Micronesia)
+            </option><option value="+95" data-v-62e3299d>
+              (+95)缅甸 (မြန်မာ)
+            </option><option value="+373" data-v-62e3299d>
+              (+373)摩尔多瓦 (Republica Moldova)
+            </option><option value="+212" data-v-62e3299d>
+              (+212)摩洛哥 (Morocco)
+            </option><option value="+377" data-v-62e3299d>
+              (+377)摩纳哥 (Monaco)
+            </option><option value="+258" data-v-62e3299d>
+              (+258)莫桑比克 (Moçambique)
+            </option><option value="+52" data-v-62e3299d>
+              (+52)墨西哥 (México)
+            </option><option value="+264" data-v-62e3299d>
+              (+264)纳米比亚 (Namibië)
+            </option><option value="+27" data-v-62e3299d>
+              (+27)南非 (South Africa)
+            </option><option value="+211" data-v-62e3299d>
+              (+211)南苏丹 (‫جنوب السودان‬‎)
+            </option><option value="+977" data-v-62e3299d>
+              (+977)尼泊尔 (नेपाल)
+            </option><option value="+505" data-v-62e3299d>
+              (+505)尼加拉瓜 (Nicaragua)
+            </option><option value="+227" data-v-62e3299d>
+              (+227)尼日尔 (Nijar)
+            </option><option value="+234" data-v-62e3299d>
+              (+234)尼日利亚 (Nigeria)
+            </option><option value="+47" data-v-62e3299d>
+              (+47)挪威 (Norge)
+            </option><option value="+672" data-v-62e3299d>
+              (+672)诺福克岛 (Norfolk Island)
+            </option><option value="+680" data-v-62e3299d>
+              (+680)帕劳 (Palau)
+            </option><option value="+351" data-v-62e3299d>
+              (+351)葡萄牙 (Portugal)
+            </option><option value="+81" data-v-62e3299d>
+              (+81)日本
+            </option><option value="+46" data-v-62e3299d>
+              (+46)瑞典 (Sverige)
+            </option><option value="+41" data-v-62e3299d>
+              (+41)瑞士 (Schweiz)
+            </option><option value="+503" data-v-62e3299d>
+              (+503)萨尔瓦多 (El Salvador)
+            </option><option value="+685" data-v-62e3299d>
+              (+685)萨摩亚 (Samoa)
+            </option><option value="+381" data-v-62e3299d>
+              (+381)塞尔维亚 (Србија)
+            </option><option value="+232" data-v-62e3299d>
+              (+232)塞拉利昂 (Sierra Leone)
+            </option><option value="+221" data-v-62e3299d>
+              (+221)塞内加尔 (Senegal)
+            </option><option value="+357" data-v-62e3299d>
+              (+357)塞浦路斯 (Κύπρος)
+            </option><option value="+248" data-v-62e3299d>
+              (+248)塞舌尔 (Seychelles)
+            </option><option value="+966" data-v-62e3299d>
+              (+966)沙特阿拉伯 (‫المملكة العربية السعودية‬‎)
+            </option><option value="+239" data-v-62e3299d>
+              (+239)圣多美和普林西比 (São Tomé e Príncipe)
+            </option><option value="+290" data-v-62e3299d>
+              (+290)圣赫勒拿 (St. Helena)
+            </option><option value="+1869" data-v-62e3299d>
+              (+1869)圣基茨和尼维斯 (St. Kitts &amp; Nevis)
+            </option><option value="+1758" data-v-62e3299d>
+              (+1758)圣卢西亚 (St. Lucia)
+            </option><option value="+00" data-v-62e3299d>
+              (+00)圣马丁岛 (Saint-Martin)
+            </option><option value="+378" data-v-62e3299d>
+              (+378)圣马力诺 (San Marino)
+            </option><option value="+508" data-v-62e3299d>
+              (+508)圣皮埃尔和密克隆群岛 (Saint-Pierre-et-Miquelon)
+            </option><option value="+1784" data-v-62e3299d>
+              (+1784)圣文森特和格林纳丁斯 (St. Vincent &amp; Grenadines)
+            </option><option value="+94" data-v-62e3299d>
+              (+94)斯里兰卡 (ශ්‍රී ලංකාව)
+            </option><option value="+421" data-v-62e3299d>
+              (+421)斯洛伐克 (Slovensko)
+            </option><option value="+386" data-v-62e3299d>
+              (+386)斯洛文尼亚 (Slovenija)
+            </option><option value="+268" data-v-62e3299d>
+              (+268)斯威士兰 (Swaziland)
+            </option><option value="+249" data-v-62e3299d>
+              (+249)苏丹 (‫السودان‬‎)
+            </option><option value="+597" data-v-62e3299d>
+              (+597)苏里南 (Suriname)
+            </option><option value="+252" data-v-62e3299d>
+              (+252)索马里 (Soomaaliya)
+            </option><option value="+677" data-v-62e3299d>
+              (+677)所罗门群岛 (Solomon Islands)
+            </option><option value="+992" data-v-62e3299d>
+              (+992)塔吉克斯坦 (Tajikistan)
+            </option><option value="+66" data-v-62e3299d>
+              (+66)泰国 (ไทย)
+            </option><option value="+255" data-v-62e3299d>
+              (+255)坦桑尼亚 (Tanzania)
+            </option><option value="+676" data-v-62e3299d>
+              (+676)汤加 (Tonga)
+            </option><option value="+1649" data-v-62e3299d>
+              (+1649)特克斯和凯科斯群岛 (Turks &amp; Caicos Islands)
+            </option><option value="+1868" data-v-62e3299d>
+              (+1868)特立尼达和多巴哥 (Trinidad &amp; Tobago)
+            </option><option value="+216" data-v-62e3299d>
+              (+216)突尼斯 (Tunisia)
+            </option><option value="+688" data-v-62e3299d>
+              (+688)图瓦卢 (Tuvalu)
+            </option><option value="+90" data-v-62e3299d>
+              (+90)土耳其 (Türkiye)
+            </option><option value="+993" data-v-62e3299d>
+              (+993)土库曼斯坦 (Turkmenistan)
+            </option><option value="+690" data-v-62e3299d>
+              (+690)托克劳 (Tokelau)
+            </option><option value="+681" data-v-62e3299d>
+              (+681)瓦利斯和富图纳 (Wallis &amp; Futuna)
+            </option><option value="+502" data-v-62e3299d>
+              (+502)危地马拉 (Guatemala)
+            </option><option value="+58" data-v-62e3299d>
+              (+58)委内瑞拉 (Venezuela)
+            </option><option value="+673" data-v-62e3299d>
+              (+673)文莱 (Brunei)
+            </option><option value="+256" data-v-62e3299d>
+              (+256)乌干达 (Uganda)
+            </option><option value="+380" data-v-62e3299d>
+              (+380)乌克兰 (Україна)
+            </option><option value="+598" data-v-62e3299d>
+              (+598)乌拉圭 (Uruguay)
+            </option><option value="+998" data-v-62e3299d>
+              (+998)乌兹别克斯坦 (Oʻzbekiston)
+            </option><option value="+34" data-v-62e3299d>
+              (+34)西班牙 (España)
+            </option><option value="+30" data-v-62e3299d>
+              (+30)希腊 (Ελλάδα)
+            </option><option value="+65" data-v-62e3299d>
+              (+65)新加坡 (Singapore)
+            </option><option value="+687" data-v-62e3299d>
+              (+687)新喀里多尼亚 (Nouvelle-Calédonie)
+            </option><option value="+64" data-v-62e3299d>
+              (+64)新西兰 (New Zealand)
+            </option><option value="+36" data-v-62e3299d>
+              (+36)匈牙利 (Magyarország)
+            </option><option value="+963" data-v-62e3299d>
+              (+963)叙利亚 (‫سوريا‬‎)
+            </option><option value="+1876" data-v-62e3299d>
+              (+1876)牙买加 (Jamaica)
+            </option><option value="+374" data-v-62e3299d>
+              (+374)亚美尼亚 (Հայաստան)
+            </option><option value="+967" data-v-62e3299d>
+              (+967)也门 (‫اليمن‬‎)
+            </option><option value="+964" data-v-62e3299d>
+              (+964)伊拉克 (‫العراق‬‎)
+            </option><option value="+98" data-v-62e3299d>
+              (+98)伊朗 (‫ایران‬‎)
+            </option><option value="+972" data-v-62e3299d>
+              (+972)以色列 (‫ישראל‬‎)
+            </option><option value="+39" data-v-62e3299d>
+              (+39)意大利 (Italia)
+            </option><option value="+91" data-v-62e3299d>
+              (+91)印度 (भारत)
+            </option><option value="+62" data-v-62e3299d>
+              (+62)印度尼西亚 (Indonesia)
+            </option><option value="+44" data-v-62e3299d>
+              (+44)英国 (United Kingdom)
+            </option><option value="+1284" data-v-62e3299d>
+              (+1284)英属维尔京群岛 (British Virgin Islands)
+            </option><option value="+246" data-v-62e3299d>
+              (+246)英属印度洋领地 (British Indian Ocean Territory)
+            </option><option value="+962" data-v-62e3299d>
+              (+962)约旦 (‫الأردن‬‎)
+            </option><option value="+84" data-v-62e3299d>
+              (+84)越南 (Việt Nam)
+            </option><option value="+260" data-v-62e3299d>
+              (+260)赞比亚 (Zambia)
+            </option><option value="+235" data-v-62e3299d>
+              (+235)乍得 (Tchad)
+            </option><option value="+350" data-v-62e3299d>
+              (+350)直布罗陀 (Gibraltar)
+            </option><option value="+56" data-v-62e3299d>
+              (+56)智利 (Chile)
+            </option><option value="+236" data-v-62e3299d>
+              (+236)中非共和国 (République centrafricaine)
+            </option><option value="+674" data-v-62e3299d>
+              (+674)瑙鲁 (Nauru)
+            </option><option value="+379" data-v-62e3299d>
+              (+379)梵蒂冈 (Città del Vaticano)
+            </option><option value="+679" data-v-62e3299d>
+              (+679)斐济 (Fiji)
+            </option></select> <input type="text" placeholder="请输入您的手机号码" value="" class="ipt" data-v-62e3299d></div> <!----></div> <div class="modal-ipt-item" data-v-62e3299d><div class="modal-ipt-item-left" data-v-62e3299d><i class="star" data-v-62e3299d>*</i>
+          意见投诉
+        </div> <div class="modal-ipt-item-right" data-v-62e3299d><textarea type="text" maxlength="128" placeholder="请详细填写，以便我们更加详细地了解您的诉求。(不多于128字)" class="ipt textarea" data-v-62e3299d></textarea></div> <!----></div></div> <button disabled="disabled" class="submit-btn" data-v-62e3299d>立即提交</button></div> <!----></div></div> <!----></div><div class="global-ui"></div></div>
+    <script src="/doc/assets/js/app.5fe3f8b3.js" defer></script><script src="/doc/assets/js/4.38677032.js" defer></script><script src="/doc/assets/js/3.a2382f8b.js" defer></script><script src="/doc/assets/js/399.7f6e7cd4.js" defer></script><script src="/doc/assets/js/2.ee4aa162.js" defer></script>
+    <script type="text/javascript" src="https://aixfyun-cn-bj.xfyun.cn/common_cdn/docsearch.min.js"></script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'itm.start':
+      new Date().getTime(),event:'itm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='ITM_dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://dt.xfyun.cn/itm.js/?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','ITM_dataLayer','ITM-5ad5f3a8');</script>
+    <script>
+      var _hmt = _hmt || []; // eslint-disable-line
+      (function () {
+        var hm = document.createElement('script')
+        hm.src = '//hm.baidu.com/hm.js?83a57cc9e205b0add91afc6c4f0babcc'
+        var s = document.getElementsByTagName('script')[0]
+        s.parentNode.insertBefore(hm, s)
+      })()
+    </script>
+    <!-- GrowingIO Analytics code version 2.1 -->
+    <!-- Copyright 2015-2018 GrowingIO, Inc. More info available at http://www.growingio.com -->
+    <script type='text/javascript'>
+      !function(e,t,n,g,i){e[i]=e[i]||function(){(e[i].q=e[i].q||[]).push(arguments)},n=t.createElement("script"),tag=t.getElementsByTagName("script")[0],n.async=1,n.src=('https:'==document.location.protocol?'https://':'http://')+g,tag.parentNode.insertBefore(n,tag)}(window,document,"script","assets.growingio.com/2.1/gio.js","gio");gio('init','8473744dbcf62d60', {});
+      //custom page code begin here
+      //custom page code end here
+      gio('send');
+    </script>
+    <!-- End GrowingIO Analytics code version: 2.1 -->
+    <!-- <script async src="../idata.js" /> -->
+    <script>
+      // 埋点初始化
+      (function(){
+        var _host = window.location.host;
+  
+        // if(_host.indexOf('zimu.iflyrec.com') <= -1){
+        //       return;
+        // }
+  
+        const script = document.createElement('script')
+        const sProtocol = 'https:'
+        script.setAttribute('charset', 'utf-8')
+        script.setAttribute('id', 'idata')
+        script.innerHTML =
+          "(function (w, d, s) {var l = 'IFlyCollector', f = d.getElementsByTagName(s)[0], j = d.createElement(s), w = window;w[l] = {}; var c = w[l]; c._o = function (a) { return function () { (c._e = c._e || []).push([a, arguments]) } };var e = ['init', 'onEvent', 'onError', 'bindUser','unbindUser', 'updateCustomConfig', 'setChannel', 'setDuid', 'setAppVersion'];for (var i = 0; i < e.length; i++) { c[e[i]] = c._o.call(null, e[i]) }j.async = true; j.src = '" +
+          sProtocol +
+          "//idatalogconf.iflysec.com/entry.js'; f.parentNode.insertBefore(j, f);})(window, document, 'script');"
+        document.getElementsByTagName('head')[0].appendChild(script)
+        IFlyCollector.init({
+          appId: 'abb467774d',
+          host: window.location.host,
+  
+          debug: false,
+  
+          collectUrl: '',
+          spa: false,
+          configUrl: '',
+          source: '',
+        })
+  
+        IFlyCollector.setDuid('00:00:00:00:00:00')
+        IFlyCollector.setAppVersion('V2.19')
+        window.IFlyCollector = IFlyCollector
+      })()
+    </script>
+  </body>
+</html>

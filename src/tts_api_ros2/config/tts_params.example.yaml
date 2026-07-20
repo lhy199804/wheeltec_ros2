@@ -1,0 +1,14 @@
+tts_node:
+  ros__parameters:
+    # Copy this file to tts_params.yaml and fill in your own credentials.
+    # tts_params.yaml is intentionally ignored by Git.
+    appid: ""
+    api_key: ""
+    api_secret: ""
+    rdn: 0
+    volume: 50
+    pitch: 50
+    speed: 50
+    voice_name: xiaoyan
+    sample_rate: 16000
+    save_dir: audio
