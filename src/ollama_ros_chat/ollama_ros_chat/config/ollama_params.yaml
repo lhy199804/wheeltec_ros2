@@ -1,0 +1,45 @@
+# ============================================================
+# LLM 对话参数配置
+# 段名 = 节点名:ollama_server(ollama_service.py)、chat_node(chat_service.cpp)
+# 当前生效:本地 Ollama xingren-v2;切回云端豆包:见文件末尾注释段
+# ============================================================
+
+# ---- 本地 Ollama(默认生效)----
+ollama_server:
+  ros__parameters:
+    base_url: "http://localhost:11434/v1"   # 本地 Ollama(OpenAI 兼容)
+    api_key: "ollama"                       # 本地随意
+    use_model: "xingren-v2"                 # 角色模型(Modelfile 固化角色 prompt)
+    stream: false
+    temperature: 0.5
+    history_length: 10
+    system_prompt: ""                       # 空 = 用模型内 Modelfile 的 SYSTEM;非空则覆盖(调试用)
+    max_reply_chars: 100                    # 回复截断兜底(角色 prompt 已限 100 字)
+
+chat_node:
+  ros__parameters:
+    welcome_patterns: ["欢迎下领导", "欢迎领导", "欢迎莅临", "欢迎", "领导好", "欢迎各位领导"]
+    talent_patterns: ["展示才艺", "开始表演", "表演一下", "才艺", "展示一下", "表演"]
+    welcome_reply: "尊敬的领导您好！我是星刃-V2，您的专属解说员。天气炎热，辛苦您莅临指导，请随我参观。"
+    talent_reply: "看我操作，接下来我将给大家展示抓苹果、递矿泉水、工件分拣。"
+    talent_actions: ["grab_apple", "pass_water", "sort_workpiece"]
+    max_reply_chars: 100
+
+# ---- 以下为历史配置,保留以便切换/回退 ----
+# ---- 切回火山引擎豆包:把下方 chat_service 段内容替换上方 ollama_server 段即可 ----
+# chat_service:
+#   ros__parameters:
+#     base_url: "https://ark.cn-beijing.volces.com/api/v3/bots"
+#     api_key: "YOUR_VOLCANO_API_KEY"       # 火山引擎 ARK API key
+#     use_model: "bot-xxxxxxxxxxxxxxxxxxxx" # 火山引擎应用 bot id
+#     stream: true
+#     temperature: 0.5
+#     history_length: 10
+# ollama_topic_server:
+#   ros__parameters:
+#     base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+#     api_key: "YOUR_DASHSCOPE_API_KEY"     # 阿里云百炼 API key
+#     use_model: ""
+#     stream: false
+#     temperature: 0.5
+#     history_length: 10
