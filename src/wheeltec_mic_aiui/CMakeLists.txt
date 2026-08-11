@@ -77,12 +77,16 @@ target_link_libraries(wheeltec_mic -ljsoncpp)
 add_executable(chat_service  node/chat_service.cpp)
 ament_target_dependencies(chat_service rclcpp std_msgs ollama_ros_msgs wheeltec_mic_msg)
 
+add_executable(motion_executor  node/motion_executor.cpp)
+ament_target_dependencies(motion_executor rclcpp std_msgs wheeltec_mic_msg)
+
 install(TARGETS
   ${PROJECT_NAME}
   command_recognition
   wheeltec_mic
   chat_service
-  RUNTIME DESTINATION lib/${PROJECT_NAME}    
+  motion_executor
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 ament_package()
