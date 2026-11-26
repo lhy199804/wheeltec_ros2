@@ -73,7 +73,7 @@ wheeltec_offline_ws/                       # git 仓库根（已存在，含 doc
   - aarch64：`sherpa-onnx-v2.0.3-linux-aarch64-shared.tar.bz2`（29,516,176 B）
 - ASR 模型包：`sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16.tar.bz2`（458,187,351 B），包内文件为 `encoder-epoch-99-avg-1.int8.onnx`、`decoder-epoch-99-avg-1.int8.onnx`、`joiner-epoch-99-avg-1.int8.onnx`、`tokens.txt`、`test_wavs/`。
 - TTS 模型包：`vits-zh-hf-fanchen-C.tar.bz2`（119,326,431 B），包内为 `model.onnx`、`tokens.txt`、`lexicon.txt`、`dict/`、`*.fst`。
-- 下载镜像：GitHub 资产走 `https://gh-proxy.com/` 前缀；慢网下全部用 `curl -C -` 断点续传。
+- 下载镜像：GitHub 资产走 `https://gh-proxy.com/` 前缀；慢网下全部用 `curl -C -` 断点续传。`raw.githubusercontent.com` 在本机可直连（已验证 v2.0.3 的 `c-api.h` 返回 200），用于在预编译包不含头文件时补 `c-api.h`。
 - 旧包事实（不要再新造包名）：
   - 麦克风串口驱动是同包可执行文件：`package=wheeltec_mic_aiui, executable=wheeltec_mic`，发布 `/awake_flag`、`/voice_flag`、`/awake_angle`。
   - LLM 对话节点：`package=wheeltec_mic_aiui, executable=chat_service`（C++，节点名 `chat_node`），它是 `ollama_ros_msgs/srv/Chat` 服务 `chat_service` 的客户端，订阅 `/voice_words`，发布 `/feedback_words`。
@@ -197,6 +197,13 @@ TAR="$ROOT/third_party/downloads/$NAME"
 echo "downloading $URL"
 curl -L -C - --retry 50 --retry-all-errors --retry-delay 5 -o "$TAR" "$URL"
 tar -xjf "$TAR" -C "$DEST" --strip-components=1
+
+# Some release tarballs ship bin/lib only; fetch the matching C API header if missing.
+if [ ! -f "$DEST/include/sherpa-onnx/c-api/c-api.h" ]; then
+  mkdir -p "$DEST/include/sherpa-onnx/c-api"
+  curl -L --retry 20 --retry-all-errors -o "$DEST/include/sherpa-onnx/c-api/c-api.h" \
+    "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/${VERSION}/sherpa-onnx/c-api/c-api.h"
+fi
 test -f "$DEST/include/sherpa-onnx/c-api/c-api.h"
 echo "installed sherpa-onnx ${VERSION} into $DEST"
 ```
@@ -2060,6 +2067,8 @@ aplay /tmp/greeting.wav   # 可听则人工确认音色与时长约 1.5-2.5 秒
 ```
 
 预期：`tts_file_test` 打印 `duration` 与 `rtf`；`greeting.pcm` 约 40-100KB；`aplay` 能听到“请问有什么指示。”
+
+排查：v2.0.3 头文件把 `vits.dict_dir` 标记为 legacy 字段（引擎可能已内置分词）。如果合成结果是噪音或不发音，先确认 `tokens.txt`/`lexicon.txt` 路径正确；仍失败则按设计文档 §9 的备选换 `vits-zh-aishell3`，并把结论记录到 README。
 
 - [ ] **Step 7: 提交**
 
