@@ -80,6 +80,7 @@ void OfflineVoiceNode::LoadParameters() {
   speaker_device_ = declare_parameter<std::string>("speaker_device", "plughw:CARD=Device,DEV=0");
 
   asr_options_.model_dir = declare_parameter<std::string>("asr_model_dir", "");
+  asr_options_.tokens = declare_parameter<std::string>("asr_tokens", "");
   asr_options_.num_threads = declare_parameter<int>("asr_num_threads", 2);
   asr_options_.rules.rule1_min_trailing_silence =
       static_cast<float>(declare_parameter<double>("rule1_min_trailing_silence", 0.8));
@@ -117,7 +118,9 @@ void OfflineVoiceNode::LoadParameters() {
   RequireFile(asr_options_.model_dir + "/encoder-epoch-99-avg-1.int8.onnx", "ASR encoder");
   RequireFile(asr_options_.model_dir + "/decoder-epoch-99-avg-1.int8.onnx", "ASR decoder");
   RequireFile(asr_options_.model_dir + "/joiner-epoch-99-avg-1.int8.onnx", "ASR joiner");
-  RequireFile(asr_options_.model_dir + "/tokens.txt", "ASR tokens");
+  RequireFile(asr_options_.tokens.empty() ? asr_options_.model_dir + "/tokens.txt"
+                                          : asr_options_.tokens,
+              "ASR tokens");
 
   if (tts_options_.model_dir.empty()) {
     throw std::runtime_error("parameter tts_model_dir is required");
@@ -149,6 +152,7 @@ void OfflineVoiceNode::AwakeCallback(const std_msgs::msg::Int8::SharedPtr msg) {
   if (msg->data != 0) {
     if (sm_.OnWake()) {
       RCLCPP_INFO(get_logger(), "awake -> greeting");
+      playback_->Abort();
       cv_.notify_all();
     }
     return;
@@ -171,7 +175,9 @@ void OfflineVoiceNode::FeedbackCallback(const std_msgs::msg::String::SharedPtr m
   }
   std::lock_guard<std::mutex> lock(mutex_);
   if (sm_.state() == VoiceState::kIdle) {
-    RCLCPP_WARN(get_logger(), "drop feedback while idle: %s", msg->data.c_str());
+    speech_queue_.push_back(msg->data);
+    RCLCPP_INFO(get_logger(), "speaking (idle, no listening): %s", msg->data.c_str());
+    cv_.notify_all();
     return;
   }
   speech_queue_.push_back(msg->data);
@@ -242,9 +248,10 @@ void OfflineVoiceNode::CaptureLoop() {
     }
 
     if (!capture_->is_open() && !capture_->Open()) {
-      RCLCPP_ERROR(get_logger(), "cannot open capture device %s", mic_device_.c_str());
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      continue;
+      RCLCPP_FATAL(get_logger(), "cannot open capture device %s, shutting down",
+                   mic_device_.c_str());
+      rclcpp::shutdown();
+      break;
     }
 
     const int frames = capture_->Read(pcm.data(), capture_chunk_frames_);
@@ -291,7 +298,8 @@ void OfflineVoiceNode::SpeechLoop() {
       std::unique_lock<std::mutex> lock(mutex_);
       cv_.wait(lock, [this] {
         return shutdown_ ||
-               (sm_.state() == VoiceState::kSpeaking && !speech_queue_.empty());
+               (!speech_queue_.empty() &&
+                (sm_.state() == VoiceState::kSpeaking || sm_.state() == VoiceState::kIdle));
       });
       if (shutdown_) {
         break;
@@ -307,15 +315,17 @@ void OfflineVoiceNode::SpeechLoop() {
       if (samples.empty()) {
         synth_failed = true;
       } else {
-        bool still_speaking = false;
+        bool should_play = false;
         {
           std::lock_guard<std::mutex> lock(mutex_);
-          still_speaking = !shutdown_ && sm_.state() == VoiceState::kSpeaking;
-          if (still_speaking) {
+          should_play = !shutdown_ &&
+                        (sm_.state() == VoiceState::kSpeaking ||
+                         sm_.state() == VoiceState::kIdle);
+          if (should_play) {
             playback_->ResetAbort();
           }
         }
-        if (still_speaking) {
+        if (should_play) {
           playback_->Play(samples.data(), static_cast<int32_t>(samples.size()), tts_timeout_ms_);
         }
       }

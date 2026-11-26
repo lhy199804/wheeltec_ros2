@@ -4,6 +4,7 @@ offline_voice_node:
     speaker_device: "plughw:CARD=Device,DEV=0"
 
     asr_model_dir: ""
+    asr_tokens: ""
     asr_num_threads: 2
     rule1_min_trailing_silence: 0.8
     rule2_min_trailing_silence: 1.6

@@ -94,6 +94,8 @@ source install/setup.bash
 - **模型路径为空**：节点启动即抛错退出，按日志补齐 `asr_model_dir`/`tts_model_dir`（launch 的 `models_dir` 会拼出完整路径）。
 - **设备打不开**：日志出现 `cannot open capture device ...` 时，用 `arecord -l`/`aplay -l` 核对，或先用 `mic_device:=default speaker_device:=default` 验证。
 - **Orin 上 RTF 偏高**：先用两个 file 工具实测；TTS 可换更小模型或调低 `tts_num_threads`。
+- **休眠后仍会播报确认语**：休眠确认语（如“小车休眠”）会在 IDLE 状态播报，播完保持空闲、不重新开始采集；再次唤醒才恢复聆听。
+- **开发机上 bringup 报 `PackageNotFoundError: ollama-ros-chat`**：在开发机直接运行 `bringup_offline.launch.py` 时若提示 `ollama_ros_chat` 的 Python 包元数据缺失（`PackageNotFoundError: ollama-ros-chat`），需先在旧工作空间正确编译/安装该包；这是旧环境问题，不影响离线语音链路。
 
 ## 实测数据（x86 开发机）
 
@@ -138,7 +140,7 @@ colcon test --packages-select wheeltec_voice_offline
 colcon test-result --verbose
 ```
 
-当前 6 个 gtest（31 个用例）全部通过，0 failures。
+当前 6 个测试可执行文件、25 个 gtest 用例全部通过（`colcon test` 汇总 31 项，含 CTest 包装），0 failures。
 
 ## 参考
 

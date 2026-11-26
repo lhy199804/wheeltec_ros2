@@ -2104,6 +2104,9 @@ git commit -m "feat: sherpa-onnx 本地 TTS、合成工具与问候音频"
 > `audio_mutex_` 且重新校验状态后、`Play()` 之前调用，避免清掉在途播放的中止标志。
 > `capture_chunk_ms`、问候与播报超时必须为正（chunk 上限 1000ms）。`AlsaCapture` 新增
 > `Abort()` 并以非阻塞方式读取，节点析构先 `Abort()` 再 `join`，避免设备异常时退出卡死。
+> 后续最终审查修复：IDLE 状态下 `/feedback_words` 会播报且播完保持 IDLE（兼容旧系统休眠
+> 确认语），唤醒时 `Abort()` 打断在途播报；采集打开 10 次重试后失败会 FATAL 并
+> `rclcpp::shutdown()`；新增 `asr_tokens` 参数（为空时回退 `<asr_model_dir>/tokens.txt`）。
 > 下方原始代码块仅作历史参考。
 
 **Files:**
@@ -2855,7 +2858,7 @@ git commit -m "feat: 旧系统 bringup launch 与 README，完成整体验证"
 - §9 模型：Task 1 下载脚本、Task 5/6 实际使用。✔
 - §10 构建部署：Task 1 脚本、CMake RPATH、README 步骤。✔
 - §11 错误处理：模型缺失启动失败（Task 7）、ALSA 重试（Task 4）、播放超时与 xrun（Task 4/7）、问候三级回退（Task 3）、唤醒词整句丢弃（Task 2/7）、TTS 失败丢弃并恢复聆听（Task 7）。✔
-- §12 测试：四个 gtest 文件 + 两个工具 + 真机冒烟（Task 8）。✔
+- §12 测试：六个 gtest 文件（audio_util、utterance_filter、voice_state_machine、greeting_player、asr_engine、tts_engine）+ 两个工具 + 真机冒烟（Task 8）。✔
 - §13 不做项：未修改旧项目任何文件；未引入回声消除；未实现本地 LLM。✔
 - 参数名一致性：`asr_model_dir`、`tts_model_dir`、`greeting_pcm`、`greeting_timeout_ms`、`tts_timeout_ms`、`capture_chunk_ms`、`rule1_min_trailing_silence`、`rule2_min_trailing_silence`、`rule3_min_utterance_length`、`wake_words` 在 yaml、`LoadParameters`、launch 中一致。✔
 - 类型一致性：`AudioSink::Play(const float*, int32_t, int)`、`SpeechSynth::Synthesize(const std::string&)`、`AsrEngine::Accept(const float*, int32_t)` 在所有调用点一致。✔
