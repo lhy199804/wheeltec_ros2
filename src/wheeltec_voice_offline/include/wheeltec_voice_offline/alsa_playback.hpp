@@ -1,6 +1,7 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <string>
 
@@ -31,7 +32,9 @@ class AlsaPlayback : public AudioSink {
   void ResetAbort();
 
  private:
-  bool WriteAll(const int16_t * data, int32_t frames, int timeout_ms);
+  bool OpenUntil(std::chrono::steady_clock::time_point deadline);
+  bool WriteAll(const int16_t * data, int32_t frames,
+                std::chrono::steady_clock::time_point deadline, bool has_deadline);
 
   std::string device_;
   int sample_rate_;

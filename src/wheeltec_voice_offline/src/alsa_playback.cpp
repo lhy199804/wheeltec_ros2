@@ -26,6 +26,10 @@ AlsaPlayback::AlsaPlayback(std::string device, int sample_rate, int channels)
 AlsaPlayback::~AlsaPlayback() { Close(); }
 
 bool AlsaPlayback::Open() {
+  return OpenUntil(std::chrono::steady_clock::time_point::max());
+}
+
+bool AlsaPlayback::OpenUntil(std::chrono::steady_clock::time_point deadline) {
   if (handle_ != nullptr) {
     return true;
   }
@@ -33,9 +37,18 @@ bool AlsaPlayback::Open() {
     std::fprintf(stderr, "playback requires mono, got %d channels\n", channels_);
     return false;
   }
+  const bool has_deadline = deadline != std::chrono::steady_clock::time_point::max();
   constexpr int kAttempts = 10;
   int err = 0;
   for (int attempt = 0; attempt < kAttempts; ++attempt) {
+    if (abort_.load()) {
+      std::fprintf(stderr, "playback open aborted\n");
+      return false;
+    }
+    if (has_deadline && TimeExpired(deadline)) {
+      std::fprintf(stderr, "playback open timed out\n");
+      return false;
+    }
     err = snd_pcm_open(&handle_, device_.c_str(), SND_PCM_STREAM_PLAYBACK, SND_PCM_NONBLOCK);
     if (err == 0) {
       break;
@@ -43,7 +56,20 @@ bool AlsaPlayback::Open() {
     std::fprintf(stderr, "snd_pcm_open(%s) attempt %d failed: %s\n", device_.c_str(), attempt + 1,
                  snd_strerror(err));
     handle_ = nullptr;
-    const int delay_ms = std::min(1000, 200 * (attempt + 1));
+    if (attempt + 1 >= kAttempts) {
+      break;
+    }
+    int delay_ms = std::min(1000, 200 * (attempt + 1));
+    if (has_deadline) {
+      const auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                 deadline - std::chrono::steady_clock::now())
+                                 .count();
+      if (remaining <= 0) {
+        std::fprintf(stderr, "playback open timed out\n");
+        return false;
+      }
+      delay_ms = static_cast<int>(std::min<long long>(delay_ms, remaining));
+    }
     std::this_thread::sleep_for(std::chrono::milliseconds(delay_ms));
   }
   if (handle_ == nullptr) {
@@ -119,7 +145,12 @@ bool AlsaPlayback::Play(const float * samples, int32_t n, int timeout_ms) {
   if (samples == nullptr || n < 0) {
     return false;
   }
-  if (!Open()) {
+  const bool has_deadline = timeout_ms > 0;
+  const auto deadline = has_deadline
+                            ? std::chrono::steady_clock::now() +
+                                  std::chrono::milliseconds(timeout_ms)
+                            : std::chrono::steady_clock::time_point::max();
+  if (!OpenUntil(deadline)) {
     return false;
   }
   if (abort_.load()) {
@@ -128,7 +159,7 @@ bool AlsaPlayback::Play(const float * samples, int32_t n, int timeout_ms) {
     return false;
   }
   const auto pcm = FloatToInt16(samples, static_cast<std::size_t>(n));
-  const bool ok = WriteAll(pcm.data(), static_cast<int32_t>(pcm.size()), timeout_ms);
+  const bool ok = WriteAll(pcm.data(), static_cast<int32_t>(pcm.size()), deadline, has_deadline);
   if (!ok) {
     snd_pcm_drop(handle_);
     snd_pcm_prepare(handle_);
@@ -136,18 +167,16 @@ bool AlsaPlayback::Play(const float * samples, int32_t n, int timeout_ms) {
   return ok;
 }
 
-bool AlsaPlayback::WriteAll(const int16_t * data, int32_t frames, int timeout_ms) {
-  const auto deadline = timeout_ms > 0
-                            ? std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout_ms)
-                            : std::chrono::steady_clock::time_point::max();
+bool AlsaPlayback::WriteAll(const int16_t * data, int32_t frames,
+                            std::chrono::steady_clock::time_point deadline, bool has_deadline) {
   int32_t written = 0;
   int consecutive_errors = 0;
   while (written < frames) {
     if (abort_.load()) {
       return false;
     }
-    if (timeout_ms > 0 && TimeExpired(deadline)) {
-      std::fprintf(stderr, "playback timeout after %d ms\n", timeout_ms);
+    if (has_deadline && TimeExpired(deadline)) {
+      std::fprintf(stderr, "playback timeout\n");
       return false;
     }
     const int32_t chunk = std::min(kWriteChunkFrames, frames - written);
@@ -165,7 +194,7 @@ bool AlsaPlayback::WriteAll(const int16_t * data, int32_t frames, int timeout_ms
     if (w == -ESTRPIPE) {
       int tries = 0;
       while (snd_pcm_resume(handle_) == -EAGAIN) {
-        if (abort_.load() || (timeout_ms > 0 && TimeExpired(deadline))) {
+        if (abort_.load() || (has_deadline && TimeExpired(deadline))) {
           return false;
         }
         if (++tries > 50) {
@@ -197,8 +226,8 @@ bool AlsaPlayback::WriteAll(const int16_t * data, int32_t frames, int timeout_ms
     if (abort_.load()) {
       return false;
     }
-    if (timeout_ms > 0 && TimeExpired(deadline)) {
-      std::fprintf(stderr, "playback drain timeout after %d ms\n", timeout_ms);
+    if (has_deadline && TimeExpired(deadline)) {
+      std::fprintf(stderr, "playback drain timeout\n");
       return false;
     }
     const int err = snd_pcm_drain(handle_);
