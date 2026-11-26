@@ -37,3 +37,15 @@ TEST(UtteranceFilter, EmptyInput) {
   EXPECT_TRUE(wvo::IsWakeWordOnly("", kWakeWords));
   EXPECT_TRUE(wvo::IsWakeWordOnly("，。！？", kWakeWords));
 }
+
+TEST(UtteranceFilter, KeepsFullwidthDigits) {
+  // U+FF13 FULLWIDTH DIGIT THREE must be treated as content, not punctuation.
+  EXPECT_EQ(wvo::NormalizeUtterance("播放３首歌", {}), "播放３首歌");
+}
+
+TEST(UtteranceFilter, MalformedUtf8Dropped) {
+  // Lone continuation byte -> U+FFFD, which must not count as content.
+  EXPECT_TRUE(wvo::NormalizeUtterance(std::string("\x80", 1), {}).empty());
+  // Truncated 3-byte sequence -> U+FFFD, so a wake-word-only check stays true.
+  EXPECT_TRUE(wvo::IsWakeWordOnly(std::string("\xE4\xB8", 2), {}));
+}

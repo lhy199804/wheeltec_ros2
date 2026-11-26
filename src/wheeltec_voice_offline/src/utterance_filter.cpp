@@ -51,7 +51,8 @@ bool IsDroppable(char32_t cp) {
            (cp >= 0x5B && cp <= 0x60) ||      // [ \ ] ^ _ `
            (cp >= 0x7B && cp <= 0x7E);        // { | } ~
   }
-  return (cp >= 0x3000 && cp <= 0x303F) ||    // CJK symbols / punctuation
+  return cp == 0xFFFD ||                      // replacement char from malformed UTF-8
+         (cp >= 0x3000 && cp <= 0x303F) ||    // CJK symbols / punctuation
          (cp >= 0xFF00 && cp <= 0xFF0F) ||
          (cp >= 0xFF1A && cp <= 0xFF20) ||
          (cp >= 0xFF3B && cp <= 0xFF40) ||
