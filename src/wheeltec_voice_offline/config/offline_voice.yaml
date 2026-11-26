@@ -1,0 +1,28 @@
+offline_voice_node:
+  ros__parameters:
+    mic_device: "hw:CARD=XFMDPV0018,DEV=0"
+    speaker_device: "plughw:CARD=Device,DEV=0"
+
+    asr_model_dir: ""
+    asr_num_threads: 2
+    rule1_min_trailing_silence: 0.8
+    rule2_min_trailing_silence: 1.6
+    rule3_min_utterance_length: 20.0
+
+    tts_model_dir: ""
+    tts_model: ""
+    tts_tokens: ""
+    tts_lexicon: ""
+    tts_dict_dir: ""
+    tts_noise_scale: 0.667
+    tts_noise_scale_w: 0.8
+    tts_speed: 1.0
+    tts_num_threads: 2
+
+    greeting_pcm: ""
+    greeting_text: "请问有什么指示。"
+    greeting_timeout_ms: 3000
+    tts_timeout_ms: 30000
+    capture_chunk_ms: 100
+
+    wake_words: ["小微小微", "小薇小薇", "小V小V", "小v小v", "你好小微", "你好小薇", "小星小星"]
