@@ -85,3 +85,30 @@ TEST(GreetingPlayer, EmptyFileFallsBackToTts) {
   EXPECT_TRUE(player.Play(path, "请问有什么指示", 1000));
   EXPECT_EQ(synth.calls, 1);
 }
+
+TEST(GreetingPlayer, SinkFailureReturnsFalse) {
+  FakeSink sink;
+  sink.result = false;
+  FakeSynth synth;
+  wvo::GreetingPlayer player(&sink, &synth);
+  const auto path = WriteRawPcm("greeting_sink_fail.pcm", {0, 16384});
+  EXPECT_FALSE(player.Play(path, "请问有什么指示", 1000));
+  EXPECT_EQ(sink.calls, 1);
+  EXPECT_EQ(synth.calls, 0);
+}
+
+TEST(GreetingPlayer, NullSynthReturnsFalseWhenFileMissing) {
+  FakeSink sink;
+  wvo::GreetingPlayer player(&sink, nullptr);
+  EXPECT_FALSE(player.Play(::testing::TempDir() + "/does-not-exist.pcm", "请问有什么指示", 1000));
+  EXPECT_EQ(sink.calls, 0);
+}
+
+TEST(GreetingPlayer, EmptyFallbackTextSkipsSynth) {
+  FakeSink sink;
+  FakeSynth synth;
+  wvo::GreetingPlayer player(&sink, &synth);
+  EXPECT_FALSE(player.Play(::testing::TempDir() + "/does-not-exist.pcm", "", 1000));
+  EXPECT_EQ(synth.calls, 0);
+  EXPECT_EQ(sink.calls, 0);
+}

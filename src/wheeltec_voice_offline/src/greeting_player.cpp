@@ -1,6 +1,7 @@
 #include "wheeltec_voice_offline/greeting_player.hpp"
 
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 #include <iterator>
 
@@ -21,7 +22,9 @@ std::vector<float> GreetingPlayer::ReadRawPcm16(const std::string & path) {
   if (samples == 0) {
     return {};
   }
-  return Int16ToFloat(reinterpret_cast<const int16_t *>(bytes.data()), samples);
+  std::vector<int16_t> raw(samples);
+  std::memcpy(raw.data(), bytes.data(), samples * sizeof(int16_t));
+  return Int16ToFloat(raw.data(), samples);
 }
 
 bool GreetingPlayer::Play(const std::string & pcm_path,
@@ -32,6 +35,12 @@ bool GreetingPlayer::Play(const std::string & pcm_path,
     samples = synth_->Synthesize(fallback_text);
   }
   if (samples.empty()) {
+    return false;
+  }
+  if (sink_ == nullptr) {
+    return false;
+  }
+  if (samples.size() > static_cast<std::size_t>(INT32_MAX)) {
     return false;
   }
   return sink_->Play(samples.data(), static_cast<int32_t>(samples.size()), timeout_ms);
