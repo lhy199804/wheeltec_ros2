@@ -60,7 +60,8 @@ class OfflineVoiceNode : public rclcpp::Node {
   std::condition_variable cv_;
   std::deque<std::string> speech_queue_;
   bool shutdown_{false};
-  std::atomic<int> voice_flag_{1};  // received for compatibility; gating is optional and unused
+  // wheeltec_mic publishes 1 once after serial init; it is not a continuous gate.
+  std::atomic<int> voice_flag_{1};
   std::thread capture_thread_;
   std::thread speech_thread_;
 

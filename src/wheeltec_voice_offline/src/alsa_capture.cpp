@@ -13,7 +13,12 @@ AlsaCapture::AlsaCapture(std::string device, int sample_rate, int channels)
 
 AlsaCapture::~AlsaCapture() { Close(); }
 
+void AlsaCapture::Abort() { abort_.store(true); }
+
 bool AlsaCapture::Open() {
+  if (abort_.load()) {
+    return false;
+  }
   if (handle_ != nullptr) {
     return true;
   }
@@ -24,7 +29,10 @@ bool AlsaCapture::Open() {
   constexpr int kAttempts = 10;
   int err = 0;
   for (int attempt = 0; attempt < kAttempts; ++attempt) {
-    err = snd_pcm_open(&handle_, device_.c_str(), SND_PCM_STREAM_CAPTURE, 0);
+    if (abort_.load()) {
+      return false;
+    }
+    err = snd_pcm_open(&handle_, device_.c_str(), SND_PCM_STREAM_CAPTURE, SND_PCM_NONBLOCK);
     if (err == 0) {
       break;
     }
@@ -32,7 +40,12 @@ bool AlsaCapture::Open() {
                  snd_strerror(err));
     handle_ = nullptr;
     const int delay_ms = std::min(1000, 200 * (attempt + 1));
-    std::this_thread::sleep_for(std::chrono::milliseconds(delay_ms));
+    for (int slept = 0; slept < delay_ms; slept += 50) {
+      if (abort_.load()) {
+        return false;
+      }
+      std::this_thread::sleep_for(std::chrono::milliseconds(std::min(50, delay_ms - slept)));
+    }
   }
   if (handle_ == nullptr) {
     std::fprintf(stderr, "cannot open capture device %s\n", device_.c_str());
@@ -105,45 +118,54 @@ void AlsaCapture::Close() {
 }
 
 int AlsaCapture::Read(int16_t * buffer, int frames) {
-  if (handle_ == nullptr) {
+  if (handle_ == nullptr || buffer == nullptr || frames <= 0) {
     return -1;
   }
-  const snd_pcm_sframes_t n = snd_pcm_readi(handle_, buffer, frames);
-  if (n == -EPIPE) {
-    std::fprintf(stderr, "capture overrun, preparing\n");
-    if (snd_pcm_prepare(handle_) < 0) {
-      Close();
+  for (;;) {
+    if (abort_.load()) {
       return -1;
     }
-    return 0;
-  }
-  if (n == -ESTRPIPE) {
-    std::fprintf(stderr, "capture suspend, resuming\n");
-    int tries = 0;
-    while (snd_pcm_resume(handle_) == -EAGAIN) {
-      if (++tries > 50) {
-        std::fprintf(stderr, "capture resume timed out\n");
+    const snd_pcm_sframes_t n = snd_pcm_readi(handle_, buffer, frames);
+    if (n >= 0) {
+      return static_cast<int>(n);
+    }
+    if (n == -EPIPE) {
+      std::fprintf(stderr, "capture overrun, preparing\n");
+      if (snd_pcm_prepare(handle_) < 0) {
         Close();
         return -1;
       }
-      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      return 0;
     }
-    if (snd_pcm_prepare(handle_) < 0) {
-      Close();
-      return -1;
+    if (n == -ESTRPIPE) {
+      std::fprintf(stderr, "capture suspend, resuming\n");
+      int tries = 0;
+      while (snd_pcm_resume(handle_) == -EAGAIN) {
+        if (abort_.load() || ++tries > 50) {
+          std::fprintf(stderr, "capture resume timed out\n");
+          return -1;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      }
+      if (snd_pcm_prepare(handle_) < 0) {
+        Close();
+        return -1;
+      }
+      return 0;
     }
-    return 0;
-  }
-  if (n == -EAGAIN) {
-    snd_pcm_wait(handle_, 1000);
-    return 0;
-  }
-  if (n < 0) {
+    if (n == -EAGAIN) {
+      const int rc = snd_pcm_wait(handle_, 200);
+      if (rc < 0) {
+        std::fprintf(stderr, "capture wait failed: %s\n", snd_strerror(rc));
+        Close();
+        return -1;
+      }
+      continue;
+    }
     std::fprintf(stderr, "capture read failed: %s\n", snd_strerror(static_cast<int>(n)));
     Close();
     return -1;
   }
-  return static_cast<int>(n);
 }
 
 }  // namespace wheeltec_voice_offline

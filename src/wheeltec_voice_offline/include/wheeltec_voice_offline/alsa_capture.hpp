@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <string>
 
@@ -24,11 +25,16 @@ class AlsaCapture {
   // 0 after a recovered xrun, or -1 on unrecoverable error.
   int Read(int16_t * buffer, int frames);
 
+  // Marks the capture as stopped: Open() fails and a blocked Read() returns -1.
+  // Safe to call from any thread. Intended for shutdown.
+  void Abort();
+
  private:
   std::string device_;
   int sample_rate_;
   int channels_;
   snd_pcm_t * handle_{nullptr};
+  std::atomic<bool> abort_{false};
 };
 
 }  // namespace wheeltec_voice_offline

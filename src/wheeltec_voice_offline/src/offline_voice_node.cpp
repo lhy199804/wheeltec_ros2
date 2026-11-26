@@ -64,6 +64,9 @@ OfflineVoiceNode::~OfflineVoiceNode() {
   if (playback_) {
     playback_->Abort();
   }
+  if (capture_) {
+    capture_->Abort();
+  }
   if (capture_thread_.joinable()) {
     capture_thread_.join();
   }
@@ -124,8 +127,8 @@ void OfflineVoiceNode::LoadParameters() {
   }
   // TtsEngine resolves the .onnx filename and reports missing files itself.
 
-  if (chunk_ms <= 0) {
-    throw std::runtime_error("capture_chunk_ms must be positive");
+  if (chunk_ms <= 0 || chunk_ms > 1000) {
+    throw std::runtime_error("capture_chunk_ms must be in [1, 1000]");
   }
   if (greeting_timeout_ms_ <= 0) {
     throw std::runtime_error("greeting_timeout_ms must be positive");
@@ -146,7 +149,6 @@ void OfflineVoiceNode::AwakeCallback(const std_msgs::msg::Int8::SharedPtr msg) {
   if (msg->data != 0) {
     if (sm_.OnWake()) {
       RCLCPP_INFO(get_logger(), "awake -> greeting");
-      playback_->ResetAbort();
       cv_.notify_all();
     }
     return;
@@ -212,7 +214,17 @@ void OfflineVoiceNode::CaptureLoop() {
       bool played = false;
       {
         std::lock_guard<std::mutex> audio_lock(audio_mutex_);
-        played = greeting_->Play(greeting_pcm_, greeting_text_, greeting_timeout_ms_);
+        bool should_play = false;
+        {
+          std::lock_guard<std::mutex> lock(mutex_);
+          if (sm_.state() == VoiceState::kGreeting && !shutdown_) {
+            playback_->ResetAbort();
+            should_play = true;
+          }
+        }
+        if (should_play) {
+          played = greeting_->Play(greeting_pcm_, greeting_text_, greeting_timeout_ms_);
+        }
       }
       RCLCPP_INFO(get_logger(), "greeting %s", played ? "played" : "skipped (no audio)");
       std::lock_guard<std::mutex> lock(mutex_);
@@ -299,6 +311,9 @@ void OfflineVoiceNode::SpeechLoop() {
         {
           std::lock_guard<std::mutex> lock(mutex_);
           still_speaking = !shutdown_ && sm_.state() == VoiceState::kSpeaking;
+          if (still_speaking) {
+            playback_->ResetAbort();
+          }
         }
         if (still_speaking) {
           playback_->Play(samples.data(), static_cast<int32_t>(samples.size()), tts_timeout_ms_);
