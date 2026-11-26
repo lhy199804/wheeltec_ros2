@@ -11,7 +11,8 @@ find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_gtest REQUIRED)
 find_package(Threads REQUIRED)
 
-# ALSA (find_library asound): enabled in Task 4
+# ALSA (libasound2-dev)
+find_library(ALSA_LIBRARY asound REQUIRED)
 # sherpa-onnx detection/libs/RPATH: enabled in Task 5
 
 # ---- core library (no ROS dependency) ----
@@ -20,13 +21,15 @@ add_library(voice_core STATIC
   src/utterance_filter.cpp
   src/voice_state_machine.cpp
   src/greeting_player.cpp
+  src/alsa_capture.cpp
+  src/alsa_playback.cpp
 )
 target_include_directories(voice_core PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
 target_link_libraries(voice_core PUBLIC
-  Threads::Threads
+  Threads::Threads ${ALSA_LIBRARY}
 )
 target_compile_options(voice_core PRIVATE -Wall -Wextra)
 
