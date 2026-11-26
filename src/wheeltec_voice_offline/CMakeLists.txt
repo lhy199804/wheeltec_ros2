@@ -7,7 +7,9 @@ if(NOT CMAKE_CXX_STANDARD)
 endif()
 
 find_package(ament_cmake REQUIRED)
-# rclcpp/std_msgs/ament_index_cpp: enabled in Task 7 (ROS node)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 find_package(ament_cmake_gtest REQUIRED)
 find_package(Threads REQUIRED)
 
@@ -94,5 +96,20 @@ install(TARGETS asr_file_test tts_file_test DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY assets DESTINATION share/${PROJECT_NAME}
   FILES_MATCHING PATTERN "*.pcm")
+
+# ---- ROS node ----
+add_executable(offline_voice_node
+  node/offline_voice_node.cpp
+  src/offline_voice_node.cpp
+)
+target_link_libraries(offline_voice_node
+  voice_core
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ament_index_cpp::ament_index_cpp
+)
+target_compile_options(offline_voice_node PRIVATE -Wall -Wextra)
+install(TARGETS offline_voice_node DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 
 ament_package()
