@@ -50,6 +50,7 @@ add_library(voice_core STATIC
   src/alsa_capture.cpp
   src/alsa_playback.cpp
   src/asr_engine.cpp
+  src/tts_engine.cpp
 )
 target_include_directories(voice_core PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -77,11 +78,21 @@ target_link_libraries(test_greeting_player voice_core)
 ament_add_gtest(test_asr_engine test/test_asr_engine.cpp)
 target_link_libraries(test_asr_engine voice_core)
 
+ament_add_gtest(test_tts_engine test/test_tts_engine.cpp)
+target_link_libraries(test_tts_engine voice_core)
+
 # ---- tools ----
 add_executable(asr_file_test tools/asr_file_test.cpp)
 target_link_libraries(asr_file_test voice_core)
 target_compile_options(asr_file_test PRIVATE -Wall -Wextra)
 
-install(TARGETS asr_file_test DESTINATION lib/${PROJECT_NAME})
+add_executable(tts_file_test tools/tts_file_test.cpp)
+target_link_libraries(tts_file_test voice_core)
+target_compile_options(tts_file_test PRIVATE -Wall -Wextra)
+
+install(TARGETS asr_file_test tts_file_test DESTINATION lib/${PROJECT_NAME})
+
+install(DIRECTORY assets DESTINATION share/${PROJECT_NAME}
+  FILES_MATCHING PATTERN "*.pcm")
 
 ament_package()

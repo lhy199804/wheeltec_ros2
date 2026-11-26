@@ -24,7 +24,7 @@ asr_ready() {
 
 tts_ready() {
   local d="$MODELS/$TTS_DIR"
-  [ -f "$d/model.onnx" ] && [ -f "$d/tokens.txt" ] && [ -f "$d/lexicon.txt" ]
+  [ -f "$d/vits-zh-hf-fanchen-C.onnx" ] && [ -f "$d/tokens.txt" ] && [ -f "$d/lexicon.txt" ]
 }
 
 fetch() {
