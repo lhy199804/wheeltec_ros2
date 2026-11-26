@@ -74,9 +74,13 @@ target_link_libraries(test_voice_state_machine voice_core)
 ament_add_gtest(test_greeting_player test/test_greeting_player.cpp)
 target_link_libraries(test_greeting_player voice_core)
 
+ament_add_gtest(test_asr_engine test/test_asr_engine.cpp)
+target_link_libraries(test_asr_engine voice_core)
+
 # ---- tools ----
 add_executable(asr_file_test tools/asr_file_test.cpp)
 target_link_libraries(asr_file_test voice_core)
+target_compile_options(asr_file_test PRIVATE -Wall -Wextra)
 
 install(TARGETS asr_file_test DESTINATION lib/${PROJECT_NAME})
 

@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -67,8 +68,9 @@ int main(int argc, char ** argv) {
   const auto start = std::chrono::steady_clock::now();
   constexpr int32_t kChunk = 3200;  // 200 ms
   std::string final_text;
-  for (int32_t offset = 0; offset + kChunk <= wave->num_samples; offset += kChunk) {
-    const std::string text = asr.Accept(wave->samples + offset, kChunk);
+  for (int32_t offset = 0; offset < wave->num_samples; offset += kChunk) {
+    const int32_t chunk = std::min(kChunk, wave->num_samples - offset);
+    const std::string text = asr.Accept(wave->samples + offset, chunk);
     if (!text.empty()) {
       std::printf("endpoint: %s\n", text.c_str());
       final_text = text;
@@ -89,7 +91,11 @@ int main(int argc, char ** argv) {
   const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
   const double audio = static_cast<double>(wave->num_samples) / 16000.0;
   std::printf("final: %s\n", final_text.c_str());
-  std::printf("audio %.3fs wall %.3fs rtf %.3f\n", audio, wall, wall / audio);
+  if (audio > 0.0) {
+    std::printf("audio %.3fs wall %.3fs rtf %.3f\n", audio, wall, wall / audio);
+  } else {
+    std::printf("audio %.3fs wall %.3fs rtf n/a\n", audio, wall);
+  }
 
   SherpaOnnxFreeWave(wave);
   return final_text.empty() ? 1 : 0;

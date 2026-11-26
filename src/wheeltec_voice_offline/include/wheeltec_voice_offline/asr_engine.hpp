@@ -13,6 +13,7 @@ struct AsrEndpointRules {
   float rule3_min_utterance_length{20.0f};
 };
 
+// Not thread-safe: callers must serialize Accept/PartialText/Reset.
 class AsrEngine {
  public:
   struct Options {

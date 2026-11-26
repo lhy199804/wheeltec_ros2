@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <string>
 
 namespace wheeltec_voice_offline {
@@ -20,6 +21,21 @@ AsrEngine::AsrEngine(const Options & options)
       tokens_path_(options.tokens.empty() ? options.model_dir + "/tokens.txt" : options.tokens) {
   if (options_.model_dir.empty() && options.encoder.empty()) {
     std::fprintf(stderr, "AsrEngine: model_dir is empty\n");
+    return;
+  }
+
+  bool missing = false;
+  const std::string * paths[] = {&encoder_path_, &decoder_path_, &joiner_path_, &tokens_path_};
+  for (const std::string * path : paths) {
+    if (!std::filesystem::is_regular_file(*path)) {
+      if (!missing) {
+        std::fprintf(stderr, "AsrEngine: missing model files:\n");
+        missing = true;
+      }
+      std::fprintf(stderr, "  %s\n", path->c_str());
+    }
+  }
+  if (missing) {
     return;
   }
 
@@ -64,7 +80,7 @@ AsrEngine::~AsrEngine() {
 }
 
 std::string AsrEngine::Accept(const float * samples, int32_t n) {
-  if (!ok()) {
+  if (!ok() || samples == nullptr || n < 0) {
     return "";
   }
   SherpaOnnxOnlineStreamAcceptWaveform(stream_, 16000, samples, n);
