@@ -248,6 +248,14 @@ void OfflineVoiceNode::CaptureLoop() {
     }
 
     if (!capture_->is_open() && !capture_->Open()) {
+      bool stopping = false;
+      {
+        std::lock_guard<std::mutex> lock(mutex_);
+        stopping = shutdown_;
+      }
+      if (stopping || !rclcpp::ok()) {
+        break;
+      }
       RCLCPP_FATAL(get_logger(), "cannot open capture device %s, shutting down",
                    mic_device_.c_str());
       rclcpp::shutdown();
@@ -294,6 +302,7 @@ void OfflineVoiceNode::CaptureLoop() {
 void OfflineVoiceNode::SpeechLoop() {
   while (rclcpp::ok()) {
     std::string text;
+    VoiceState state_at_dequeue = VoiceState::kIdle;
     {
       std::unique_lock<std::mutex> lock(mutex_);
       cv_.wait(lock, [this] {
@@ -304,6 +313,7 @@ void OfflineVoiceNode::SpeechLoop() {
       if (shutdown_) {
         break;
       }
+      state_at_dequeue = sm_.state();
       text = std::move(speech_queue_.front());
       speech_queue_.pop_front();
     }
@@ -318,9 +328,7 @@ void OfflineVoiceNode::SpeechLoop() {
         bool should_play = false;
         {
           std::lock_guard<std::mutex> lock(mutex_);
-          should_play = !shutdown_ &&
-                        (sm_.state() == VoiceState::kSpeaking ||
-                         sm_.state() == VoiceState::kIdle);
+          should_play = !shutdown_ && sm_.state() == state_at_dequeue;
           if (should_play) {
             playback_->ResetAbort();
           }
