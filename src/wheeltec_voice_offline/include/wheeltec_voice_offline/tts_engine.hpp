@@ -16,7 +16,7 @@ class TtsEngine : public SpeechSynth {
     std::string model;    // empty -> <model_dir>/model.onnx, or the single *.onnx in model_dir
     std::string tokens;   // empty -> <model_dir>/tokens.txt
     std::string lexicon;  // empty -> <model_dir>/lexicon.txt
-    std::string dict_dir; // empty -> <model_dir>/dict
+    std::string dict_dir; // optional; empty -> <model_dir>/dict if it exists
     float noise_scale{0.667f};
     float noise_scale_w{0.8f};
     float speed{1.0f};

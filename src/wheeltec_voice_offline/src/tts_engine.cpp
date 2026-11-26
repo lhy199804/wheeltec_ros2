@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -16,15 +17,22 @@ std::string ResolveModelPath(const std::string & model_dir) {
     return default_path;
   }
   std::vector<std::string> candidates;
-  for (const auto & entry : std::filesystem::directory_iterator(model_dir, ec)) {
-    if (!ec && entry.is_regular_file(ec) && entry.path().extension() == ".onnx") {
-      candidates.push_back(entry.path().string());
+  std::error_code iter_ec;
+  std::filesystem::directory_iterator it(model_dir, iter_ec);
+  const std::filesystem::directory_iterator end;
+  for (; !iter_ec && it != end; it.increment(iter_ec)) {
+    std::error_code file_ec;
+    if (it->is_regular_file(file_ec) && !file_ec && it->path().extension() == ".onnx") {
+      candidates.push_back(it->path().string());
     }
   }
-  if (candidates.size() == 1) {
+  if (!iter_ec && candidates.size() == 1) {
     return candidates.front();
   }
   std::fprintf(stderr, "TtsEngine: cannot resolve model .onnx in %s\n", model_dir.c_str());
+  if (iter_ec) {
+    std::fprintf(stderr, "  traversal error: %s\n", iter_ec.message().c_str());
+  }
   for (const auto & c : candidates) {
     std::fprintf(stderr, "  candidate: %s\n", c.c_str());
   }
@@ -57,8 +65,9 @@ TtsEngine::TtsEngine(const Options & options) {
       options.tokens.empty() ? base_dir + "/tokens.txt" : options.tokens;
   const std::string lexicon =
       options.lexicon.empty() ? base_dir + "/lexicon.txt" : options.lexicon;
-  const std::string dict_dir =
-      options.dict_dir.empty() ? base_dir + "/dict" : options.dict_dir;
+  // dict_dir is an unused legacy field in the sherpa-onnx VITS config; pass it
+  // only when explicitly requested or when the conventional directory exists.
+  std::string dict_dir = options.dict_dir;
 
   bool missing = false;
   auto report_missing = [&missing](const std::string & path, const char * what) {
@@ -78,12 +87,16 @@ TtsEngine::TtsEngine(const Options & options) {
   if (!std::filesystem::is_regular_file(lexicon, ec)) {
     report_missing(lexicon, "lexicon");
   }
-  if (!std::filesystem::is_directory(dict_dir, ec)) {
-    report_missing(dict_dir, "dict_dir");
-  }
   if (missing) {
     std::fprintf(stderr, "TtsEngine: model_dir=%s\n", options.model_dir.c_str());
     return;
+  }
+
+  if (dict_dir.empty()) {
+    const std::string default_dict = base_dir + "/dict";
+    if (std::filesystem::is_directory(default_dict, ec)) {
+      dict_dir = default_dict;
+    }
   }
 
   SherpaOnnxOfflineTtsConfig config;
@@ -91,7 +104,7 @@ TtsEngine::TtsEngine(const Options & options) {
   config.model.vits.model = model.c_str();
   config.model.vits.tokens = tokens.c_str();
   config.model.vits.lexicon = lexicon.c_str();
-  config.model.vits.dict_dir = dict_dir.c_str();
+  config.model.vits.dict_dir = dict_dir.c_str();  // empty string -> unused
   config.model.vits.noise_scale = options.noise_scale;
   config.model.vits.noise_scale_w = options.noise_scale_w;
   config.model.vits.length_scale = options.speed > 0.0f ? 1.0f / options.speed : 1.0f;
@@ -131,16 +144,14 @@ std::vector<float> TtsEngine::Synthesize(const std::string & text) {
 
   const SherpaOnnxGeneratedAudio * audio =
       SherpaOnnxOfflineTtsGenerateWithConfig(tts_, text.c_str(), &config, nullptr, nullptr);
+  std::unique_ptr<const SherpaOnnxGeneratedAudio,
+                  void (*)(const SherpaOnnxGeneratedAudio *)>
+      guard(audio, &SherpaOnnxDestroyOfflineTtsGeneratedAudio);
   if (audio == nullptr || audio->samples == nullptr || audio->n <= 0) {
-    if (audio != nullptr) {
-      SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio);
-    }
     std::fprintf(stderr, "TtsEngine: synthesis failed for: %s\n", text.c_str());
     return {};
   }
-  std::vector<float> out(audio->samples, audio->samples + audio->n);
-  SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio);
-  return out;
+  return std::vector<float>(audio->samples, audio->samples + audio->n);
 }
 
 }  // namespace wheeltec_voice_offline

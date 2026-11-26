@@ -37,9 +37,22 @@ int main(int argc, char ** argv) {
     } else if (std::strcmp(argv[i], "--raw") == 0 && i + 1 < argc) {
       raw = argv[++i];
     } else if (std::strcmp(argv[i], "--speed") == 0 && i + 1 < argc) {
-      speed = std::strtof(argv[++i], nullptr);
+      char * end = nullptr;
+      speed = std::strtof(argv[++i], &end);
+      if (end == argv[i] || *end != '\0' || !(speed > 0.0f)) {
+        std::fprintf(stderr, "invalid --speed: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
     } else if (std::strcmp(argv[i], "--num-threads") == 0 && i + 1 < argc) {
-      num_threads = std::atoi(argv[++i]);
+      char * end = nullptr;
+      const long value = std::strtol(argv[++i], &end, 10);
+      if (end == argv[i] || *end != '\0' || value < 1) {
+        std::fprintf(stderr, "invalid --num-threads: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+      num_threads = static_cast<int>(value);
     } else {
       std::fprintf(stderr, "unknown argument: %s\n", argv[i]);
       Usage();
