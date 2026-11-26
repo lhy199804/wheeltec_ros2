@@ -1130,6 +1130,14 @@ git commit -m "feat: 音频抽象与问候三级回退"
 
 ## Task 4: ALSA 采集与播放
 
+> 执行期修正（代码审查后，以提交 498b5b7、ae6410f 为准）：`AlsaPlayback` 以
+> `SND_PCM_NONBLOCK` 打开，写循环用 `snd_pcm_wait` 轮询并在每轮检查中止与截止时间；
+> `snd_pcm_drain` 与 `-ESTRPIPE` 恢复均改为有界循环。`Abort()` 只置原子标志、不再跨线程
+> 调用 ALSA（ALSA 句柄非线程安全），因此新增 `ResetAbort()`：节点在唤醒时清除中止标志，
+> 而 `Play()` 本身不清除。`Play()` 入口统一计算截止时间，打开、写入、drain 共用同一期限。
+> 采集与播放的 Open 都校验单声道与协商采样率，失败即报错关闭；采集遇到不可恢复错误时
+> `Close()`，由上层重新打开。下方的原始代码块仅作历史参考。
+
 **Files:**
 - Create: `include/wheeltec_voice_offline/alsa_capture.hpp`
 - Create: `include/wheeltec_voice_offline/alsa_playback.hpp`
@@ -2315,6 +2323,7 @@ void OfflineVoiceNode::AwakeCallback(const std_msgs::msg::Int8::SharedPtr msg) {
   if (msg->data != 0) {
     if (sm_.OnWake()) {
       RCLCPP_INFO(get_logger(), "awake -> greeting");
+      playback_->ResetAbort();
       cv_.notify_all();
     }
     return;
