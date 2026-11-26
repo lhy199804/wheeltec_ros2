@@ -19,6 +19,7 @@ add_library(voice_core STATIC
   src/audio_util.cpp
   src/utterance_filter.cpp
   src/voice_state_machine.cpp
+  src/greeting_player.cpp
 )
 target_include_directories(voice_core PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -38,5 +39,8 @@ target_link_libraries(test_utterance_filter voice_core)
 
 ament_add_gtest(test_voice_state_machine test/test_voice_state_machine.cpp)
 target_link_libraries(test_voice_state_machine voice_core)
+
+ament_add_gtest(test_greeting_player test/test_greeting_player.cpp)
+target_link_libraries(test_greeting_player voice_core)
 
 ament_package()
