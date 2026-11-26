@@ -1133,8 +1133,9 @@ git commit -m "feat: 音频抽象与问候三级回退"
 > 执行期修正（代码审查后，以提交 498b5b7、ae6410f 为准）：`AlsaPlayback` 以
 > `SND_PCM_NONBLOCK` 打开，写循环用 `snd_pcm_wait` 轮询并在每轮检查中止与截止时间；
 > `snd_pcm_drain` 与 `-ESTRPIPE` 恢复均改为有界循环。`Abort()` 只置原子标志、不再跨线程
-> 调用 ALSA（ALSA 句柄非线程安全），因此新增 `ResetAbort()`：节点在唤醒时清除中止标志，
-> 而 `Play()` 本身不清除。`Play()` 入口统一计算截止时间，打开、写入、drain 共用同一期限。
+> 调用 ALSA（ALSA 句柄非线程安全），因此新增 `ResetAbort()`，`Play()` 本身不清除；Task 7
+> 最终在 `audio_mutex_` 内、重新校验状态后、每次 `Play()` 前由节点清除，避免与在途播放竞争。
+> `Play()` 入口统一计算截止时间，打开、写入、drain 共用同一期限。
 > 采集与播放的 Open 都校验单声道与协商采样率，失败即报错关闭；采集遇到不可恢复错误时
 > `Close()`，由上层重新打开。下方的原始代码块仅作历史参考。
 
@@ -1799,6 +1800,13 @@ git commit -m "feat: sherpa-onnx 流式 ASR 封装与文件测试工具"
 
 ## Task 6: TtsEngine、tts_file_test 与问候音频
 
+> 执行期修正（以提交 f157c43、0f8edd2 为准）：`vits-zh-hf-fanchen-C` 的实际 onnx 文件名是
+> `vits-zh-hf-fanchen-C.onnx`，所以 `TtsEngine` 在 `model` 为空时先找 `<model_dir>/model.onnx`，
+> 不存在则取目录内唯一 `*.onnx`（0 个或多个报错）；`dict_dir` 在 v2.0.3 是 legacy 未使用
+> 字段，不作为必需项。构造时用 `std::filesystem` 预检并打印缺失路径，目录遍历使用
+> `error_code` 非抛异常写法。`scripts/download_models.sh` 的 `tts_ready()` 同步改为检查
+> `vits-zh-hf-fanchen-C.onnx`。下方原始代码块仅作历史参考。
+
 **Files:**
 - Create: `include/wheeltec_voice_offline/tts_engine.hpp`
 - Create: `src/tts_engine.cpp`
@@ -2089,6 +2097,14 @@ git commit -m "feat: sherpa-onnx 本地 TTS、合成工具与问候音频"
 ---
 
 ## Task 7: ROS 节点、参数、launch
+
+> 执行期修正（以提交 f97832c、e515d79 为准）：TTS 模型文件名由 `TtsEngine` 自行解析，
+> 节点不再 `RequireFile(model.onnx)`；新增 `audio_mutex_` 串行化问候播放与 TTS 合成/播报，
+> 锁序固定为 `audio_mutex_` → `mutex_`。`ResetAbort()` 不再在唤醒回调调用，而是在持有
+> `audio_mutex_` 且重新校验状态后、`Play()` 之前调用，避免清掉在途播放的中止标志。
+> `capture_chunk_ms`、问候与播报超时必须为正（chunk 上限 1000ms）。`AlsaCapture` 新增
+> `Abort()` 并以非阻塞方式读取，节点析构先 `Abort()` 再 `join`，避免设备异常时退出卡死。
+> 下方原始代码块仅作历史参考。
 
 **Files:**
 - Create: `include/wheeltec_voice_offline/offline_voice_node.hpp`
