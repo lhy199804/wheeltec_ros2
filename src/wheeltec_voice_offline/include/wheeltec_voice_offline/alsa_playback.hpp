@@ -10,6 +10,8 @@
 
 namespace wheeltec_voice_offline {
 
+// Play() must not be called concurrently; Abort() is safe from any thread.
+// Close() must not race an in-flight Play(); call it after Play() returns.
 class AlsaPlayback : public AudioSink {
  public:
   explicit AlsaPlayback(std::string device, int sample_rate = 16000, int channels = 1);
@@ -24,6 +26,9 @@ class AlsaPlayback : public AudioSink {
 
   bool Play(const float * samples, int32_t n, int timeout_ms) override;
   void Abort() override;
+
+  // Clears a pending Abort(). Call before starting a new utterance.
+  void ResetAbort();
 
  private:
   bool WriteAll(const int16_t * data, int32_t frames, int timeout_ms);
