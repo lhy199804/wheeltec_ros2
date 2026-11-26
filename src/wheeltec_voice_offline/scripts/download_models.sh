@@ -14,13 +14,26 @@ TTS_TAR="$TTS_DIR.tar.bz2"
 
 mkdir -p "$DL"
 
+asr_ready() {
+  local d="$MODELS/$ASR_DIR"
+  [ -f "$d/encoder-epoch-99-avg-1.int8.onnx" ] &&
+    [ -f "$d/decoder-epoch-99-avg-1.int8.onnx" ] &&
+    [ -f "$d/joiner-epoch-99-avg-1.int8.onnx" ] &&
+    [ -f "$d/tokens.txt" ]
+}
+
+tts_ready() {
+  local d="$MODELS/$TTS_DIR"
+  [ -f "$d/model.onnx" ] && [ -f "$d/tokens.txt" ] && [ -f "$d/lexicon.txt" ]
+}
+
 fetch() {
   local url="$1" out="$2"
   echo "fetching $url"
   curl -L -C - --retry 50 --retry-all-errors --retry-delay 10 -o "$out" "$url"
 }
 
-if [ ! -f "$MODELS/$ASR_DIR/encoder-epoch-99-avg-1.int8.onnx" ]; then
+if ! asr_ready; then
   fetch "$BASE/asr-models/$ASR_TAR" "$DL/$ASR_TAR"
   tar -xjf "$DL/$ASR_TAR" -C "$MODELS" --wildcards \
     "*/encoder-epoch-99-avg-1.int8.onnx" \
@@ -30,7 +43,7 @@ if [ ! -f "$MODELS/$ASR_DIR/encoder-epoch-99-avg-1.int8.onnx" ]; then
     "*/test_wavs/*"
 fi
 
-if [ ! -f "$MODELS/$TTS_DIR/model.onnx" ]; then
+if ! tts_ready; then
   fetch "$BASE/tts-models/$TTS_TAR" "$DL/$TTS_TAR"
   tar -xjf "$DL/$TTS_TAR" -C "$MODELS"
 fi

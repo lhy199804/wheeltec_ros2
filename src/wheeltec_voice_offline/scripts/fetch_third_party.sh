@@ -12,7 +12,7 @@ case "$(uname -m)" in
 esac
 
 DEST="$ROOT/third_party/sherpa-onnx/$ARCH"
-if [ -f "$DEST/include/sherpa-onnx/c-api/c-api.h" ]; then
+if [ -f "$DEST/include/sherpa-onnx/c-api/c-api.h" ] && [ -f "$DEST/lib/libsherpa-onnx-c-api.so" ]; then
   echo "sherpa-onnx already present: $DEST"
   exit 0
 fi
