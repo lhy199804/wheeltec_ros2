@@ -100,6 +100,7 @@ void OfflineVoiceNode::LoadParameters() {
       static_cast<float>(declare_parameter<double>("tts_noise_scale_w", 0.8));
   tts_options_.speed = static_cast<float>(declare_parameter<double>("tts_speed", 1.0));
   tts_options_.num_threads = declare_parameter<int>("tts_num_threads", 2);
+  tts_options_.speaker_id = declare_parameter<int>("tts_speaker_id", 1);
 
   greeting_pcm_ = declare_parameter<std::string>("greeting_pcm", "");
   greeting_text_ = declare_parameter<std::string>("greeting_text", "请问有什么指示。");
@@ -127,6 +128,9 @@ void OfflineVoiceNode::LoadParameters() {
   }
   if (!std::filesystem::is_directory(tts_options_.model_dir)) {
     throw std::runtime_error("tts_model_dir is not a directory: " + tts_options_.model_dir);
+  }
+  if (tts_options_.speaker_id < 0) {
+    throw std::runtime_error("tts_speaker_id must be non-negative");
   }
   // TtsEngine resolves the .onnx filename and reports missing files itself.
 

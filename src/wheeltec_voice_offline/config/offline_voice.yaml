@@ -19,6 +19,7 @@ offline_voice_node:
     tts_noise_scale_w: 0.8
     tts_speed: 1.0
     tts_num_threads: 2
+    tts_speaker_id: 1
 
     greeting_pcm: ""
     greeting_text: "请问有什么指示。"
