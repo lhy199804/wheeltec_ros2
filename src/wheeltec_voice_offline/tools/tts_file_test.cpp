@@ -15,7 +15,7 @@ namespace {
 void Usage() {
   std::fprintf(stderr,
                "usage: tts_file_test --model-dir DIR --text TEXT --output out.wav "
-               "[--raw out.pcm] [--speed 1.0] [--num-threads N]\n");
+               "[--raw out.pcm] [--speed 1.0] [--sid N] [--num-threads N]\n");
 }
 
 }  // namespace
@@ -27,6 +27,7 @@ int main(int argc, char ** argv) {
   std::string raw;
   float speed = 1.0f;
   int num_threads = 2;
+  int sid = 0;
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--model-dir") == 0 && i + 1 < argc) {
       model_dir = argv[++i];
@@ -44,6 +45,15 @@ int main(int argc, char ** argv) {
         Usage();
         return 2;
       }
+    } else if (std::strcmp(argv[i], "--sid") == 0 && i + 1 < argc) {
+      char * end = nullptr;
+      const long value = std::strtol(argv[++i], &end, 10);
+      if (end == argv[i] || *end != '\0' || value < 0 || value > 10000) {
+        std::fprintf(stderr, "invalid --sid: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+      sid = static_cast<int>(value);
     } else if (std::strcmp(argv[i], "--num-threads") == 0 && i + 1 < argc) {
       char * end = nullptr;
       const long value = std::strtol(argv[++i], &end, 10);
@@ -68,6 +78,7 @@ int main(int argc, char ** argv) {
   options.model_dir = model_dir;
   options.speed = speed;
   options.num_threads = num_threads;
+  options.speaker_id = sid;
   wheeltec_voice_offline::TtsEngine tts(options);
   if (!tts.ok()) {
     std::fprintf(stderr, "failed to create TtsEngine\n");

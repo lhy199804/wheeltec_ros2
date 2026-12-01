@@ -42,6 +42,7 @@ std::string ResolveModelPath(const std::string & model_dir) {
 }  // namespace
 
 TtsEngine::TtsEngine(const Options & options) {
+  speaker_id_ = options.speaker_id;
   if (options.model_dir.empty() && options.model.empty()) {
     std::fprintf(stderr, "TtsEngine: model_dir is empty\n");
     return;
@@ -141,6 +142,7 @@ std::vector<float> TtsEngine::Synthesize(const std::string & text) {
   std::memset(&config, 0, sizeof(config));
   config.speed = 1.0f;
   config.silence_scale = 0.2f;
+  config.sid = speaker_id_;
 
   const SherpaOnnxGeneratedAudio * audio =
       SherpaOnnxOfflineTtsGenerateWithConfig(tts_, text.c_str(), &config, nullptr, nullptr);

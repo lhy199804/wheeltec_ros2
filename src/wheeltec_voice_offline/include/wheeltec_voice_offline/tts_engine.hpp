@@ -21,6 +21,7 @@ class TtsEngine : public SpeechSynth {
     float noise_scale_w{0.8f};
     float speed{1.0f};
     int num_threads{2};
+    int speaker_id{0};     // multi-speaker models: 0-based speaker id
   };
 
   explicit TtsEngine(const Options & options);
@@ -37,6 +38,7 @@ class TtsEngine : public SpeechSynth {
  private:
   const SherpaOnnxOfflineTts * tts_{nullptr};
   int sample_rate_{0};
+  int speaker_id_{0};
 };
 
 }  // namespace wheeltec_voice_offline
