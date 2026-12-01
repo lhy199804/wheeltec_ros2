@@ -1,8 +1,11 @@
 #include "wheeltec_voice_offline/offline_voice_node.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <functional>
 #include <stdexcept>
 #include <thread>
@@ -22,6 +25,21 @@ void RequireFile(const std::string & path, const char * what) {
   }
 }
 
+std::string ReadTrimmedFile(const std::string & path) {
+  std::ifstream in(path);
+  if (!in) {
+    return {};
+  }
+  std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+  const auto is_space = [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; };
+  while (!text.empty() && is_space(text.back())) {
+    text.pop_back();
+  }
+  const auto first = std::find_if_not(text.begin(), text.end(), is_space);
+  text.erase(text.begin(), first);
+  return text;
+}
+
 }  // namespace
 
 OfflineVoiceNode::OfflineVoiceNode() : rclcpp::Node("offline_voice_node") {
@@ -33,7 +51,10 @@ OfflineVoiceNode::OfflineVoiceNode() : rclcpp::Node("offline_voice_node") {
   }
   tts_ = std::make_unique<TtsEngine>(tts_options_);
   if (!tts_->ok()) {
-    throw std::runtime_error("failed to initialize TTS engine, check tts_model_dir");
+    throw std::runtime_error("failed to initialize TTS engine (tts_model_dir=" +
+                             tts_options_.model_dir +
+                             ", tts_model_type=" + TtsModelTypeName(tts_model_type_resolved_) +
+                             ", tts_reference_wav=" + tts_options_.reference_wav + ")");
   }
   playback_ = std::make_unique<AlsaPlayback>(speaker_device_);
   capture_ = std::make_unique<AlsaCapture>(mic_device_);
@@ -99,8 +120,23 @@ void OfflineVoiceNode::LoadParameters() {
   tts_options_.noise_scale_w =
       static_cast<float>(declare_parameter<double>("tts_noise_scale_w", 0.8));
   tts_options_.speed = static_cast<float>(declare_parameter<double>("tts_speed", 1.0));
-  tts_options_.num_threads = declare_parameter<int>("tts_num_threads", 2);
+  tts_options_.num_threads = declare_parameter<int>("tts_num_threads", 4);
   tts_options_.speaker_id = declare_parameter<int>("tts_speaker_id", 1);
+  tts_options_.encoder = declare_parameter<std::string>("tts_encoder", "");
+  tts_options_.decoder = declare_parameter<std::string>("tts_decoder", "");
+  tts_options_.vocoder = declare_parameter<std::string>("tts_vocoder", "");
+  tts_options_.reference_wav = declare_parameter<std::string>("tts_reference_wav", "");
+  tts_options_.reference_text = declare_parameter<std::string>("tts_reference_text", "");
+  tts_options_.num_steps = declare_parameter<int>("tts_num_steps", 4);
+  tts_options_.guidance_scale =
+      static_cast<float>(declare_parameter<double>("tts_guidance_scale", 2.0));
+  tts_options_.target_rms =
+      static_cast<float>(declare_parameter<double>("tts_target_rms", 0.2));
+  tts_options_.feat_scale =
+      static_cast<float>(declare_parameter<double>("tts_feat_scale", 0.1));
+  tts_options_.t_shift = static_cast<float>(declare_parameter<double>("tts_t_shift", 0.5));
+  tts_options_.debug = declare_parameter<bool>("tts_debug", false);
+  const std::string tts_model_type = declare_parameter<std::string>("tts_model_type", "auto");
 
   greeting_pcm_ = declare_parameter<std::string>("greeting_pcm", "");
   greeting_text_ = declare_parameter<std::string>("greeting_text", "请问有什么指示。");
@@ -131,6 +167,49 @@ void OfflineVoiceNode::LoadParameters() {
   }
   if (tts_options_.speaker_id < 0) {
     throw std::runtime_error("tts_speaker_id must be non-negative");
+  }
+  if (tts_model_type == "auto") {
+    tts_options_.model_type = TtsModelType::kAuto;
+  } else if (tts_model_type == "vits") {
+    tts_options_.model_type = TtsModelType::kVits;
+  } else if (tts_model_type == "zipvoice") {
+    tts_options_.model_type = TtsModelType::kZipVoice;
+  } else {
+    throw std::runtime_error("tts_model_type must be auto, vits or zipvoice: " +
+                             tts_model_type);
+  }
+  if (tts_options_.num_threads < 1) {
+    throw std::runtime_error("tts_num_threads must be at least 1");
+  }
+  if (tts_options_.num_steps < 1) {
+    throw std::runtime_error("tts_num_steps must be at least 1");
+  }
+  if (!(tts_options_.guidance_scale > 0.0f)) {
+    throw std::runtime_error("tts_guidance_scale must be positive");
+  }
+  if (!(tts_options_.target_rms > 0.0f)) {
+    throw std::runtime_error("tts_target_rms must be positive");
+  }
+  if (!(tts_options_.feat_scale > 0.0f)) {
+    throw std::runtime_error("tts_feat_scale must be positive");
+  }
+  if (!(tts_options_.t_shift > 0.0f)) {
+    throw std::runtime_error("tts_t_shift must be positive");
+  }
+
+  tts_model_type_resolved_ = tts_options_.model_type == TtsModelType::kAuto
+                                 ? DetectTtsModelType(tts_options_.model_dir)
+                                 : tts_options_.model_type;
+  if (tts_model_type_resolved_ == TtsModelType::kZipVoice) {
+    if (tts_options_.reference_wav.empty()) {
+      tts_options_.reference_wav =
+          ament_index_cpp::get_package_share_directory("wheeltec_voice_offline") +
+          "/assets/tts_reference.wav";
+    }
+    if (tts_options_.reference_text.empty()) {
+      tts_options_.reference_text = ReadTrimmedFile(
+          std::filesystem::path(tts_options_.reference_wav).replace_extension(".txt").string());
+    }
   }
   // TtsEngine resolves the .onnx filename and reports missing files itself.
 

@@ -13,9 +13,30 @@
 namespace {
 
 void Usage() {
-  std::fprintf(stderr,
-               "usage: tts_file_test --model-dir DIR --text TEXT --output out.wav "
-               "[--raw out.pcm] [--speed 1.0] [--sid N] [--num-threads N]\n");
+  std::fprintf(
+      stderr,
+      "usage: tts_file_test --model-dir DIR --text TEXT --output out.wav "
+      "[--raw out.pcm] [--speed 1.0] [--sid N] [--num-threads N] "
+      "[--model-type auto|vits|zipvoice] [--encoder FILE] [--decoder FILE] "
+      "[--vocoder FILE] [--reference-wav FILE] [--reference-text TEXT] "
+      "[--num-steps N] [--guidance-scale F] [--target-rms F] [--feat-scale F] "
+      "[--t-shift F] [--debug]\n");
+}
+
+bool ParseFloat(const char * arg, float & out) {
+  char * end = nullptr;
+  out = std::strtof(arg, &end);
+  return end != arg && *end == '\0';
+}
+
+bool ParseInt(const char * arg, int & out) {
+  char * end = nullptr;
+  const long value = std::strtol(arg, &end, 10);
+  if (end == arg || *end != '\0' || value < 0 || value > 100000) {
+    return false;
+  }
+  out = static_cast<int>(value);
+  return true;
 }
 
 }  // namespace
@@ -28,43 +49,95 @@ int main(int argc, char ** argv) {
   float speed = 1.0f;
   int num_threads = 2;
   int sid = 0;
+  wheeltec_voice_offline::TtsEngine::Options options;
+
   for (int i = 1; i < argc; ++i) {
-    if (std::strcmp(argv[i], "--model-dir") == 0 && i + 1 < argc) {
+    const char * arg = argv[i];
+    const bool has_value = i + 1 < argc;
+    if (std::strcmp(arg, "--model-dir") == 0 && has_value) {
       model_dir = argv[++i];
-    } else if (std::strcmp(argv[i], "--text") == 0 && i + 1 < argc) {
+    } else if (std::strcmp(arg, "--text") == 0 && has_value) {
       text = argv[++i];
-    } else if (std::strcmp(argv[i], "--output") == 0 && i + 1 < argc) {
+    } else if (std::strcmp(arg, "--output") == 0 && has_value) {
       output = argv[++i];
-    } else if (std::strcmp(argv[i], "--raw") == 0 && i + 1 < argc) {
+    } else if (std::strcmp(arg, "--raw") == 0 && has_value) {
       raw = argv[++i];
-    } else if (std::strcmp(argv[i], "--speed") == 0 && i + 1 < argc) {
-      char * end = nullptr;
-      speed = std::strtof(argv[++i], &end);
-      if (end == argv[i] || *end != '\0' || !(speed > 0.0f)) {
+    } else if (std::strcmp(arg, "--speed") == 0 && has_value) {
+      if (!ParseFloat(argv[++i], speed) || !(speed > 0.0f)) {
         std::fprintf(stderr, "invalid --speed: %s\n", argv[i]);
         Usage();
         return 2;
       }
-    } else if (std::strcmp(argv[i], "--sid") == 0 && i + 1 < argc) {
-      char * end = nullptr;
-      const long value = std::strtol(argv[++i], &end, 10);
-      if (end == argv[i] || *end != '\0' || value < 0 || value > 10000) {
+    } else if (std::strcmp(arg, "--sid") == 0 && has_value) {
+      if (!ParseInt(argv[++i], sid) || sid > 10000) {
         std::fprintf(stderr, "invalid --sid: %s\n", argv[i]);
         Usage();
         return 2;
       }
-      sid = static_cast<int>(value);
-    } else if (std::strcmp(argv[i], "--num-threads") == 0 && i + 1 < argc) {
-      char * end = nullptr;
-      const long value = std::strtol(argv[++i], &end, 10);
-      if (end == argv[i] || *end != '\0' || value < 1) {
+    } else if (std::strcmp(arg, "--num-threads") == 0 && has_value) {
+      if (!ParseInt(argv[++i], num_threads) || num_threads < 1) {
         std::fprintf(stderr, "invalid --num-threads: %s\n", argv[i]);
         Usage();
         return 2;
       }
-      num_threads = static_cast<int>(value);
+    } else if (std::strcmp(arg, "--model-type") == 0 && has_value) {
+      const std::string value = argv[++i];
+      if (value == "auto") {
+        options.model_type = wheeltec_voice_offline::TtsModelType::kAuto;
+      } else if (value == "vits") {
+        options.model_type = wheeltec_voice_offline::TtsModelType::kVits;
+      } else if (value == "zipvoice") {
+        options.model_type = wheeltec_voice_offline::TtsModelType::kZipVoice;
+      } else {
+        std::fprintf(stderr, "invalid --model-type: %s\n", value.c_str());
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--encoder") == 0 && has_value) {
+      options.encoder = argv[++i];
+    } else if (std::strcmp(arg, "--decoder") == 0 && has_value) {
+      options.decoder = argv[++i];
+    } else if (std::strcmp(arg, "--vocoder") == 0 && has_value) {
+      options.vocoder = argv[++i];
+    } else if (std::strcmp(arg, "--reference-wav") == 0 && has_value) {
+      options.reference_wav = argv[++i];
+    } else if (std::strcmp(arg, "--reference-text") == 0 && has_value) {
+      options.reference_text = argv[++i];
+    } else if (std::strcmp(arg, "--num-steps") == 0 && has_value) {
+      if (!ParseInt(argv[++i], options.num_steps) || options.num_steps < 1) {
+        std::fprintf(stderr, "invalid --num-steps: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--guidance-scale") == 0 && has_value) {
+      if (!ParseFloat(argv[++i], options.guidance_scale) ||
+          !(options.guidance_scale > 0.0f)) {
+        std::fprintf(stderr, "invalid --guidance-scale: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--target-rms") == 0 && has_value) {
+      if (!ParseFloat(argv[++i], options.target_rms) || !(options.target_rms > 0.0f)) {
+        std::fprintf(stderr, "invalid --target-rms: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--feat-scale") == 0 && has_value) {
+      if (!ParseFloat(argv[++i], options.feat_scale) || !(options.feat_scale > 0.0f)) {
+        std::fprintf(stderr, "invalid --feat-scale: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--t-shift") == 0 && has_value) {
+      if (!ParseFloat(argv[++i], options.t_shift) || !(options.t_shift > 0.0f)) {
+        std::fprintf(stderr, "invalid --t-shift: %s\n", argv[i]);
+        Usage();
+        return 2;
+      }
+    } else if (std::strcmp(arg, "--debug") == 0) {
+      options.debug = true;
     } else {
-      std::fprintf(stderr, "unknown argument: %s\n", argv[i]);
+      std::fprintf(stderr, "unknown argument: %s\n", arg);
       Usage();
       return 2;
     }
@@ -74,11 +147,11 @@ int main(int argc, char ** argv) {
     return 2;
   }
 
-  wheeltec_voice_offline::TtsEngine::Options options;
   options.model_dir = model_dir;
   options.speed = speed;
   options.num_threads = num_threads;
   options.speaker_id = sid;
+  const wheeltec_voice_offline::TtsModelType requested_type = options.model_type;
   wheeltec_voice_offline::TtsEngine tts(options);
   if (!tts.ok()) {
     std::fprintf(stderr, "failed to create TtsEngine\n");
@@ -112,7 +185,10 @@ int main(int argc, char ** argv) {
   }
 
   const double duration = static_cast<double>(samples.size()) / tts.SampleRate();
-  std::printf("samples %zu sample_rate %d duration %.3fs wall %.3fs rtf %.3f\n",
-              samples.size(), tts.SampleRate(), duration, wall, wall / duration);
+  std::printf(
+      "model_type %s model_sample_rate %d samples %zu sample_rate %d "
+      "duration %.3fs wall %.3fs rtf %.3f\n",
+      wheeltec_voice_offline::TtsModelTypeName(requested_type), tts.ModelSampleRate(),
+      samples.size(), tts.SampleRate(), duration, wall, wall / duration);
   return 0;
 }

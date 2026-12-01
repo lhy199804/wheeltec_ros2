@@ -18,8 +18,20 @@ offline_voice_node:
     tts_noise_scale: 0.667
     tts_noise_scale_w: 0.8
     tts_speed: 1.0
-    tts_num_threads: 2
+    tts_num_threads: 4
     tts_speaker_id: 1
+    tts_model_type: "auto"
+    tts_encoder: ""
+    tts_decoder: ""
+    tts_vocoder: ""
+    tts_reference_wav: ""
+    tts_reference_text: ""
+    tts_num_steps: 4
+    tts_guidance_scale: 2.0
+    tts_target_rms: 0.2
+    tts_feat_scale: 0.1
+    tts_t_shift: 0.5
+    tts_debug: false
 
     greeting_pcm: ""
     greeting_text: "请问有什么指示。"

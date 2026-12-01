@@ -50,6 +50,9 @@ def generate_launch_description():
                          'wheeltec_offline_ws', 'models'))),
         DeclareLaunchArgument('mic_device', default_value='hw:CARD=XFMDPV0018,DEV=0'),
         DeclareLaunchArgument('speaker_device', default_value='plughw:CARD=Device,DEV=0'),
+        DeclareLaunchArgument('tts_model_name',
+                              default_value='sherpa-onnx-zipvoice-distill-int8-zh-en-emilia'),
+        DeclareLaunchArgument('tts_model_type', default_value='auto'),
         mic_driver,
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
@@ -59,6 +62,8 @@ def generate_launch_description():
                 'models_dir': LaunchConfiguration('models_dir'),
                 'mic_device': LaunchConfiguration('mic_device'),
                 'speaker_device': LaunchConfiguration('speaker_device'),
+                'tts_model_name': LaunchConfiguration('tts_model_name'),
+                'tts_model_type': LaunchConfiguration('tts_model_type'),
             }.items(),
         ),
         _include('ollama_ros_chat', 'ollama_ros_chat.launch.py'),

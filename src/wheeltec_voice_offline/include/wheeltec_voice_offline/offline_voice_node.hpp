@@ -40,6 +40,7 @@ class OfflineVoiceNode : public rclcpp::Node {
   std::string speaker_device_;
   AsrEngine::Options asr_options_;
   TtsEngine::Options tts_options_;
+  TtsModelType tts_model_type_resolved_{TtsModelType::kVits};
   std::string greeting_pcm_;
   std::string greeting_text_;
   int greeting_timeout_ms_{3000};

@@ -95,7 +95,7 @@ target_compile_options(tts_file_test PRIVATE -Wall -Wextra)
 install(TARGETS asr_file_test tts_file_test DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY assets DESTINATION share/${PROJECT_NAME}
-  FILES_MATCHING PATTERN "*.pcm")
+  FILES_MATCHING PATTERN "*.pcm" PATTERN "*.wav" PATTERN "*.txt")
 
 # ---- ROS node ----
 add_executable(offline_voice_node
