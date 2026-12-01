@@ -14,8 +14,9 @@ mkdir -p "$(dirname "$RAW")"
 WAV="$(mktemp --suffix=.wav)"
 trap 'rm -f "$WAV"' EXIT
 ros2 run wheeltec_voice_offline tts_file_test \
-  --model-dir "$WS/models/vits-zh-hf-fanchen-C" \
+  --model-dir "$WS/models/sherpa-onnx-vits-zh-ll" \
   --text "请问有什么指示。" \
+  --sid 1 \
   --output "$WAV" \
   --raw "$RAW"
 
