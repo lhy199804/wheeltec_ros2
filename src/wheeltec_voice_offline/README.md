@@ -13,7 +13,7 @@ Wheeltec 轮式机器人的离线语音前端：本地流式 ASR（sherpa-onnx�
 - sherpa-onnx v2.0.3 预编译 shared 库（放在 `third_party/`，不入库）
 - 模型（放在 `models/`，不入库）：
   - `sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16`（int8 三件套）
-  - `sherpa-onnx-vits-zh-ll`（5 个音色，默认 1 号男声）
+  - `sherpa-onnx-vits-zh-ll`（约 119MB，5 个音色，默认 1 号男声）
 
 ```bash
 sudo apt install libasound2-dev alsa-utils
