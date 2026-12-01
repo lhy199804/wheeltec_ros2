@@ -31,7 +31,7 @@ def generate_launch_description():
                     'mic_device': LaunchConfiguration('mic_device'),
                     'speaker_device': LaunchConfiguration('speaker_device'),
                     'asr_model_dir': [LaunchConfiguration('models_dir'),
-                                      '/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16'],
+                                      '/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23'],
                     'tts_model_dir': [LaunchConfiguration('models_dir'), '/sherpa-onnx-vits-zh-ll'],
                 },
             ],

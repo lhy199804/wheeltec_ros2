@@ -12,7 +12,7 @@ Wheeltec 轮式机器人的离线语音前端：本地流式 ASR（sherpa-onnx�
 - `libasound2-dev`、`alsa-utils`
 - sherpa-onnx v2.0.3 预编译 shared 库（放在 `third_party/`，不入库）
 - 模型（放在 `models/`，不入库）：
-  - `sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16`（int8 三件套）
+  - `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23`（int8 三件套，纯中文）
   - `sherpa-onnx-vits-zh-ll`（约 119MB，5 个音色，默认 1 号男声）
 
 ```bash
@@ -102,9 +102,9 @@ source install/setup.bash
 
 sherpa-onnx v2.0.3，x86_64，CPU，2 线程。
 
-- ASR：`asr_file_test` 对 `test_wavs/0.wav`（10.053s）→ `final: TODAYS`，wall 0.248s，**RTF≈0.025**。
+- ASR：`asr_file_test` 对 `test_wavs/0.wav`（5.612s）→ 端点分段输出，末段 `final: 那么我想说的是呢大家如果对我的研究感兴趣呢`，wall 0.110s，**RTF≈0.020**。
 - TTS：`tts_file_test --sid 1`（文本“测试播报”）→ 0.827s 音频，wall 0.376s，**RTF≈0.45**（x86，2 线程，含模型加载；Orin 待实测）。
-- 节点端到端（Pulse `module-null-sink` 数字回环，`mic_device:=pulse`、`PULSE_SOURCE=wto_e2e.monitor`，`test_wavs/0.wav`+1.2s 静音）：
+- 节点端到端（历史记录，基于旧 bilingual 模型；Pulse `module-null-sink` 数字回环，`mic_device:=pulse`、`PULSE_SOURCE=wto_e2e.monitor`，旧 `test_wavs/0.wav`+1.2s 静音）：
   - `/awake_flag=1` → `awake -> greeting`，约 2.2s 后 `greeting played`；
   - 播放 WAV 后 `/voice_words` 收到 **`昨天是 MONDAY`**（首个整句，非空）；
   - `/feedback_words="测试播报"` → `speaking: 测试播报`；
@@ -127,7 +127,7 @@ sherpa-onnx v2.0.3，x86_64，CPU，2 线程。
 4. 用两个 file 工具测 RTF：
 
    ```bash
-   ros2 run wheeltec_voice_offline asr_file_test --model-dir "$PWD/models/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16" --wav "$PWD/models/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16/test_wavs/0.wav"
+   ros2 run wheeltec_voice_offline asr_file_test --model-dir "$PWD/models/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23" --wav "$PWD/models/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/0.wav"
    ros2 run wheeltec_voice_offline tts_file_test --model-dir "$PWD/models/sherpa-onnx-vits-zh-ll" --text "测试播报" --output /tmp/tts_e2e.wav --sid 1
    ```
 

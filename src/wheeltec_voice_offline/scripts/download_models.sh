@@ -7,7 +7,7 @@ MODELS="$ROOT/models"
 DL="$MODELS/downloads"
 BASE="https://gh-proxy.com/https://github.com/k2-fsa/sherpa-onnx/releases/download"
 
-ASR_DIR="sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16"
+ASR_DIR="sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23"
 ASR_TAR="$ASR_DIR.tar.bz2"
 TTS_DIR="sherpa-onnx-vits-zh-ll"
 TTS_TAR="$TTS_DIR.tar.bz2"
