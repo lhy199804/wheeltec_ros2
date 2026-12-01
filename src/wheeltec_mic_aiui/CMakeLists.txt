@@ -47,10 +47,17 @@ endif()
 file(GLOB_RECURSE SOURCE_FILE
         "src/*.cpp")
 
-link_directories(${CMAKE_CURRENT_LIST_DIR}/libs/arm64)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+  set(AIUI_LIB_DIR ${CMAKE_CURRENT_LIST_DIR}/libs/arm64)
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+  set(AIUI_LIB_DIR ${CMAKE_CURRENT_LIST_DIR}/libs/x64)
+else()
+  set(AIUI_LIB_DIR ${CMAKE_CURRENT_LIST_DIR}/libs/x86)
+endif()
+link_directories(${AIUI_LIB_DIR})
 
 add_executable(${PROJECT_NAME}  ${SOURCE_FILE})
-ament_target_dependencies(${PROJECT_NAME} rclcpp std_msgs)
+ament_target_dependencies(${PROJECT_NAME} rclcpp std_msgs wheeltec_mic_msg)
 target_link_libraries(${PROJECT_NAME} aiui asound pthread stdc++)
 
 add_executable(command_recognition  node/command_recognition.cpp)
@@ -61,14 +68,19 @@ ament_target_dependencies(wheeltec_mic rclcpp std_msgs serial wheeltec_mic_msg)
 target_link_libraries(wheeltec_mic -ljsoncpp)
 
 add_executable(chat_service  node/chat_service.cpp)
-ament_target_dependencies(chat_service rclcpp std_msgs ollama_ros_msgs)
+ament_target_dependencies(chat_service rclcpp std_msgs ollama_ros_msgs wheeltec_mic_msg)
 
 install(TARGETS
   ${PROJECT_NAME}
   command_recognition
   wheeltec_mic
   chat_service
-  RUNTIME DESTINATION lib/${PROJECT_NAME}    
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
+)
+
+install(PROGRAMS
+  node/latency_viewer.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 ament_package()

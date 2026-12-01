@@ -13,6 +13,7 @@
 #include "wheeltec_mic_msg/srv/set_awake_word.hpp"
 #include "wheeltec_mic_msg/srv/get_device_type.hpp"
 #include "wheeltec_mic_msg/srv/switch_mic.hpp"
+#include "wheeltec_mic_msg/msg/latency_event.hpp"
 
 #define FRAME_HEADER        0XA5        
 #define USER_ID             0X01        
@@ -77,6 +78,7 @@ private:
     rclcpp::Publisher<std_msgs::msg::UInt32>::SharedPtr angle_pub;
     rclcpp::Publisher<std_msgs::msg::String>::SharedPtr voice_words_pub;
     rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr awake_flag_pub,voice_flag_pub;
+    rclcpp::Publisher<wheeltec_mic_msg::msg::LatencyEvent>::SharedPtr latency_pub;
     rclcpp::Service<wheeltec_mic_msg::srv::GetDeviceType>::SharedPtr get_device_srv_;
     rclcpp::Service<wheeltec_mic_msg::srv::SetAwakeWord>::SharedPtr set_awake_word_srv_;
     rclcpp::Service<wheeltec_mic_msg::srv::SwitchMic>::SharedPtr switch_mic_srv_;

@@ -14,7 +14,7 @@ setup(
         (os.path.join('share', package_name,'config'),glob("config/*.yaml")),
         (os.path.join('share', package_name,'launch'),glob("launch/*launch.[pxy][yma]*"))
     ],
-    install_requires=['setuptools'],
+    install_requires=['setuptools', 'openai'],
     zip_safe=True,
     maintainer='wheeltec',
     maintainer_email='wheeltec@todo.todo',

@@ -36,6 +36,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include <std_msgs/msg/string.hpp>
 #include <std_msgs/msg/int8.hpp>
+#include "wheeltec_mic_msg/msg/latency_event.hpp"
 #include <signal.h>
 
 #define AIUI_V2
@@ -130,6 +131,7 @@ public:
     void onTtsFinished();
     void addToTtsQueue(const std::string& text);
     rclcpp::Publisher<std_msgs::msg::String>::SharedPtr voice_words_pub;
+    rclcpp::Publisher<wheeltec_mic_msg::msg::LatencyEvent>::SharedPtr latency_pub;
 
 private:
     int awake_flag = 0;                         

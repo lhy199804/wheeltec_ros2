@@ -1,6 +1,7 @@
 tts_node:
     ros__parameters:
-        appid: 0d5c85b1
+        appid: ""
+
           # /*
           # * rdn:           合成音频数字发音方式
           # * volume:        合成音频的音量

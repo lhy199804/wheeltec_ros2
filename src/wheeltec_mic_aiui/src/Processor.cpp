@@ -1,4 +1,5 @@
 #include "Processor.h"
+#include <chrono>
 
 std::string gSyncSid;
 std::string gVoiceCloneResId;
@@ -10,14 +11,25 @@ bool initialized = false;
 bool play_status;
 int player_mode = 1; //0:aiui内置播放器，1:外置播放器（默认）
 
+// 发布延迟监控事件
+void publishLatencyEvent(const std::string& event, const std::string& detail = "") {
+    if (!node || !node->latency_pub) return;
+    wheeltec_mic_msg::msg::LatencyEvent msg;
+    msg.event = event;
+    msg.timestamp_ns = node->get_clock()->now().nanoseconds();
+    msg.detail = detail;
+    node->latency_pub->publish(msg);
+}
+
 //添加唤醒词列表(识别过滤)
 const std::vector<std::string> wake_words = {
-    "小微小微", 
-    "小薇小薇", 
-    "小V小V", 
+    "小微小微",
+    "小薇小薇",
+    "小V小V",
     "小v小v",
     "你好小微",
-    "你好小薇"
+    "你好小薇",
+    "小星小星"
 };
 
 /*********************播放回调函数************************/
@@ -80,6 +92,25 @@ void alsaStart()
         {
             audioListeningThread = std::make_unique<AudioListenThread>(g_pAgent);
             if (audioListeningThread) {
+                // 配置音频预处理
+                if (node) {
+                    bool pre_enable = node->get_parameter("audio_preprocessor.enable").as_bool();
+                    if (pre_enable) {
+                        double target_rms = node->get_parameter("audio_preprocessor.target_rms").as_double();
+                        double max_gain = node->get_parameter("audio_preprocessor.max_gain").as_double();
+                        double noise_gate_rms = node->get_parameter("audio_preprocessor.noise_gate_rms").as_double();
+                        double attack = node->get_parameter("audio_preprocessor.attack").as_double();
+                        double release = node->get_parameter("audio_preprocessor.release").as_double();
+                        audioListeningThread->enablePreprocessor(
+                            static_cast<float>(target_rms),
+                            static_cast<float>(max_gain),
+                            static_cast<float>(noise_gate_rms),
+                            static_cast<float>(attack),
+                            static_cast<float>(release));
+                        std::cout << "音频预处理已启用" << std::endl;
+                    }
+                }
+
                 bool result = audioListeningThread->run();
                 if (!result) {
                     audioListeningThread.reset();
@@ -311,11 +342,13 @@ void DemoListener::handleEvent(const IAIUIEvent& event)
                 // 检测到前端点，即开始说话
                 case AIUIConstant::VAD_BOS: {
                     std::cout << "EVENT_VAD: BOS" << std::endl;
+                    publishLatencyEvent("vad_bos");
                 } break;
 
                 // 检测到后端点，即说话结束
                 case AIUIConstant::VAD_EOS: {
                     std::cout << "EVENT_VAD: EOS" << std::endl;
+                    publishLatencyEvent("vad_eos");
                     alsaStop();
                 } break;
 
@@ -403,6 +436,7 @@ void DemoListener::handleEvent(const IAIUIEvent& event)
                                 std::cout << "pcm start ret:" << ret << std::endl;
                             }
                             play_status = true;
+                            publishLatencyEvent("tts_start");
                         }
                         if (!player_mode) aiui_pcm_player_write(0, buffer, dataLen, dts, progress);
 
@@ -466,6 +500,7 @@ void DemoListener::handleEvent(const IAIUIEvent& event)
                     if (isLast) {
                         //std::cout << "params: " << params.asString() << std::endl;
                         std::cout << "识别结果(online): " << mIatTextBuffer << std::endl;
+                        publishLatencyEvent("asr_result", mIatTextBuffer);
                         // 检查是否包含唤醒词
                         if (containsWakeWord(mIatTextBuffer)) {
                             mIatTextBuffer.clear();
@@ -1248,8 +1283,18 @@ AIUI_Node::AIUI_Node(const std::string &node_name,
     const rclcpp::NodeOptions &options) : rclcpp::Node(node_name, options){
     RCLCPP_INFO(this->get_logger(),"%s node init!\n",node_name.c_str());
 
+    /***音频预处理参数***/
+    this->declare_parameter("audio_preprocessor.enable", true);
+    this->declare_parameter("audio_preprocessor.target_rms", 0.1);
+    this->declare_parameter("audio_preprocessor.max_gain", 20.0);
+    this->declare_parameter("audio_preprocessor.noise_gate_rms", 0.005);
+    this->declare_parameter("audio_preprocessor.attack", 0.3);
+    this->declare_parameter("audio_preprocessor.release", 0.1);
+
     /***识别文本话题发布者创建***/
     voice_words_pub = this->create_publisher<std_msgs::msg::String>("voice_words",10);
+    /***延迟监控事件发布者创建***/
+    latency_pub = this->create_publisher<wheeltec_mic_msg::msg::LatencyEvent>("voice_latency",10);
     /***TTS输出文本话题订阅者创建***/
     tts_words_sub = this->create_subscription<std_msgs::msg::String>(
          "feedback_words",10,std::bind(&AIUI_Node::tts_Callback,this,std::placeholders::_1));

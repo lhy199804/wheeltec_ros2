@@ -8,7 +8,12 @@
   <license>TODO: License declaration</license>
 
   <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
   <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>serial</depend>
+  <depend>ollama_ros_msgs</depend>
+  <depend>wheeltec_mic_msg</depend>
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <test_depend>ament_lint_auto</test_depend>

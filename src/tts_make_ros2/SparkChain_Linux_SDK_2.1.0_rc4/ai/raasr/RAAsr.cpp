@@ -34,10 +34,10 @@ queue<int> message_queue;
 #define EXIT 3
 
 /*************************************SDK初始化参数**********************************************************/
-char * APPID     = "YOUR_APP_ID";                        //用户的APPID
-char * APIKEY    = "YOUR_API_KEY";                       //用户的APIKey
-char * APISECRET = "YOUR_API_SECRET";                    //用户的APISecret
-char * RAASRAPIKEY = "YOUR_API_KEY";        //您的RAASRAPIKEY，请从控制台https://console.xfyun.cn/services/lfasr 中查看SecretKey的值，填入此处。
+char * APPID     = "appid";                        //用户的APPID
+char * APIKEY    = "apikey";                       //用户的APIKey
+char * APISECRET = "apisecret";                    //用户的APISecret
+char * RAASRAPIKEY = "secretkey";        //您的RAASRAPIKEY，请从控制台https://console.xfyun.cn/services/lfasr 中查看SecretKey的值，填入此处。
 char * WORKDIR   = "./";                                    //SDK工作目录，要求有读写权限
 char* LOGPATH   = "raasr.log";                          //日志路径
 int logLevel     = 0;                                      //日志等级。0：VERBOSE(日志最全)，1：DEBUG，2：INFO，3：WARN，4：ERROR，5：FATAL，100：OFF(关闭日志)

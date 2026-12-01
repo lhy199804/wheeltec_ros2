@@ -29,12 +29,12 @@ static FILE * file = nullptr;
 char* audioPath = "../../test_file/cn_test.pcm";
 
 /*************************************SDK初始化参数**********************************************************/
-char * APPID     = "YOUR_APP_ID";                        //用户的APPID
-char * APIKEY    = "YOUR_API_KEY";                       //用户的APIKey
-char * APISECRET = "YOUR_API_SECRET";                    //用户的APISecret
+char * APPID     = "appid";                        //用户的APPID
+char * APIKEY    = "apikey";                       //用户的APIKey
+char * APISECRET = "apisecret";                    //用户的APISecret
 char * WORKDIR   = "./";                                    //SDK工作目录，要求有读写权限
 int logLevel     = 0;                                     //日志等级。0：VERBOSE(日志最全)，1：DEBUG，2：INFO，3：WARN，4：ERROR，5：FATAL，100：OFF(关闭日志)
-string RTASRAPIKEY = "YOUR_API_KEY";//您的RTASRAPIKEY，请从控制台 https://console.xfyun.cn/services/rta 中查看APIKey的值填入此处。
+string RTASRAPIKEY = "a9e910c837d98e603ac056bc23bc0bd9";//您的RTASRAPIKEY，请从控制台 https://console.xfyun.cn/services/rta 中查看APIKey的值填入此处。
 /*************************************SDK初始化参数**********************************************************/
 
 

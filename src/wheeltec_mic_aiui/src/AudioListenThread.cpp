@@ -1,5 +1,6 @@
 #include "AudioListenThread.h"
 #include <unistd.h>
+#include <cstring>
 
 #define AIUI_SLEEP(x) usleep(x * 1000);
 
@@ -28,6 +29,15 @@ void AudioListenThread::stopRun()
 	}
 }
 
+void AudioListenThread::enablePreprocessor(float target_rms, float max_gain,
+                                           float noise_gate_rms, float attack,
+                                           float release)
+{
+    mAudioPreprocessor = std::make_unique<AudioPreprocessor>();
+    mAudioPreprocessor->configure(target_rms, max_gain, noise_gate_rms,
+                                  attack, release);
+}
+
 bool AudioListenThread::run()
 {
 	if (thread_created == false) {
@@ -44,9 +54,19 @@ bool AudioListenThread::threadLoop()
         return false;
     }
 
-	audioBuffer = mAudioProvider->startRecord();
+	const char* rawBuffer = mAudioProvider->startRecord();
+	if (rawBuffer == nullptr) {
+		return mRun;
+	}
 
-	AIUIBuffer frameData = aiui_create_buffer_from_data(audioBuffer, bufferSize);
+	// 拷贝到自有缓冲区，避免覆盖 AudioProvider 内部缓冲区，并支持预处理。
+	std::memcpy(audioBuffer.get(), rawBuffer, bufferSize);
+
+	if (mAudioPreprocessor) {
+		mAudioPreprocessor->process(audioBuffer.get(), bufferSize);
+	}
+
+	AIUIBuffer frameData = aiui_create_buffer_from_data(audioBuffer.get(), bufferSize);
 
 	IAIUIMessage * writeMsg = IAIUIMessage::create(AIUIConstant::CMD_WRITE,
 			0,0, "data_type=audio,sample_rate=16000", frameData);

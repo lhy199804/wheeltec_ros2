@@ -4,6 +4,7 @@
 /* 功能：串口解析										            */
 /****************************************************************/
 #include "wheeltec_mic.h"
+#include <chrono>
 
 /**************************************
 Function: Get the serial port return field
@@ -76,6 +77,13 @@ int Wheeltec_Mic::process_data(const unsigned char *buf, int len)
 	    			std_msgs::msg::Int8 awake_msg;
 	    			awake_msg.data = 1;
 	    			awake_flag_pub->publish(awake_msg);
+	    			// 延迟监控：唤醒事件
+	    			{
+	    			    wheeltec_mic_msg::msg::LatencyEvent latency_msg;
+	    			    latency_msg.event = "wake";
+	    			    latency_msg.timestamp_ns = this->get_clock()->now().nanoseconds();
+	    			    latency_pub->publish(latency_msg);
+	    			}
 		    		Json::Value content = Aiui_Msg["content"];
 						if (content["eventType"].asString() == "4")
 							{
@@ -281,6 +289,8 @@ Wheeltec_Mic::Wheeltec_Mic(const std::string &node_name)
 	voice_flag_pub = this->create_publisher<std_msgs::msg::Int8>("voice_flag",10);
 	/***唤醒角度话题发布者创建***/
 	angle_pub = this->create_publisher<std_msgs::msg::UInt32>("awake_angle",10);
+	/***延迟监控事件发布者创建***/
+	latency_pub = this->create_publisher<wheeltec_mic_msg::msg::LatencyEvent>("voice_latency",10);
 
 	initialize_serial();
 

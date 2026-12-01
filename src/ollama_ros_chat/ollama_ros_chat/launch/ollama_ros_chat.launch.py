@@ -21,6 +21,15 @@ def generate_launch_description():
             executable='chat_service',
             name='chat_service',
             output='screen',
-            parameters=[config]             # 加载 yaml
+            parameters=[config],             # 加载 yaml
+            env={
+                # openai/httpx 不支持 socks 代理，清空避免启动报错
+                'HTTP_PROXY': '',
+                'HTTPS_PROXY': '',
+                'ALL_PROXY': '',
+                'http_proxy': '',
+                'https_proxy': '',
+                'all_proxy': '',
+            }
         )
     ])

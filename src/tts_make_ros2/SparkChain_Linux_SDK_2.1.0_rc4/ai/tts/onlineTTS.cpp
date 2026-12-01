@@ -40,9 +40,9 @@ const int CHANNELS = 1;         // 声道数 1（单声道）
 const int BITS_PER_SAMPLE = 16; // 位深度 16bit
 
 /*************************************SDK初始化参数**********************************************************/
-char * APPID     = "YOUR_APP_ID";                        //用户的APPID
-char * APIKEY    = "YOUR_API_KEY";                       //用户的APIKey
-char * APISECRET = "YOUR_API_SECRET";                    //用户的APISecret
+char * APPID     = "YOUR_APPID";                        //用户的APPID
+char * APIKEY    = "YOUR_API_KEY";                      //用户的APIKey
+char * APISECRET = "YOUR_API_SECRET";                   //用户的APISecret
 char *WORKDIR   = "./";                                 // SDK工作目录，要求有读写权限
 char* LOGPATH   = "onlineTTS.log";
 int logLevel    = 1;                                   // 日志等级。0：VERBOSE(日志最全)，1：DEBUG，2：INFO，3：WARN，4：ERROR，5：FATAL，100：OFF(关闭日志)

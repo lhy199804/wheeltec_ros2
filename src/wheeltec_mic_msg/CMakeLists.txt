@@ -18,6 +18,7 @@ find_package(rosidl_default_generators REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/PcmMsg.msg"
   "msg/MotionControl.msg"
+  "msg/LatencyEvent.msg"
   "srv/GetDeviceType.srv"
   "srv/GetOfflineResult.srv"
   "srv/SetAwakeWord.srv"

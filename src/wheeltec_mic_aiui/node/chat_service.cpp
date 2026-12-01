@@ -5,6 +5,12 @@
 **************************************************************************/
 void Chat_Node::voice_words_Callback(const std_msgs::msg::String::SharedPtr msg){
     std::string chat_text = msg->data;    //取传入数据
+    // 延迟监控：LLM 请求
+    wheeltec_mic_msg::msg::LatencyEvent latency_msg;
+    latency_msg.event = "llm_request";
+    latency_msg.timestamp_ns = this->get_clock()->now().nanoseconds();
+    latency_msg.detail = chat_text;
+    latency_pub->publish(latency_msg);
     sendMessage(chat_text);
 }
 
@@ -38,6 +44,13 @@ void Chat_Node::response_callback(rclcpp::Client<ollama_ros_msgs::srv::Chat>::Sh
             result_text.data = rmText;
             chat_words_pub->publish(result_text);
             waiting_for_response_ = false;
+
+            // 延迟监控：LLM 响应
+            wheeltec_mic_msg::msg::LatencyEvent latency_msg;
+            latency_msg.event = "llm_response";
+            latency_msg.timestamp_ns = this->get_clock()->now().nanoseconds();
+            latency_msg.detail = rmText;
+            latency_pub->publish(latency_msg);
         }
     } catch (const std::exception& e) {
         RCLCPP_ERROR(this->get_logger(), "Error processing response: %s", e.what());
@@ -62,7 +75,7 @@ std::string Chat_Node::removeTags(const std::string& input) {
         size_t length_to_remove = end_pos - start_pos + strlen("</think>");
         result.erase(start_pos, length_to_remove);
         // 更新搜索起点
-        start_pos = start_pos; 
+        start_pos = start_pos;
     }
     return result;
 }
@@ -75,6 +88,8 @@ Chat_Node::Chat_Node(const std::string &node_name,
     client_ = this->create_client<ollama_ros_msgs::srv::Chat>("chat_service");
     /***对话文本话题发布者创建***/
     chat_words_pub = this->create_publisher<std_msgs::msg::String>("feedback_words",10);
+    /***延迟监控事件发布者创建***/
+    latency_pub = this->create_publisher<wheeltec_mic_msg::msg::LatencyEvent>("voice_latency",10);
     /***识别结果话题订阅者创建***/
     voice_words_sub = this->create_subscription<std_msgs::msg::String>(
         "voice_words",10,std::bind(&Chat_Node::voice_words_Callback,this,std::placeholders::_1));
@@ -87,7 +102,7 @@ Chat_Node::Chat_Node(const std::string &node_name,
         }
         RCLCPP_INFO(this->get_logger(), "Service not available, waiting again...");
     }
-    
+
     RCLCPP_INFO(this->get_logger(), "Chat Client Node initialized");
 }
 

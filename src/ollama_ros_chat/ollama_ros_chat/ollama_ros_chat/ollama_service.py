@@ -3,6 +3,7 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 from ollama_ros_msgs.srv import Chat   # 替换成你的 pkg/msg
+from wheeltec_mic_msg.msg import LatencyEvent
 import json
 import time
 from typing import List, Dict, Optional
@@ -17,6 +18,9 @@ class OllamaChatNode(Node):
         self.chat_service = self.create_service(
             Chat, 'chat_service', self.handle_chat_request)
 
+        # 延迟监控事件发布者
+        self.latency_pub = self.create_publisher(LatencyEvent, 'voice_latency', 10)
+
         # ------------------------------------------
         # ---- 参数声明（带默认值） ----
         self.declare_parameter('base_url',   'http://localhost:11434/v1')
@@ -25,6 +29,7 @@ class OllamaChatNode(Node):
         self.declare_parameter('stream',     False)
         self.declare_parameter('temperature',0.5)
         self.declare_parameter('history_length', 10)
+        self.declare_parameter('system_prompt', 'You are a helpful assistant')
 
         # ---- 读取参数 ----
         self.base_url   = self.get_parameter('base_url').value
@@ -33,7 +38,8 @@ class OllamaChatNode(Node):
         self.temperature= self.get_parameter('temperature').value
         self.history_length = self.get_parameter('history_length').value
         self.use_model  = self.get_parameter('use_model').value
-        
+        self.system_prompt = self.get_parameter('system_prompt').value
+
         # ---- 用参数创建 openai 客户端 ----
         self.client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key)
 
@@ -51,7 +57,7 @@ class OllamaChatNode(Node):
             self.select_model()        # 自动选第一个
         # ---- 初始化对话历史 ----
         self.conversation_history = [
-            {"role": "system", "content": "You are a helpful assistant"}]
+            {"role": "system", "content": self.system_prompt}]
         self.get_logger().info('Ollama(OpenAI-compat) Chat Server initialized')
 
     # ------------ 拉取模型列表 ------------
@@ -82,8 +88,10 @@ class OllamaChatNode(Node):
             self.conversation_history.append({"role": "user", "content": user_message})
             self.get_logger().info(f"Received: {user_message}")
 
+            self._publish_latency_event("llm_request", user_message)
             ts = time.time()
             reply = self.get_response(self.conversation_history)
+            self._publish_latency_event("llm_response", reply or "")
             self.get_logger().info(f"Response ({time.time()-ts:.2f}s): {reply}")
 
             if reply:
@@ -103,6 +111,13 @@ class OllamaChatNode(Node):
             response.model   = self.use_model or ""
             response.is_done = False
         return response
+
+    def _publish_latency_event(self, event: str, detail: str = ""):
+        msg = LatencyEvent()
+        msg.event = event
+        msg.timestamp_ns = self.get_clock().now().nanoseconds
+        msg.detail = detail
+        self.latency_pub.publish(msg)
 
     # ------------ 真正调用大模型 ------------
     def get_response(self, messages: List[Dict[str, str]]) -> Optional[str]:

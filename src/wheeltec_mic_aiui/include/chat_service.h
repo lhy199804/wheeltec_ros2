@@ -6,6 +6,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/string.hpp>
 #include "ollama_ros_msgs/srv/chat.hpp"
+#include "wheeltec_mic_msg/msg/latency_event.hpp"
 
 class  Chat_Node : public rclcpp::Node{
 public:
@@ -20,6 +21,7 @@ private:
     std::string tts_text;
     bool waiting_for_response_ = false;
     rclcpp::Publisher<std_msgs::msg::String>::SharedPtr chat_words_pub;
+    rclcpp::Publisher<wheeltec_mic_msg::msg::LatencyEvent>::SharedPtr latency_pub;
     rclcpp::Subscription<std_msgs::msg::String>::SharedPtr voice_words_sub;
 
     rclcpp::Client<ollama_ros_msgs::srv::Chat>::SharedPtr client_;
