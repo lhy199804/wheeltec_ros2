@@ -3,3 +3,6 @@ install/
 log/
 models/
 third_party/
+*.wav
+*.pcm
+src/wheeltec_voice_offline/assets/tts_reference.txt
