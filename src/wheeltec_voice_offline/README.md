@@ -82,7 +82,7 @@ source install/setup.bash
 | `mic_device` / `speaker_device` | 见上 | ALSA 设备串；`pulse`/`default` 也可 |
 | `asr_model_dir` | 空（launch 覆盖） | ASR 模型目录，含 int8 onnx 与 tokens.txt |
 | `tts_model_dir` | 空（launch 覆盖） | TTS 模型目录 |
-| `tts_speaker_id` | 1 | 多说话人模型的音色编号（vits-zh-ll 为 0–4）；修改后需重跑 `scripts/generate_greeting.sh`（同步 `--sid`）并重新 build/install，否则唤醒问候语仍是旧音色 |
+| `tts_speaker_id` | 1 | 多说话人模型的音色编号（vits-zh-ll 为 0–4）；修改后需把 `scripts/generate_greeting.sh` 内的 `--sid` 改成相同值并重跑，再重新 build/install，否则唤醒问候语仍是旧音色 |
 | `rule1/2/3_*` | 0.8 / 1.6 / 20.0 | 端点检测规则（秒） |
 | `capture_chunk_ms` | 100 | 采集块时长 |
 | `wake_words` | 小微小微 等 | 整句仅唤醒词时丢弃 |
