@@ -13,7 +13,7 @@ Wheeltec 轮式机器人的离线语音前端：本地流式 ASR（sherpa-onnx�
 - sherpa-onnx v2.0.3 预编译 shared 库（放在 `third_party/`，不入库）
 - 模型（放在 `models/`，不入库）：
   - `sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16`（int8 三件套）
-  - `vits-zh-hf-fanchen-C`
+  - `sherpa-onnx-vits-zh-ll`（5 个音色，默认 1 号男声）
 
 ```bash
 sudo apt install libasound2-dev alsa-utils
@@ -82,6 +82,7 @@ source install/setup.bash
 | `mic_device` / `speaker_device` | 见上 | ALSA 设备串；`pulse`/`default` 也可 |
 | `asr_model_dir` | 空（launch 覆盖） | ASR 模型目录，含 int8 onnx 与 tokens.txt |
 | `tts_model_dir` | 空（launch 覆盖） | TTS 模型目录 |
+| `tts_speaker_id` | 1 | 多说话人模型的音色编号（vits-zh-ll 为 0–4） |
 | `rule1/2/3_*` | 0.8 / 1.6 / 20.0 | 端点检测规则（秒） |
 | `capture_chunk_ms` | 100 | 采集块时长 |
 | `wake_words` | 小微小微 等 | 整句仅唤醒词时丢弃 |
@@ -102,7 +103,7 @@ source install/setup.bash
 sherpa-onnx v2.0.3，x86_64，CPU，2 线程。
 
 - ASR：`asr_file_test` 对 `test_wavs/0.wav`（10.053s）→ `final: TODAYS`，wall 0.248s，**RTF≈0.025**。
-- TTS：`tts_file_test`（文本“测试播报”）→ 1.196s 音频，wall 0.456s，**RTF≈0.38**。
+- TTS：`tts_file_test --sid 1`（文本“测试播报”）→ 0.827s 音频，wall 0.376s，**RTF≈0.45**（x86，2 线程，含模型加载；Orin 待实测）。
 - 节点端到端（Pulse `module-null-sink` 数字回环，`mic_device:=pulse`、`PULSE_SOURCE=wto_e2e.monitor`，`test_wavs/0.wav`+1.2s 静音）：
   - `/awake_flag=1` → `awake -> greeting`，约 2.2s 后 `greeting played`；
   - 播放 WAV 后 `/voice_words` 收到 **`昨天是 MONDAY`**（首个整句，非空）；
@@ -127,7 +128,7 @@ sherpa-onnx v2.0.3，x86_64，CPU，2 线程。
 
    ```bash
    ros2 run wheeltec_voice_offline asr_file_test --model-dir "$PWD/models/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16" --wav "$PWD/models/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16/test_wavs/0.wav"
-   ros2 run wheeltec_voice_offline tts_file_test --model-dir "$PWD/models/vits-zh-hf-fanchen-C" --text "测试播报" --output /tmp/tts_e2e.wav
+   ros2 run wheeltec_voice_offline tts_file_test --model-dir "$PWD/models/sherpa-onnx-vits-zh-ll" --text "测试播报" --output /tmp/tts_e2e.wav --sid 1
    ```
 
 5. 切换 `bringup_offline.launch.py`（停掉在线 `aiui_chat.launch.py`）。
