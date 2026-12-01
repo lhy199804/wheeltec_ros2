@@ -126,6 +126,17 @@ TtsEngine::TtsEngine(const Options & options) {
     tts_ = nullptr;
     sample_rate_ = 0;
   }
+  if (tts_ != nullptr) {
+    const int32_t num_speakers = SherpaOnnxOfflineTtsNumSpeakers(tts_);
+    if (speaker_id_ < 0 || speaker_id_ >= num_speakers) {
+      std::fprintf(stderr,
+                   "TtsEngine: speaker_id %d out of range [0, %d) for this model\n",
+                   speaker_id_, num_speakers);
+      SherpaOnnxDestroyOfflineTts(tts_);
+      tts_ = nullptr;
+      sample_rate_ = 0;
+    }
+  }
 }
 
 TtsEngine::~TtsEngine() {
