@@ -4,6 +4,7 @@
 #include <cstring>
 #include <filesystem>
 #include <string>
+#include <vector>
 
 namespace wheeltec_voice_offline {
 
@@ -67,6 +68,19 @@ AsrEngine::AsrEngine(const Options & options)
     std::fprintf(stderr, "AsrEngine: failed to create stream\n");
     SherpaOnnxDestroyOnlineRecognizer(recognizer_);
     recognizer_ = nullptr;
+    return;
+  }
+  PrimeLeftPadding();
+}
+
+void AsrEngine::PrimeLeftPadding() {
+  // Streaming zipformer needs ~0.5 s of leading silence; without it the tail
+  // of the utterance is never decoded (e.g. "今天天气怎么样" -> "今天天").
+  constexpr int32_t kSamples = 8000;
+  const std::vector<float> silence(kSamples, 0.0f);
+  SherpaOnnxOnlineStreamAcceptWaveform(stream_, 16000, silence.data(), kSamples);
+  while (SherpaOnnxIsOnlineStreamReady(recognizer_, stream_)) {
+    SherpaOnnxDecodeOnlineStream(recognizer_, stream_);
   }
 }
 
@@ -118,6 +132,7 @@ std::string AsrEngine::PartialText() const {
 void AsrEngine::Reset() {
   if (ok()) {
     SherpaOnnxOnlineStreamReset(recognizer_, stream_);
+    PrimeLeftPadding();
   }
 }
 

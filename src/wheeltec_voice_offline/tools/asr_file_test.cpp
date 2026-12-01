@@ -77,7 +77,7 @@ int main(int argc, char ** argv) {
     }
   }
 
-  const std::vector<float> silence(16000, 0.0f);  // 1 s trailing silence
+  const std::vector<float> silence(16000 * 2, 0.0f);  // 2 s trailing silence
   for (int32_t offset = 0; offset + kChunk <= static_cast<int32_t>(silence.size());
        offset += kChunk) {
     const std::string text = asr.Accept(silence.data() + offset, kChunk);

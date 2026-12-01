@@ -42,6 +42,8 @@ class AsrEngine {
   void Reset();
 
  private:
+  void PrimeLeftPadding();
+
   Options options_;
   std::string encoder_path_;
   std::string decoder_path_;
