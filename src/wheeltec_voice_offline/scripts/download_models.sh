@@ -9,7 +9,7 @@ BASE="https://gh-proxy.com/https://github.com/k2-fsa/sherpa-onnx/releases/downlo
 
 ASR_DIR="sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16"
 ASR_TAR="$ASR_DIR.tar.bz2"
-TTS_DIR="vits-zh-hf-fanchen-C"
+TTS_DIR="sherpa-onnx-vits-zh-ll"
 TTS_TAR="$TTS_DIR.tar.bz2"
 
 mkdir -p "$DL"
@@ -24,7 +24,7 @@ asr_ready() {
 
 tts_ready() {
   local d="$MODELS/$TTS_DIR"
-  [ -f "$d/vits-zh-hf-fanchen-C.onnx" ] && [ -f "$d/tokens.txt" ] && [ -f "$d/lexicon.txt" ]
+  [ -f "$d/model.onnx" ] && [ -f "$d/tokens.txt" ] && [ -f "$d/lexicon.txt" ]
 }
 
 fetch() {
